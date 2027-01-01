@@ -1,6 +1,6 @@
-name: "Profile Gotchi"
+name: "GitGotchi"
 description: "Generates a virtual pet SVG based on your GitHub activity."
-author: "Thanh Nguyen"
+author: "RealThanhNguyxn"
 inputs:
   github_token:
     description: "GitHub Token to fetch user activity"

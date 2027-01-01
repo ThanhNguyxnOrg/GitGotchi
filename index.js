@@ -6544,7 +6544,7 @@ function getLegendaryPet(stats) {
   }
 
   // Priority 5: Unicorn (The Supporter) - EASIEST / Entry Level
-  // User starred or forked THIS repository (ThanhNguyxn/Git-Gotchi)
+  // User starred or forked THIS repository (ThanhNguyxnOrg/GitGotchi)
   if (stats.isStargazer || stats.isForker) {
     console.log('🦄 Legendary: UNICORN unlocked! (Star/Fork supporter - Entry Level)');
     return 'unicorn';
@@ -7134,12 +7134,12 @@ function getThemeBackground(theme, width, height) {
 
 async function checkUserStarredOrForked(octokit, username) {
   try {
-    console.log(`Checking if '${username}' starred or forked ThanhNguyxn/Git-Gotchi...`);
+    console.log(`Checking if '${username}' starred or forked ThanhNguyxnOrg/GitGotchi...`);
 
     // Check Stars (first 100)
     const { data: stargazers } = await octokit.rest.activity.listStargazersForRepo({
-      owner: 'ThanhNguyxn',
-      repo: 'Git-Gotchi',
+      owner: 'ThanhNguyxnOrg',
+      repo: 'GitGotchi',
       per_page: 100
     });
 
@@ -7150,8 +7150,8 @@ async function checkUserStarredOrForked(octokit, username) {
 
     // Check Forks (first 100)
     const { data: forks } = await octokit.rest.repos.listForks({
-      owner: 'ThanhNguyxn',
-      repo: 'Git-Gotchi',
+      owner: 'ThanhNguyxnOrg',
+      repo: 'GitGotchi',
       per_page: 100
     });
 

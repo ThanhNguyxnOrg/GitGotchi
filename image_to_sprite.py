@@ -2,7 +2,7 @@
 """
 🎨 Image to Sprite Converter
 ============================
-Converts pixel art images to the sprite string format used in Git-Gotchi.
+Converts pixel art images to the sprite string format used in GitGotchi.
 
 Usage:
   python image_to_sprite.py <image> [options]
@@ -23,7 +23,7 @@ Examples:
   # Preview only (no JS format)
   python image_to_sprite.py trex.png --preview
 
-Author: ThanhNguyxn
+Author: RealThanhNguyxn
 Version: 1.0.0
 """
 
@@ -218,7 +218,7 @@ class SpriteConverter:
 
 def main():
     parser = argparse.ArgumentParser(
-        description='🎨 Convert pixel art images to Git-Gotchi sprite format',
+        description='🎨 Convert pixel art images to GitGotchi sprite format',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:

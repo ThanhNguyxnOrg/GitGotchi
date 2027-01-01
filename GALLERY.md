@@ -1,6 +1,6 @@
-# 🎨 Profile-Gotchi Gallery
+# 🎨 GitGotchi Gallery
 
-Here is the full roster of pixel art mascots available in **Profile-Gotchi**.
+Here is the full roster of pixel art mascots available in **GitGotchi**.
 Now featuring **23 unique pets**, **5 Legendary creatures**, **5 Mythical beings**, **6 themes**, **7 moods**, **Evolution System**, **Weather Effects**, **Achievement Badges**, and **20+ Seasonal Events** (including international holidays)!
 
 ## 🎭 Themes & Moods Demo

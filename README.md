@@ -1,19 +1,19 @@
-﻿# 👾 Profile-Gotchi
+﻿# 👾 GitGotchi
 
 [![GitHub Action](https://img.shields.io/badge/GitHub-Action-blue?logo=github&style=for-the-badge)](https://github.com/features/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/github/v/release/ThanhNguyxn/Git-Gotchi?style=for-the-badge&color=green)](https://github.com/ThanhNguyxn-Org/Git-Gotchi/releases/latest)
+[![Version](https://img.shields.io/github/v/release/ThanhNguyxnOrg/GitGotchi?style=for-the-badge&color=green)](https://github.com/ThanhNguyxnOrg/GitGotchi/releases/latest)
 
 > **Turn your GitHub Profile into a living, breathing virtual pet habitat!** 🐾
 
 ## 🔴 Live Demo
-This is the actual pet generated for **[ThanhNguyxn](https://github.com/ThanhNguyxn)**, updated daily at 00:00 UTC:
+This is the actual pet generated for **[RealThanhNguyxn](https://github.com/RealThanhNguyxn)**, updated daily at 00:00 UTC:
 
 <div align="center">
-  <img src="dist/pet.svg" alt="Live Profile Gotchi Demo" width="200" />
+  <img src="dist/pet.svg" alt="Live GitGotchi Demo" width="200" />
 </div>
 
-**Profile-Gotchi** is a GitHub Action that generates a dynamic, pixel-art SVG of a virtual pet. Your pet's species and mood evolve based on your coding activity!
+**GitGotchi** is a GitHub Action that generates a dynamic, pixel-art SVG of a virtual pet. Your pet's species and mood evolve based on your coding activity!
 
 ---
 
@@ -115,11 +115,11 @@ Follow these steps to add a pet to your profile:
 
 1.  In your repository (e.g., `username/username`), go to the **Actions** tab.
 2.  Click **New workflow** -> **set up a workflow yourself**.
-3.  Name the file `profile-gotchi.yml`.
+3.  Name the file `gitgotchi.yml`.
 4.  Paste the following code:
 
 ```yaml
-name: Profile Gotchi
+name: GitGotchi
 
 on:
   schedule:
@@ -135,7 +135,7 @@ jobs:
       - uses: actions/checkout@v3
       
       - name: Generate Pet 👾
-        uses: ThanhNguyxn/Git-Gotchi@main
+        uses: ThanhNguyxnOrg/GitGotchi@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           username: ${{ github.repository_owner }}
@@ -149,7 +149,7 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add dist/pet.svg
-          git commit -m "Update Profile-Gotchi 👾" || exit 0
+          git commit -m "Update GitGotchi 👾" || exit 0
           git push
 ```
 
@@ -203,7 +203,7 @@ show_level: 'false'  # Hide level - pet only
 
 ```yaml
 - name: Generate Pet 👾
-  uses: ThanhNguyxn/Git-Gotchi@main
+  uses: ThanhNguyxnOrg/GitGotchi@main
   with:
     github_token: ${{ secrets.GITHUB_TOKEN }}
     username: ${{ github.repository_owner }}
@@ -233,7 +233,7 @@ Edit your `README.md` and add the following markdown where you want the pet to a
 
 ```markdown
 ### My Coding Pet 👾
-![Profile Gotchi](dist/pet.svg)
+![GitGotchi](dist/pet.svg)
 ```
 
 ---
@@ -264,5 +264,5 @@ Contributions are welcome! Feel free to open an issue or submit a Pull Request.
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/ThanhNguyxn">ThanhNguyxn</a>
+  Made with ❤️ by <a href="https://github.com/RealThanhNguyxn">RealThanhNguyxn</a>
 </p>
