@@ -1,0 +1,810 @@
+import { LCD, type Rarity, type Theme } from '../svg/tokens'
+
+export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
+export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
+export type Accessory = 'none' | 'winter' | 'spring' | 'summer' | 'autumn'
+export type Weather = 'none' | 'rain' | 'snow' | 'fireflies' | 'stars'
+
+export type SpeciesId =
+  | 'byteblob'
+  | 'typepup'
+  | 'pysnek'
+  | 'rustling'
+  | 'gophling'
+  | 'cat'
+  | 'fox'
+  | 'owl'
+  | 'bird'
+  | 'robot'
+  | 'whale'
+  | 'gem'
+  | 'tux'
+  | 'elephant'
+  | 'coffee'
+  | 'chameleon'
+  | 'hummingbird'
+  | 'gear'
+  | 'camel'
+  | 'capybara'
+  | 'alpaca'
+  | 'phoenix'
+  | 'salamander'
+  | 'hedgehog'
+  | 'octopus'
+  | 'ant'
+  | 'dino'
+  | 'lion'
+  // Special / Easter Egg / Legendary / Mythical
+  | 'unicorn'
+  | 'dragon'
+  | 'hydra'
+  | 'mecha_rex'
+  | 'void_spirit'
+  | 'cyber_golem'
+  | 'thunderbird'
+  | 'kitsune'
+  | 'leviathan'
+  | 'celestial'
+
+export type Feature =
+  | 'cat'
+  | 'antenna'
+  | 'round'
+  | 'floppy'
+  | 'claws'
+  | 'stripes'
+  | 'horn'
+  | 'mane'
+  | 'horns'
+  | 'wings'
+  | 'tail'
+  | 'crown'
+  | 'halo'
+
+export type PaletteMap = Record<string, string>
+
+export type Species = {
+  id: SpeciesId
+  name: string
+  lang: string
+  rarity: Rarity
+  pal: PaletteMap
+  features: Feature[]
+}
+
+export const MOODS: { id: Mood; label: string; rule: string }[] = [
+  { id: 'happy', label: 'HAPPY', rule: 'Commits in the last 24h' },
+  { id: 'hyper', label: 'HYPER', rule: '10+ commits today' },
+  { id: 'sleeping', label: 'SLEEPING', rule: 'No commits 2-6 days' },
+  { id: 'nightowl', label: 'NIGHT OWL', rule: 'Most commits 00:00-04:59' },
+  { id: 'chill', label: 'CHILL', rule: 'Weekend, light activity' },
+  { id: 'ghost', label: 'GHOST', rule: 'No commits 7+ days' },
+]
+
+const base = { e: '#1B1530', w: '#FFFFFF', c: '#FF8FA3', g: '#FFC83D' }
+
+export const SPECIES: Record<SpeciesId, Species> = {
+  byteblob: {
+    id: 'byteblob',
+    name: 'BYTEBLOB',
+    lang: 'JavaScript',
+    rarity: 'common',
+    features: ['antenna'],
+    pal: { ...base, o: '#5C4A00', d: '#E0B800', b: '#F7DF1E', l: '#FFF3A3', a: '#FF5C8A', A: '#5C4A00' },
+  },
+  typepup: {
+    id: 'typepup',
+    name: 'TYPEPUP',
+    lang: 'TypeScript',
+    rarity: 'common',
+    features: ['floppy'],
+    pal: { ...base, o: '#0E2A52', d: '#24599E', b: '#3178C6', l: '#8FC0F5', a: '#1C4680', A: '#0E2A52' },
+  },
+  pysnek: {
+    id: 'pysnek',
+    name: 'PYSNEK',
+    lang: 'Python',
+    rarity: 'common',
+    features: ['stripes', 'round'],
+    pal: { ...base, o: '#1A3350', d: '#2C5E8F', b: '#3776AB', l: '#9CC6EC', a: '#FFD43B', A: '#1A3350' },
+  },
+  rustling: {
+    id: 'rustling',
+    name: 'RUSTLING',
+    lang: 'Rust',
+    rarity: 'common',
+    features: ['claws'],
+    pal: { ...base, o: '#5A1A0C', d: '#B2361E', b: '#E0522F', l: '#FFB38F', a: '#FFD8C2', A: '#5A1A0C' },
+  },
+  gophling: {
+    id: 'gophling',
+    name: 'GOPHLING',
+    lang: 'Go',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#0B4556', d: '#0090B5', b: '#00ADD8', l: '#9EE7F7', a: '#FFB5C8', A: '#0B4556' },
+  },
+  cat: {
+    id: 'cat',
+    name: 'CAT',
+    lang: 'Default',
+    rarity: 'common',
+    features: ['cat', 'stripes'],
+    pal: { ...base, o: '#5C3A16', d: '#D19A66', b: '#E5C07B', l: '#FFF0C2', a: '#C47D3E', A: '#5C3A16' },
+  },
+  fox: {
+    id: 'fox',
+    name: 'FOX',
+    lang: 'Kotlin',
+    rarity: 'common',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#5C220F', d: '#D65A31', b: '#FF7F50', l: '#FFD6C4', a: '#FFF3E8', A: '#5C220F' },
+  },
+  owl: {
+    id: 'owl',
+    name: 'OWL',
+    lang: 'R',
+    rarity: 'common',
+    features: ['round', 'wings'],
+    pal: { ...base, o: '#36124D', d: '#6E2594', b: '#9C27B0', l: '#E1BEE7', a: '#CE93D8', A: '#36124D' },
+  },
+  bird: {
+    id: 'bird',
+    name: 'SWIFTIE',
+    lang: 'Swift',
+    rarity: 'common',
+    features: ['wings'],
+    pal: { ...base, o: '#5C280F', d: '#C45E2C', b: '#F05138', l: '#FFC1B3', a: '#FF9E7D', A: '#5C280F' },
+  },
+  robot: {
+    id: 'robot',
+    name: 'BOT',
+    lang: 'C++ / C#',
+    rarity: 'common',
+    features: ['antenna'],
+    pal: { ...base, o: '#2C3440', d: '#788496', b: '#ABB2BF', l: '#E5EAF0', a: '#61AFEF', A: '#2C3440' },
+  },
+  whale: {
+    id: 'whale',
+    name: 'WHALE',
+    lang: 'Dockerfile',
+    rarity: 'common',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#0B3556', d: '#1C78C0', b: '#2496ED', l: '#B0DCFA', a: '#E8F6FF', A: '#0B3556' },
+  },
+  gem: {
+    id: 'gem',
+    name: 'RUBY',
+    lang: 'Ruby',
+    rarity: 'common',
+    features: ['horns'],
+    pal: { ...base, o: '#540B0E', d: '#9B2226', b: '#E06C75', l: '#FFCCD5', a: '#FF4D6D', A: '#540B0E' },
+  },
+  tux: {
+    id: 'tux',
+    name: 'TUX',
+    lang: 'Shell',
+    rarity: 'common',
+    features: ['wings'],
+    pal: { ...base, o: '#14171C', d: '#2D333B', b: '#444C56', l: '#FFFFFF', a: '#FFB300', A: '#14171C' },
+  },
+  elephant: {
+    id: 'elephant',
+    name: 'ELEPHANT',
+    lang: 'PHP',
+    rarity: 'common',
+    features: ['floppy', 'round'],
+    pal: { ...base, o: '#262B4E', d: '#4F5B93', b: '#777BB4', l: '#C5C8E8', a: '#9DA2D6', A: '#262B4E' },
+  },
+  coffee: {
+    id: 'coffee',
+    name: 'BEAN',
+    lang: 'Java',
+    rarity: 'common',
+    features: ['antenna'],
+    pal: { ...base, o: '#3D1E0A', d: '#6E3814', b: '#8B4513', l: '#D7A87E', a: '#5382A1', A: '#3D1E0A' },
+  },
+  chameleon: {
+    id: 'chameleon',
+    name: 'CHAMELEON',
+    lang: 'HTML / CSS',
+    rarity: 'common',
+    features: ['tail', 'stripes'],
+    pal: { ...base, o: '#24421A', d: '#5B9A47', b: '#98C379', l: '#E1F2D3', a: '#E06C75', A: '#24421A' },
+  },
+  hummingbird: {
+    id: 'hummingbird',
+    name: 'HUMMER',
+    lang: 'Dart',
+    rarity: 'common',
+    features: ['wings'],
+    pal: { ...base, o: '#004D5A', d: '#008BA3', b: '#00BCD4', l: '#B2EBF2', a: '#4DD0E1', A: '#004D5A' },
+  },
+  gear: {
+    id: 'gear',
+    name: 'GEARBOT',
+    lang: 'C',
+    rarity: 'common',
+    features: ['antenna', 'claws'],
+    pal: { ...base, o: '#263238', d: '#546E7A', b: '#78909C', l: '#CFD8DC', a: '#90A4AE', A: '#263238' },
+  },
+  camel: {
+    id: 'camel',
+    name: 'CAMEL',
+    lang: 'Perl',
+    rarity: 'common',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#4A250A', d: '#A0522D', b: '#D2691E', l: '#F5CBA7', a: '#E59866', A: '#4A250A' },
+  },
+  capybara: {
+    id: 'capybara',
+    name: 'CAPY',
+    lang: 'Lua',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#3E3122', d: '#6E5A43', b: '#8B7355', l: '#D9C6AE', a: '#A68A64', A: '#3E3122' },
+  },
+  alpaca: {
+    id: 'alpaca',
+    name: 'ALPACA',
+    lang: 'Julia',
+    rarity: 'common',
+    features: ['floppy', 'mane'],
+    pal: { ...base, o: '#5A4A66', d: '#D6D0B8', b: '#F5F5DC', l: '#FFFFFF', a: '#9558B2', A: '#389826' },
+  },
+  phoenix: {
+    id: 'phoenix',
+    name: 'PHOENIX',
+    lang: 'Elixir',
+    rarity: 'rare',
+    features: ['wings', 'crown'],
+    pal: { ...base, o: '#5C1600', d: '#D84315', b: '#FF5722', l: '#FFE082', a: '#FFC107', A: '#5C1600' },
+  },
+  salamander: {
+    id: 'salamander',
+    name: 'SALAMANDER',
+    lang: 'Zig',
+    rarity: 'common',
+    features: ['tail', 'stripes'],
+    pal: { ...base, o: '#5C3A00', d: '#CC8400', b: '#F7A41D', l: '#FFE6A8', a: '#FFF3D1', A: '#5C3A00' },
+  },
+  hedgehog: {
+    id: 'hedgehog',
+    name: 'HEDGEHOG',
+    lang: 'Haskell',
+    rarity: 'common',
+    features: ['stripes', 'round'],
+    pal: { ...base, o: '#2A2340', d: '#453A66', b: '#5E5086', l: '#D1C8E6', a: '#8F4E8B', A: '#2A2340' },
+  },
+  octopus: {
+    id: 'octopus',
+    name: 'OCTOPUS',
+    lang: 'Clojure',
+    rarity: 'common',
+    features: ['round', 'claws'],
+    pal: { ...base, o: '#1D3566', d: '#3D62B0', b: '#5881D8', l: '#BDD0F5', a: '#91DC47', A: '#1D3566' },
+  },
+  ant: {
+    id: 'ant',
+    name: 'ANT',
+    lang: 'Assembly',
+    rarity: 'common',
+    features: ['antenna', 'claws'],
+    pal: { ...base, o: '#1A1A1A', d: '#333333', b: '#4D4D4D', l: '#B0B0B0', a: '#757575', A: '#1A1A1A' },
+  },
+  dino: {
+    id: 'dino',
+    name: 'DINO',
+    lang: 'COBOL',
+    rarity: 'common',
+    features: ['horns', 'tail'],
+    pal: { ...base, o: '#1E2F42', d: '#364F6B', b: '#4B6C8C', l: '#B8CCE0', a: '#7FA3C4', A: '#1E2F42' },
+  },
+  lion: {
+    id: 'lion',
+    name: 'LION',
+    lang: 'Nim',
+    rarity: 'common',
+    features: ['cat', 'mane'],
+    pal: { ...base, o: '#5C4600', d: '#D4B400', b: '#FFE953', l: '#FFF9C4', a: '#F59E0B', A: '#5C4600' },
+  },
+  // --- Special / Easter Egg / Legendary / Mythical ---
+  unicorn: {
+    id: 'unicorn',
+    name: 'UNICORN',
+    lang: 'Easter egg',
+    rarity: 'epic',
+    features: ['horn', 'mane'],
+    pal: { ...base, o: '#4B2C7A', d: '#D9CCF5', b: '#F6F1FF', l: '#FFFFFF', a: '#FF7AC8', A: '#6CD4FF', c: '#FFB0D6' },
+  },
+  dragon: {
+    id: 'dragon',
+    name: 'DRAGON',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['wings', 'horns'],
+    pal: { ...base, o: '#1E3A1A', d: '#2F8A3E', b: '#44B455', l: '#F3E27A', a: '#E8543E', A: '#9B2A1F' },
+  },
+  hydra: {
+    id: 'hydra',
+    name: 'HYDRA',
+    lang: 'Legendary',
+    rarity: 'epic',
+    features: ['horns', 'wings', 'tail'],
+    pal: { ...base, o: '#2C0A42', d: '#521578', b: '#6A1B9A', l: '#E1BEE7', a: '#AB47BC', A: '#FFD54F' },
+  },
+  mecha_rex: {
+    id: 'mecha_rex',
+    name: 'MECHA-REX',
+    lang: 'Legendary',
+    rarity: 'epic',
+    features: ['antenna', 'claws', 'horns'],
+    pal: { ...base, o: '#123315', d: '#1B5E20', b: '#2E7D32', l: '#A5D6A7', a: '#00E5FF', A: '#123315' },
+  },
+  void_spirit: {
+    id: 'void_spirit',
+    name: 'VOID SPIRIT',
+    lang: 'Legendary',
+    rarity: 'epic',
+    features: ['halo', 'wings'],
+    pal: { ...base, o: '#12083D', d: '#24136B', b: '#311B92', l: '#B39DDB', a: '#7C4DFF', A: '#00E5FF' },
+  },
+  cyber_golem: {
+    id: 'cyber_golem',
+    name: 'CYBER GOLEM',
+    lang: 'Legendary',
+    rarity: 'epic',
+    features: ['antenna', 'claws'],
+    pal: { ...base, o: '#182226', d: '#263238', b: '#37474F', l: '#B0BEC5', a: '#FF6E40', A: '#00E5FF' },
+  },
+  thunderbird: {
+    id: 'thunderbird',
+    name: 'THUNDERBIRD',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['wings', 'crown'],
+    pal: { ...base, o: '#08264A', d: '#0D47A1', b: '#1565C0', l: '#90CAF9', a: '#FFD700', A: '#00E5FF' },
+  },
+  kitsune: {
+    id: 'kitsune',
+    name: 'KITSUNE',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['cat', 'tail', 'crown'],
+    pal: { ...base, o: '#5C2400', d: '#E65100', b: '#FF6F00', l: '#FFF3E0', a: '#FFFFFF', A: '#FF3D00' },
+  },
+  leviathan: {
+    id: 'leviathan',
+    name: 'LEVIATHAN',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['horns', 'tail', 'wings'],
+    pal: { ...base, o: '#00241D', d: '#003B31', b: '#004D40', l: '#80CBC4', a: '#26A69A', A: '#64FFDA' },
+  },
+  celestial: {
+    id: 'celestial',
+    name: 'CELESTIAL',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['halo', 'horn', 'wings'],
+    pal: { ...base, o: '#2C1466', d: '#5E35B1', b: '#7C4DFF', l: '#F3E5F5', a: '#FFD740', A: '#64FFDA' },
+  },
+}
+
+export const SPECIES_LIST = Object.values(SPECIES)
+
+export const ACCESSORIES: Record<
+  Exclude<Accessory, 'none'>,
+  { label: string; rows: string[]; dx: number; dy: number; pal: PaletteMap }
+> = {
+  winter: {
+    label: 'Winter hat',
+    dx: 11,
+    dy: -5,
+    pal: { h: '#E5383B', H: '#9D0208' },
+    rows: ['......oo..', '....oowwo.', '...ohhoo..', '..ohhhho..', '.ohhhhhho.', 'owwwwwwwwo', 'oooooooooo'],
+  },
+  spring: {
+    label: 'Flower crown',
+    dx: 11,
+    dy: -1,
+    pal: { h: '#FF7AAE', H: '#4CAF50' },
+    rows: ['.h...w...h.', 'hgh.wgw.hgh', '.hHHHwHHHh.'],
+  },
+  summer: {
+    label: 'Straw hat',
+    dx: 9,
+    dy: -4,
+    pal: { h: '#E9C46A', H: '#E76F51' },
+    rows: ['....oooooo....', '...ohhhhhho...', '...oHHHHHHo...', 'oooohhhhhhoooo', 'ohhhhhhhhhhhho', 'oooooooooooooo'],
+  },
+  autumn: {
+    label: 'Witch hat',
+    dx: 10,
+    dy: -6,
+    pal: { h: '#5B3A8C', H: '#2E1B4D' },
+    rows: ['......oo....', '.....ohho...', '.....ohhho..', '....ohhhho..', '....oggggo..', 'oooohhhhhhoo', 'ohhhhhhhhhho', 'oooooooooooo'],
+  },
+}
+
+export type Grid = string[][]
+export const GRID_SIZE = 32
+const empty = (): Grid => Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(''))
+
+function stamp(g: Grid, rows: string[], x0: number, y0: number, mirror = false): void {
+  rows.forEach((row, y) => {
+    const chars = mirror ? row.split('').reverse() : row.split('')
+    chars.forEach((ch, x) => {
+      const gx = x0 + x
+      const gy = y0 + y
+      if (ch !== '.' && gx >= 0 && gx < GRID_SIZE && gy >= 0 && gy < GRID_SIZE) {
+        g[gy][gx] = ch
+      }
+    })
+  })
+}
+
+function stampPair(g: Grid, rows: string[], x0: number, y0: number): void {
+  stamp(g, rows, x0, y0)
+  stamp(g, rows, GRID_SIZE - x0 - rows[0].length, y0, true)
+}
+
+const DIMS: Record<Exclude<Stage, 'egg'>, { rx: number; ry: number; cy: number }> = {
+  baby: { rx: 7.5, ry: 6.5, cy: 21.5 },
+  teen: { rx: 9.5, ry: 8, cy: 19.5 },
+  adult: { rx: 11.5, ry: 9.5, cy: 18 },
+}
+
+export type PetSpec = {
+  species: SpeciesId
+  stage: Stage
+  mood: Mood
+  accessory?: Accessory
+}
+
+type Face = { eye: string[]; eyeR?: string[]; eyeDy?: number; mouth: string[]; cheeks?: boolean }
+
+const FACES: Record<Mood, Face> = {
+  happy: { eye: ['ew', 'ee', 'ee'], mouth: ['o..o', '.oo.'], cheeks: true },
+  hyper: {
+    eye: ['e..', '.e.', 'e..'],
+    eyeR: ['..e', '.e.', '..e'],
+    mouth: ['.oooo.', 'oAAAAo', 'oAccAo', '.oooo.'],
+    cheeks: true,
+  },
+  sleeping: { eye: ['e.e', '.e.'], eyeDy: 1, mouth: ['.o.', 'o.o', '.o.'], cheeks: true },
+  nightowl: { eye: ['www', 'wee', 'wee', 'ddd'], mouth: ['oooo'] },
+  chill: { eye: ['ee', 'ee'], mouth: ['...o', 'ooo.'] },
+  ghost: { eye: ['e.e', '.e.', 'e.e'], mouth: ['.o.o', 'o.o.'] },
+}
+
+function outline(g: Grid, mask: Grid): void {
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (!mask[y][x]) continue
+      const edge = [mask[y - 1]?.[x], mask[y + 1]?.[x], mask[y]?.[x - 1], mask[y]?.[x + 1]].some((v) => !v)
+      g[y][x] = edge ? 'o' : 'b'
+    }
+  }
+}
+
+function shade(g: Grid, cx: number, cy: number, rx: number, ry: number, mask?: Grid): void {
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (g[y][x] !== 'b' || (mask && !mask[y][x])) continue
+      const nx = (x + 0.5 - cx) / rx
+      const ny = (y + 0.5 - cy) / ry
+      if (ny * 0.75 + nx * 0.35 > 0.62) g[y][x] = 'd'
+      else if (((nx + 0.5) / 0.22) ** 2 + ((ny + 0.52) / 0.2) ** 2 < 1) g[y][x] = 'l'
+      else if ((nx / 0.4) ** 2 + ((ny - 0.62) / 0.3) ** 2 < 1) g[y][x] = 'l'
+    }
+  }
+}
+
+export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec): { grid: Grid; topY: number } {
+  const sp = SPECIES[species]
+  const g = empty()
+  const cx = 16
+  const ghost = mood === 'ghost'
+
+  if (stage === 'egg') {
+    const cy = 20
+    const m = empty()
+    for (let y = 0; y < GRID_SIZE; y++) {
+      for (let x = 0; x < GRID_SIZE; x++) {
+        const ny = (y + 0.5 - cy) / 8.5
+        const rx = 7 * (0.8 + 0.2 * Math.max(-1, Math.min(1, ny + 0.4)))
+        const nx = (x + 0.5 - cx) / rx
+        if (nx * nx + ny * ny <= 0.97) m[y][x] = 'b'
+      }
+    }
+    outline(g, m)
+    shade(g, cx, cy, 7, 8.5, m)
+    stamp(g, ['aa', 'aa'], 13, 16)
+    stamp(g, ['aaa', '.a.'], 18, 22)
+    stamp(g, ['a'], 13, 25)
+    if (ghost) stamp(g, ['o.', '.o', 'o.', '.o', 'o.'], 16, 13)
+    else stamp(g, ['e..e', 'e..e'], 14, 18)
+    return { grid: g, topY: 11 }
+  }
+
+  const { rx, ry, cy: cy0 } = DIMS[stage]
+  const cy = ghost ? cy0 - 1 : cy0
+  const topY = Math.round(cy - ry)
+  const f = new Set(sp.features)
+  const k = stage === 'baby' ? 0.7 : stage === 'teen' ? 0.85 : 1
+
+  // --- behind-body features ---
+  if (f.has('wings')) {
+    stampPair(
+      g,
+      ['o.....', 'oo....', 'oaoo..', 'oaaaoo', 'oaaaao', '.oaaao', '..oooo'],
+      Math.round(cx - rx - 4),
+      Math.round(cy - 7 * k),
+    )
+  }
+  if (f.has('tail')) {
+    stamp(g, ['..oo', '.oao', 'oaoo', 'ooo.'], Math.min(GRID_SIZE - 4, Math.round(cx + rx) - 1), Math.round(cy + 1))
+  }
+  if (f.has('cat')) {
+    stampPair(g, ['o....', 'oo...', 'oao..', 'oaao.', 'obbbo'], Math.round(cx - rx * 0.7 - 1), topY - 3)
+  }
+  if (f.has('round')) {
+    stampPair(g, ['.oo.', 'oaao', 'oaao', 'obbo'], Math.round(cx - rx * 0.75 - 1), topY - 2)
+  }
+  if (f.has('antenna')) {
+    stamp(g, ['.oo.', 'oaao', 'oaao', '.oo.', '.oo.', '.oo.'], 14, topY - 5)
+  }
+  if (f.has('horns')) {
+    stampPair(g, ['o...', 'oo..', 'oAo.', '.oAo', '.oAo'], Math.round(cx - rx * 0.55 - 2), topY - 4)
+  }
+
+  // --- body mask ---
+  const mask = empty()
+  const p = 2.4
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      const nx = Math.abs((x + 0.5 - cx) / rx)
+      const ny = Math.abs((y + 0.5 - cy) / ry)
+      if (nx ** p + ny ** p <= 0.97) mask[y][x] = 'b'
+    }
+  }
+  const bottom = Math.round(cy + ry)
+  if (ghost) {
+    const halfW = Math.round(rx)
+    for (let y = Math.round(cy); y <= bottom + 1; y++) {
+      for (let x = Math.round(cx - halfW); x <= Math.round(cx + halfW) - 1; x++) {
+        if (y >= 0 && y < GRID_SIZE && x >= 0 && x < GRID_SIZE) mask[y][x] = 'b'
+      }
+    }
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (bottom + 1 < GRID_SIZE && mask[bottom + 1][x] && (x - Math.round(cx - halfW)) % 4 >= 2) {
+        mask[bottom + 1][x] = ''
+      }
+    }
+  } else {
+    const fx = Math.round(rx * 0.5)
+    for (const sx of [Math.round(cx) - fx - 2, Math.round(cx) + fx - 1]) {
+      for (let y = bottom - 2; y <= bottom + 1; y++) {
+        for (let x = sx; x < sx + 3; x++) {
+          if (y >= 0 && y < GRID_SIZE && x >= 0 && x < GRID_SIZE) mask[y][x] = 'b'
+        }
+      }
+    }
+  }
+
+  outline(g, mask)
+  shade(g, cx, cy, rx, ry, mask)
+
+  if (f.has('stripes')) {
+    for (let y = topY + 1; y < cy - ry * 0.25; y++) {
+      for (let x = 0; x < GRID_SIZE; x++) {
+        if (y >= 0 && y < GRID_SIZE && g[y][x] === 'b' && (x + y) % 5 === 0) g[y][x] = 'a'
+      }
+    }
+  }
+
+  // --- front features ---
+  if (f.has('floppy')) {
+    stampPair(g, ['ooo.', 'oaao', 'oaao', 'oaao', '.oo.'], Math.round(cx - rx - 1), topY + 1)
+  }
+  if (f.has('claws')) {
+    stampPair(g, ['oo.oo', 'oaoao', 'oaaao', '.ooo.'], Math.round(cx - rx - 4), Math.round(cy - 1))
+  }
+  if (f.has('mane')) {
+    stamp(g, ['AA..', 'AAA.', '.AAA', '..AA'], Math.round(cx - rx * 0.55) - 1, topY + 1)
+  }
+
+  // --- face ---
+  const eyeY = Math.round(cy - ry * 0.2)
+  const off = rx * 0.42
+  const face = FACES[mood]
+  const W = face.eye[0].length
+  const lx = Math.round(cx - off - W / 2)
+  const rxx = GRID_SIZE - lx - W
+  stamp(g, face.eye, lx, eyeY + (face.eyeDy ?? 0))
+  stamp(g, face.eyeR ?? face.eye, rxx, eyeY + (face.eyeDy ?? 0))
+  if (face.cheeks) {
+    stamp(g, ['cc'], lx - 2, eyeY + 3)
+    stamp(g, ['cc'], rxx + W, eyeY + 3)
+  }
+  const mw = face.mouth[0].length
+  stamp(g, face.mouth, 16 - Math.ceil(mw / 2), eyeY + 4)
+
+  if (mood === 'chill') {
+    const row0 = Array(GRID_SIZE).fill('.')
+    const row1 = Array(GRID_SIZE).fill('.')
+    for (let x = lx - 1; x <= rxx + W; x++) row0[x] = 'A'
+    for (const sx of [lx - 1, rxx - 1]) {
+      for (let x = sx; x < sx + W + 2; x++) row1[x] = x === sx + 1 ? 'w' : 'A'
+    }
+    const row2 = row1.map((c, i) => (c !== '.' && row1[i - 1] !== '.' && row1[i + 1] !== '.' ? 'A' : '.'))
+    stamp(g, [row0.join(''), row1.join(''), row2.join('')], 0, eyeY)
+  }
+  if (mood === 'ghost' || f.has('halo')) {
+    stamp(g, ['.gggggg.', 'g......g', '.gggggg.'], 12, topY - 4)
+  }
+  if (mood === 'sleeping') {
+    stamp(g, ['FFF', '.F.', 'FFF'], Math.round(cx + rx) - 4, topY - 3)
+    stamp(g, ['FFFF', '..F.', '.F..', 'FFFF'], Math.min(GRID_SIZE - 4, Math.round(cx + rx)), topY - 8)
+  }
+  if (mood === 'hyper') {
+    stamp(g, ['.f.', 'fff', '.f.'], Math.round(cx - rx) - 2, topY - 3)
+    stamp(g, ['f'], Math.round(cx + rx) + 1, topY - 1)
+    stamp(g, ['.f.', 'fff', '.f.'], Math.round(cx + rx) + 1, topY + 3)
+    stamp(g, ['F', '.', 'F'], Math.round(cx - rx) - 2, Math.round(cy))
+  }
+  if (mood === 'nightowl' && stage !== 'baby') {
+    stamp(
+      g,
+      ['.F.F', 'F.F.', '....', 'oooo.', 'owwoo', 'owwo.o', 'owwoo', 'oooo.'],
+      Math.round(cx + rx) - 2,
+      Math.round(cy) - 2,
+    )
+  }
+
+  if (f.has('crown') && accessory === 'none') {
+    stamp(g, ['g..g..g', 'ggggggg', 'googoog'], 13, topY - 3)
+  }
+  if (accessory !== 'none') {
+    const a = ACCESSORIES[accessory]
+    stamp(g, a.rows, a.dx, topY + a.dy + 1)
+  }
+  if (f.has('horn')) {
+    stamp(
+      g,
+      ['.oo.', 'oggo', 'oago', 'ogao', 'oago', 'oaao'],
+      14,
+      topY - 5 - (accessory === 'none' || accessory === 'spring' ? 0 : 4),
+    )
+  }
+
+  return { grid: g, topY }
+}
+
+// --- Color resolution ---
+const LCD_ROLE: Record<string, keyof typeof LCD> = {
+  o: 'darkest',
+  e: 'darkest',
+  A: 'darkest',
+  F: 'darkest',
+  H: 'darkest',
+  d: 'dark',
+  c: 'dark',
+  a: 'dark',
+  g: 'dark',
+  b: 'light',
+  h: 'light',
+  f: 'light',
+  l: 'lightest',
+  w: 'lightest',
+}
+
+const INVERT: Record<keyof typeof LCD, keyof typeof LCD> = {
+  darkest: 'lightest',
+  dark: 'light',
+  light: 'dark',
+  lightest: 'darkest',
+}
+
+function toGhost(hex: string, dark: boolean): string {
+  const n = parseInt(hex.slice(1), 16)
+  const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
+  const v = dark ? 0.42 + lum * 0.5 : 0.35 + lum * 0.55
+  const r = Math.round(v * 232)
+  const gg = Math.round(v * 236)
+  const b = Math.round(v * 246)
+  return `#${((1 << 24) | (r << 16) | (gg << 8) | b).toString(16).slice(1)}`
+}
+
+export function isDark(hex: string): boolean {
+  const n = parseInt(hex.slice(1), 16)
+  return 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 128
+}
+
+export function resolveColor(
+  role: string,
+  species: SpeciesId,
+  accessory: Accessory,
+  theme: Theme,
+  mood: Mood,
+): string {
+  if (theme.lcd) {
+    let shade = LCD_ROLE[role] ?? 'darkest'
+    if (theme.lcd === 'inverted') shade = INVERT[shade]
+    return LCD[shade]
+  }
+  const acc = accessory !== 'none' ? ACCESSORIES[accessory].pal : {}
+  const pal: PaletteMap = {
+    ...SPECIES[species].pal,
+    ...acc,
+    F: theme.tokens.textMuted,
+    f: theme.tokens.accent,
+  }
+  const c = pal[role] ?? '#000000'
+  if (mood === 'ghost' && role !== 'F' && role !== 'f') {
+    const dark = isDark(theme.tokens.surface)
+    if (role === 'g') return dark ? '#F2F2F7' : '#B8BCC8'
+    return toGhost(c, dark)
+  }
+  return c
+}
+
+/** Grid -> list of { fill, d } with horizontal runs merged per color. */
+export function gridToPaths(
+  grid: Grid,
+  colorOf: (role: string) => string,
+  x0: number,
+  y0: number,
+  s: number,
+): { fill: string; d: string }[] {
+  const byColor = new Map<string, string>()
+  for (let y = 0; y < GRID_SIZE; y++) {
+    let x = 0
+    while (x < GRID_SIZE) {
+      const r = grid[y][x]
+      if (!r) {
+        x++
+        continue
+      }
+      let len = 1
+      while (x + len < GRID_SIZE && grid[y][x + len] === r) len++
+      const fill = colorOf(r)
+      byColor.set(fill, (byColor.get(fill) ?? '') + `M${x0 + x * s} ${y0 + y * s}h${len * s}v${s}h${-len * s}z`)
+      x += len
+    }
+  }
+  return [...byColor.entries()].map(([fill, d]) => ({ fill, d }))
+}
+
+// --- 7x7 pixel icons ---
+export const ICONS: Record<string, string[]> = {
+  happy: ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...', '.......'],
+  hyper: ['....##.', '...##..', '..##...', '.#####.', '...##..', '..##...', '.##....'],
+  sleeping: ['#####..', '...#...', '..#....', '#####..', '....###', '.....#.', '....###'],
+  nightowl: ['..###..', '.##....', '##.....', '##.....', '##.....', '.##....', '..###..'],
+  chill: ['.......', '#######', '###.###', '###.###', '.#...#.', '.......', '.......'],
+  ghost: ['..###..', '.#####.', '##.#.##', '#######', '#######', '#######', '#.#.#.#'],
+  flame: ['...#...', '...##..', '..####.', '.##.##.', '.#..###', '##...##', '.#####.'],
+  star: ['...#...', '...#...', '#######', '.#####.', '..###..', '.##.##.', '#.....#'],
+}
+
+export function iconPath(name: string, x: number, y: number, s = 1): string {
+  const rows = ICONS[name]
+  if (!rows) return ''
+  let d = ''
+  rows.forEach((row, ry) => {
+    let rx = 0
+    while (rx < 7) {
+      if (row[rx] === '#') {
+        let len = 1
+        while (rx + len < 7 && row[rx + len] === '#') len++
+        d += `M${x + rx * s} ${y + ry * s}h${len * s}v${s}h${-len * s}z`
+        rx += len
+      } else {
+        rx++
+      }
+    }
+  })
+  return d
+}

@@ -1,28 +1,48 @@
 name: "GitGotchi"
-description: "Generates a virtual pet SVG based on your GitHub activity."
+description: "Generates a living 32x32 pixel-art virtual pet SVG based on your GitHub activity."
 author: "RealThanhNguyxn"
 inputs:
   github_token:
-    description: "GitHub Token to fetch user activity"
+    description: "GitHub Token to fetch user activity (use ${{ secrets.GITHUB_TOKEN }})"
     required: true
   username:
     description: "GitHub Username to track"
     required: true
   timezone:
-    description: "Timezone for local time calculations (e.g., 'America/New_York', 'Europe/London')"
+    description: "IANA timezone for mood & seasonal date detection (e.g., 'UTC', 'Asia/Ho_Chi_Minh')"
     required: false
     default: "UTC"
   background_theme:
-    description: "Background theme: 'minimal', 'cyberpunk', 'nature'"
+    description: "Theme: 'minimal-light', 'minimal-dark', 'cyberpunk', 'nature', 'synthwave', 'lcd-retro' (alias: 'minimal')"
     required: false
-    default: "minimal"
+    default: "minimal-light"
+  layout:
+    description: "Badge layout: 'card' (360x140) or 'compact' (220x40)"
+    required: false
+    default: "card"
+  pet:
+    description: "Optional species override (e.g., 'unicorn', 'dragon', 'pysnek', 'byteblob', 'rustling')"
+    required: false
+    default: ""
   show_level:
-    description: "Show level stats on pet SVG"
+    description: "Show level, XP bar, and streak stats on card layout"
     required: false
     default: "true"
+  seasonal:
+    description: "Enable automatic seasonal pixel accessories and weather"
+    required: false
+    default: "true"
+  static:
+    description: "Disable SVG animations for static badges"
+    required: false
+    default: "false"
+  output_path:
+    description: "Output SVG path"
+    required: false
+    default: "dist/pet.svg"
 runs:
   using: "node20"
-  main: "index.js"
+  main: "dist/index.js"
 branding:
   icon: "star"
   color: "purple"
