@@ -14,6 +14,7 @@ import { WAVE10_SPRITES_32 } from './wave10-exact'
 import { WAVE11_SPRITES_32 } from './wave11-exact'
 import { WAVE12_SPRITES_32 } from './wave12-exact'
 import { WAVE13_SPRITES_32 } from './wave13-exact'
+import { WAVE14_SPRITES_32 } from './wave14-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -124,6 +125,10 @@ export type SpeciesId =
   | 'vector_slime'
   | 'gpu_phoenix'
   | 'orchestrator_owl'
+  | 'playwright_panther'
+  | 'pytest_puffin'
+  | 'sensor_bee'
+  | 'wasm_wisp'
 
 export type Feature =
   | 'cat'
@@ -970,6 +975,38 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['wings'],
     pal: { ...base, o: '#27272A', d: '#92400E', b: '#D97706', l: '#FEF3C7', a: '#22D3EE', A: '#FACC15' },
   },
+  playwright_panther: {
+    id: 'playwright_panther',
+    name: 'PANTHER',
+    lang: 'Playwright / E2E Testing',
+    rarity: 'rare',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#0F172A', d: '#1E293B', b: '#334155', l: '#E2E8F0', a: '#22D3EE', A: '#2DD4BF' },
+  },
+  pytest_puffin: {
+    id: 'pytest_puffin',
+    name: 'PUFFIN',
+    lang: 'pytest / Python Testing',
+    rarity: 'rare',
+    features: ['wings'],
+    pal: { ...base, o: '#1E293B', d: '#334155', b: '#F8FAFC', l: '#FFFFFF', a: '#F97316', A: '#10B981' },
+  },
+  sensor_bee: {
+    id: 'sensor_bee',
+    name: 'SENSORBEE',
+    lang: 'PlatformIO / ESP-IDF / Zephyr',
+    rarity: 'rare',
+    features: ['wings', 'antenna'],
+    pal: { ...base, o: '#292524', d: '#44403C', b: '#FACC15', l: '#FEF08A', a: '#38BDF8', A: '#F97316' },
+  },
+  wasm_wisp: {
+    id: 'wasm_wisp',
+    name: 'WASMWISP',
+    lang: 'WebAssembly / WASI',
+    rarity: 'rare',
+    features: ['round'],
+    pal: { ...base, o: '#2E1065', d: '#6D28D9', b: '#8B5CF6', l: '#F5F3FF', a: '#22D3EE', A: '#67E8F9' },
+  },
 }
 
 export const SPECIES_LIST = Object.values(SPECIES)
@@ -1281,7 +1318,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE10_SPRITES_32[species] ??
     WAVE11_SPRITES_32[species] ??
     WAVE12_SPRITES_32[species] ??
-    WAVE13_SPRITES_32[species]
+    WAVE13_SPRITES_32[species] ??
+    WAVE14_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]

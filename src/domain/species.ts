@@ -91,6 +91,10 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   CUDA: 'gpu_phoenix',
   Triton: 'gpu_phoenix',
   MCP: 'mcp_mantis',
+  // Wave 14 — Testing, Embedded/IoT & WebAssembly Pack
+  WebAssembly: 'wasm_wisp',
+  WAT: 'wasm_wisp',
+  WASI: 'wasm_wisp',
 }
 
 export type SpeciesUnlockContext = {

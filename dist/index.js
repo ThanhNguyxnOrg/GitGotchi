@@ -24930,7 +24930,11 @@ var LANGUAGE_TO_SPECIES = {
   // Wave 13 — AI & Agent Pack (100/100 milestone)
   CUDA: "gpu_phoenix",
   Triton: "gpu_phoenix",
-  MCP: "mcp_mantis"
+  MCP: "mcp_mantis",
+  // Wave 14 — Testing, Embedded/IoT & WebAssembly Pack
+  WebAssembly: "wasm_wisp",
+  WAT: "wasm_wisp",
+  WASI: "wasm_wisp"
 };
 function resolveSpecies(ctx) {
   if (ctx.totalCommits >= 7500 && (ctx.streak ?? 0) >= 30 && ctx.isNightCoder) return "oblivion";
@@ -29881,6 +29885,158 @@ var WAVE13_SPRITES_32 = {
   }
 };
 
+// src/sprites/wave14-exact.ts
+var WAVE14_SPRITES_32 = {
+  playwright_panther: {
+    palette: { a: "#13131f", b: "#12121e", c: "#0e0e19", d: "#9edcd2", e: "#2e3e4e", f: "#292e3c", g: "#282a39", h: "#151521", i: "#141420", j: "#202230", k: "#272938", l: "#1c1e2c", m: "#272a39", n: "#181926", o: "#262938", p: "#476473", q: "#242837", r: "#0f1722" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "........a..........bc...........",
+      "......defghhbaii.debjh..........",
+      "......dfhkleemkknnkjjb..........",
+      "......dflbokokkokoallh..........",
+      ".......hiaiiihihhnkho...........",
+      ".......ipppppppppekii...........",
+      "......ddaaggggnbbjapfb..........",
+      "......dddinqknrdpjapmb..........",
+      "......dddrhllrrhplbpkh..........",
+      ".......beeggfeeeehjbb...........",
+      ".......aiieomaiaajihc...........",
+      "........beihggapppbi.......ifma.",
+      ".eeepppe.bgbkkjlllijc......eoqa.",
+      ".eefeeee..agihkahhlmq.....bolh..",
+      ".edddpde...aaalllkoopb....hgh...",
+      ".eddddde..dlllllkkkdkpid..bgi...",
+      ".edppdde..hkglkoqokgkgfq...kkb..",
+      ".eddddp...hokkoooookokqpk..hkg..",
+      "..eeefee..qaeoobkokkqkomk...jk..",
+      "......biggkjbglaoqoakhgfgb..fgi.",
+      ".....afjakollllbkokilekogji.fgi.",
+      ".....blfballcbleoogjhkoogli.fgi.",
+      "......daep....cekeajiokfgjb.qj..",
+      "........qp....cgkqblhkggglhigl..",
+      "..............fkmlilllgfllili...",
+      "............beggnhlhpofllaha....",
+      "............hihgnaifahkklh......",
+      ".............iah...baaab........",
+      "................................"
+    ]
+  },
+  pytest_puffin: {
+    palette: { a: "#22252e", b: "#21242d", c: "#252831", d: "#754d46", e: "#3c3e44", f: "#1e222a", g: "#2a2d35", h: "#fafbf6", i: "#b3c0c2", j: "#faf9f4", k: "#f7f9f4", l: "#292328", m: "#e0d5c1", n: "#f9f8f4", o: "#faf9f5", p: "#c67850", q: "#363940", r: "#fcf9f4" },
+    rows: [
+      "................................",
+      ".............abaac..............",
+      "............bdeeeebf............",
+      ".........ffbbffafaeef...........",
+      "........ghh...ijhibheb..........",
+      "........g.ieiejk.hifea..........",
+      "........g.lmljnnfoibaab.........",
+      "........mppdlonoaniabcf.........",
+      "........lppdpcnnhicikgb.........",
+      "........lppdppaabcikigb.........",
+      ".......apppddpmnnnkhgcd.........",
+      ".......aapppdiinnkiggf..........",
+      ".........cfcaiiiqeggga..........",
+      "............gggceeeggga.........",
+      ".....qicgggb.kkeeeeeeeqc........",
+      "....kqii.dahoohkqeeaeeegb.......",
+      "...qpiehkcjoonkojebeeeeec.......",
+      "...gpjkhibkoooooonbeeeeeea......",
+      "....pkekkckokooonofgeeeeceb.....",
+      "....fhneiboooooookofeeeceec.....",
+      "....aahjkcioooooookmgebeafea....",
+      "....qarrrmakonnononkggqaqqqc....",
+      ".....apokddfkonooooohigggggb....",
+      "......pddbk.iiiknohoooigcgceb...",
+      "......ag....biiiiiinohiiifff....",
+      ".............fcfffbfiia.........",
+      ".............cpg....bb..........",
+      "..........cacppb....pa..........",
+      ".........bpppppa..llpl..........",
+      "..........bcac..babpppf.........",
+      "...................agfa.........",
+      "................................"
+    ]
+  },
+  sensor_bee: {
+    palette: { a: "#cbebee", b: "#c4e7e9", c: "#4a5355", d: "#e5f6f2", e: "#7dd7e2", f: "#9e9b84", g: "#ebd178", h: "#b97d37", i: "#322421", j: "#3b2921", k: "#2d1b17", l: "#6d4937", m: "#413632", n: "#e5a428", o: "#351c14", p: "#fabb22", q: "#f9b61e", r: "#f9ba1b" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "...........ab...................",
+      "..........caaa..................",
+      "..........ddaac.................",
+      "..........dbaeac..........cdde..",
+      "..........bebbab.......fbdaedab.",
+      "..........cabaea.......baeeaaab.",
+      ".......gh.cabaaa......deaaeaaaf.",
+      ".bb....hh..ae.bii.b..daeebeeaaf.",
+      ".hhjk....l.ckccffmciaaeaabaaac..",
+      ".ll.ik...kignjffffidfaaeeeeac...",
+      ".....ji.oikppqpnoideffebdaac....",
+      "......mproorhpprfmfeeffgff......",
+      ".....grggprqqhpgocimhjinpk......",
+      ".....qprrpqprrhrrmmjppmmqmm.....",
+      "....kmrrrqdonporpmjipgmlgrm.....",
+      "....kkrrromonrkprjccprmmpgco....",
+      "....lkrrroklnhonnpmmrpmmppmp....",
+      "....orrqpqoopnhnnmmjprmmrpmp....",
+      "....kpporrrphonpjmijpnmcrlmh....",
+      ".....jhrrnhnhhhnjijnhjjhhjjoik..",
+      ".......okoohhlmkimhjlkjhjjhk....",
+      "........mkhhhmmkkmmjkcohjjh.....",
+      ".......km.kjfbjohklijmmjib......",
+      ".......km..k.llki.lkokm.........",
+      "........l..k.lk.i.mm.kmj........",
+      ".............l..i.i...ik........",
+      "...................j....i.......",
+      "................................"
+    ]
+  },
+  wasm_wisp: {
+    palette: { a: "#39266c", b: "#3f2974", c: "#91f9fe", d: "#b7c6f7", e: "#8e60f3", f: "#513c97", g: "#76c1fa", h: "#859efb", i: "#af81fa", j: "#a27ef6", k: "#754fdc", l: "#744cdc", m: "#8768ef", n: "#815cea", o: "#77f5fe", p: "#8f62f5", q: "#bb94fa", r: "#9367f4" },
+    rows: [
+      "................................",
+      "................................",
+      "..................aba...........",
+      ".................bcb...d........",
+      ".................bcb............",
+      ".................aceb...........",
+      "..............bfghijka..........",
+      ".......d...baaccjiikla...m......",
+      "......n...booojjjiklb....nm.....",
+      "....peq..boiiijijlkb.....qe.....",
+      "...eqe..bciijqqpjklb...d..q.....",
+      "...nqp.bcjjdjeppppkla.ab........",
+      "....p..gjiddpppppppllbcmb.......",
+      "....q..gjddeeppheppplkinb.......",
+      "......ahjdpmmhhnehppeeib........",
+      ".....dbjdemggccgmehmpekb........",
+      ".....acepgcgmmmgcgpphpeqa.......",
+      "....acjhochrrggjgcgegppib.......",
+      "....aoihoepgccohicgegppqb.......",
+      "....aoihoehcciiqicgeohelqa......",
+      "....boihoegcjiiiocgeohrlqa......",
+      "....aoihoegcjgiqcohmohejqa......",
+      "....aojhoegcjjocogeeohkiqa......",
+      ".....bdegegcgmmgmemchkkqb.......",
+      ".....adlhneocgmmmhchkklqa.i.....",
+      "......ajkkhemgooggkkdmqd..qr....",
+      ".......qjklhmkhhkkkkkqq..mqe....",
+      ".......bdqlklkklkkkqqqa.mqm.....",
+      "........abdiklklkqqqba.jee......",
+      "..........bbqqqqqbbb............",
+      "............baaab...............",
+      "................................"
+    ]
+  }
+};
+
 // src/sprites/core.ts
 var MOODS = [
   { id: "happy", label: "HAPPY", rule: "Commits in the last 24h" },
@@ -30698,6 +30854,38 @@ var SPECIES = {
     rarity: "epic",
     features: ["wings"],
     pal: { ...base, o: "#27272A", d: "#92400E", b: "#D97706", l: "#FEF3C7", a: "#22D3EE", A: "#FACC15" }
+  },
+  playwright_panther: {
+    id: "playwright_panther",
+    name: "PANTHER",
+    lang: "Playwright / E2E Testing",
+    rarity: "rare",
+    features: ["cat", "tail"],
+    pal: { ...base, o: "#0F172A", d: "#1E293B", b: "#334155", l: "#E2E8F0", a: "#22D3EE", A: "#2DD4BF" }
+  },
+  pytest_puffin: {
+    id: "pytest_puffin",
+    name: "PUFFIN",
+    lang: "pytest / Python Testing",
+    rarity: "rare",
+    features: ["wings"],
+    pal: { ...base, o: "#1E293B", d: "#334155", b: "#F8FAFC", l: "#FFFFFF", a: "#F97316", A: "#10B981" }
+  },
+  sensor_bee: {
+    id: "sensor_bee",
+    name: "SENSORBEE",
+    lang: "PlatformIO / ESP-IDF / Zephyr",
+    rarity: "rare",
+    features: ["wings", "antenna"],
+    pal: { ...base, o: "#292524", d: "#44403C", b: "#FACC15", l: "#FEF08A", a: "#38BDF8", A: "#F97316" }
+  },
+  wasm_wisp: {
+    id: "wasm_wisp",
+    name: "WASMWISP",
+    lang: "WebAssembly / WASI",
+    rarity: "rare",
+    features: ["round"],
+    pal: { ...base, o: "#2E1065", d: "#6D28D9", b: "#8B5CF6", l: "#F5F3FF", a: "#22D3EE", A: "#67E8F9" }
   }
 };
 var SPECIES_LIST = Object.values(SPECIES);
@@ -30963,7 +31151,7 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
     else stamp(g, ["e..e", "e..e"], 14, 18);
     return { grid: g, topY: 11 };
   }
-  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species] ?? WAVE10_SPRITES_32[species] ?? WAVE11_SPRITES_32[species] ?? WAVE12_SPRITES_32[species] ?? WAVE13_SPRITES_32[species];
+  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species] ?? WAVE10_SPRITES_32[species] ?? WAVE11_SPRITES_32[species] ?? WAVE12_SPRITES_32[species] ?? WAVE13_SPRITES_32[species] ?? WAVE14_SPRITES_32[species];
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y];
@@ -31331,7 +31519,9 @@ var FLYERS = /* @__PURE__ */ new Set([
   "worldroot",
   "oblivion",
   "gpu_phoenix",
-  "orchestrator_owl"
+  "orchestrator_owl",
+  "sensor_bee",
+  "wasm_wisp"
 ]);
 var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus", "astral_leviathan", "rag_jellyfish"]);
 function renderPetArt(species, stage, mood, accessory, theme, x, y, s, animate) {
