@@ -31105,19 +31105,38 @@ function findCrownAnchor(g, rawBounds, species, stage) {
     }
   }
   if (topY < 0) return { topY: 4, crownCx: 16 };
-  let sumX = 0;
-  let count = 0;
-  const endY = Math.min(GRID_SIZE - 1, topY + 4);
+  const endY = Math.min(GRID_SIZE - 1, topY + 6);
+  const colCount = new Array(GRID_SIZE).fill(0);
   for (let y = topY; y <= endY; y++) {
     for (let x = 0; x < GRID_SIZE; x++) {
-      if (g[y][x]) {
-        sumX += x;
-        count++;
-      }
+      if (g[y][x]) colCount[x]++;
     }
   }
-  const crownCx = count > 0 ? Math.round(sumX / count) : 16;
-  return { topY, crownCx };
+  let bestCount = 0;
+  let bestCx = 16;
+  let bestDist = Infinity;
+  let i = 0;
+  while (i < GRID_SIZE) {
+    if (colCount[i] === 0) {
+      i++;
+      continue;
+    }
+    let sumX = 0;
+    let count = 0;
+    while (i < GRID_SIZE && colCount[i] > 0) {
+      sumX += i * colCount[i];
+      count += colCount[i];
+      i++;
+    }
+    const cx = Math.round(sumX / count);
+    const dist = Math.abs(cx - 16);
+    if (count > bestCount || count === bestCount && dist < bestDist) {
+      bestCount = count;
+      bestCx = cx;
+      bestDist = dist;
+    }
+  }
+  return { topY, crownCx: bestCx };
 }
 function stampAccessoryOnCrown(g, accessory, topY, crownCx) {
   const a = ACCESSORIES[accessory];
