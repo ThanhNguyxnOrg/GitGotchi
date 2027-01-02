@@ -49,13 +49,13 @@ export const MOOD_PRIORITY_RULES: Array<{ priority: number; mood: Mood; name: st
 
 export const SEASONAL_CATALOG: Array<{ event: string; window: string; accessory: string; weather: string }> = [
   { event: 'New Year', window: 'Dec 31 – Jan 2', accessory: 'Winter hat', weather: 'Stars' },
-  { event: 'Lunar New Year (Tet)', window: 'Verified lookup ±2 days', accessory: 'Flower crown', weather: 'Fireflies' },
+  { event: 'Lunar New Year (Tet)', window: 'Dynamic lunisolar 1/1 ±2 days', accessory: 'Flower crown', weather: 'Fireflies' },
   { event: "Valentine's Day", window: 'Feb 13 – Feb 15', accessory: 'Flower crown', weather: 'Stars' },
   { event: 'Pi Day', window: 'Mar 14', accessory: 'Flower crown', weather: 'Clear' },
   { event: 'Easter', window: 'Anonymous Gregorian ±1 day', accessory: 'Flower crown', weather: 'Clear' },
   { event: 'Star Wars Day', window: 'May 4', accessory: 'None', weather: 'Stars' },
   { event: "Programmer's Day", window: '256th day (Sep 12 / 13)', accessory: 'Straw hat', weather: 'Fireflies' },
-  { event: 'Mid-Autumn Festival', window: 'Verified lookup ±1 day', accessory: 'Witch hat', weather: 'Stars' },
+  { event: 'Mid-Autumn Festival', window: 'Dynamic lunisolar 8/15 ±1 day', accessory: 'Witch hat', weather: 'Stars' },
   { event: 'Halloween', window: 'Oct 25 – Oct 31', accessory: 'Witch hat', weather: 'Fireflies' },
   { event: 'Christmas', window: 'Dec 20 – Dec 26', accessory: 'Winter hat', weather: 'Snow' },
 ]

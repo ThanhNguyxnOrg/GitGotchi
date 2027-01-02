@@ -36,36 +36,38 @@ export function calculateEaster(year: number): { month: number; day: number } {
   return { month, day }
 }
 
-/** Verified Lunar New Year (Tet) Gregorian dates (month, day). */
-const LUNAR_NEW_YEAR_DATES: Record<number, [number, number]> = {
-  2024: [2, 10],
-  2025: [1, 29],
-  2026: [2, 17],
-  2027: [2, 6],
-  2028: [1, 26],
-  2029: [2, 13],
-  2030: [2, 3],
-  2031: [1, 23],
-  2032: [2, 11],
-  2033: [1, 31],
-  2034: [2, 19],
-  2035: [2, 8],
+/**
+ * Read lunar (Chinese lunisolar) month & day for any Gregorian date using the
+ * built-in Intl ICU calendar — works indefinitely with zero hardcoded tables.
+ */
+function getLunarMD(date: Date, timezone: string): { lunarMonth: number; lunarDay: number } {
+  const formatter = new Intl.DateTimeFormat('en-US-u-ca-chinese', {
+    timeZone: timezone,
+    month: 'numeric',
+    day: 'numeric',
+  })
+  const parts = Object.fromEntries(formatter.formatToParts(date).map((p) => [p.type, p.value]))
+  // Leap months can look like "6bis" — parseInt extracts the numeric month.
+  return {
+    lunarMonth: Number.parseInt(parts.month ?? '0', 10),
+    lunarDay: Number.parseInt(parts.day ?? '0', 10),
+  }
 }
 
-/** Verified Mid-Autumn Festival (15th day of 8th lunar month) Gregorian dates. */
-const MID_AUTUMN_DATES: Record<number, [number, number]> = {
-  2024: [9, 17],
-  2025: [10, 6],
-  2026: [9, 25],
-  2027: [9, 15],
-  2028: [10, 3],
-  2029: [9, 22],
-  2030: [9, 12],
-  2031: [10, 1],
-  2032: [9, 19],
-  2033: [9, 8],
-  2034: [9, 27],
-  2035: [9, 16],
+/** Check if any day within ±radiusDays of `date` matches the target lunar month/day. */
+function isNearLunarDate(
+  date: Date,
+  timezone: string,
+  targetMonth: number,
+  targetDay: number,
+  radiusDays: number,
+): boolean {
+  for (let offset = -radiusDays; offset <= radiusDays; offset++) {
+    const candidate = new Date(date.getTime() + offset * 24 * 60 * 60 * 1000)
+    const { lunarMonth, lunarDay } = getLunarMD(candidate, timezone)
+    if (lunarMonth === targetMonth && lunarDay === targetDay) return true
+  }
+  return false
 }
 
 export function isLeapYear(year: number): boolean {
@@ -131,15 +133,9 @@ export function getSeasonalEvent(date: Date = new Date(), timezone = 'UTC'): Sea
     return { id: 'programmer_day', label: 'DEV DAY', accessory: 'summer', weather: 'fireflies' }
   }
 
-  // Lunar New Year / Tet (within +/- 2 days)
-  const tet = LUNAR_NEW_YEAR_DATES[year]
-  if (tet) {
-    const target = Date.UTC(year, tet[0] - 1, tet[1])
-    const current = Date.UTC(year, month - 1, day)
-    const diffDays = Math.abs((current - target) / (1000 * 60 * 60 * 24))
-    if (diffDays <= 2) {
-      return { id: 'lunar_new_year', label: 'LUNAR NEW YEAR', accessory: 'spring', weather: 'fireflies' }
-    }
+  // Lunar New Year / Tet (dynamic lunisolar 1/1 within +/- 2 days)
+  if (isNearLunarDate(date, timezone, 1, 1, 2)) {
+    return { id: 'lunar_new_year', label: 'LUNAR NEW YEAR', accessory: 'spring', weather: 'fireflies' }
   }
 
   // Easter (exact day +/- 1)
@@ -153,15 +149,9 @@ export function getSeasonalEvent(date: Date = new Date(), timezone = 'UTC'): Sea
     }
   }
 
-  // Mid-Autumn Festival (exact day +/- 1)
-  const mid = MID_AUTUMN_DATES[year]
-  if (mid) {
-    const target = Date.UTC(year, mid[0] - 1, mid[1])
-    const current = Date.UTC(year, month - 1, day)
-    const diffDays = Math.abs((current - target) / (1000 * 60 * 60 * 24))
-    if (diffDays <= 1) {
-      return { id: 'mid_autumn', label: 'MID AUTUMN', accessory: 'autumn', weather: 'stars' }
-    }
+  // Mid-Autumn Festival (dynamic lunisolar 8/15 within +/- 1 day)
+  if (isNearLunarDate(date, timezone, 8, 15, 1)) {
+    return { id: 'mid_autumn', label: 'MID AUTUMN', accessory: 'autumn', weather: 'stars' }
   }
 
   return null

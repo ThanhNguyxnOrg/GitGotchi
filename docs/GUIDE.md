@@ -72,13 +72,13 @@ Every commit awards **10 XP**. Levels advance every **400 XP** (capped at 999). 
 | Holiday / Event | Date Window | Accessory | Weather |
 | :--- | :--- | :--- | :--- |
 | New Year | Dec 31 – Jan 2 | Winter hat | Stars |
-| Lunar New Year (Tet) | Verified lookup ±2 days | Flower crown | Fireflies |
+| Lunar New Year (Tet) | Dynamic lunisolar 1/1 ±2 days | Flower crown | Fireflies |
 | Valentine's Day | Feb 13 – Feb 15 | Flower crown | Stars |
 | Pi Day | Mar 14 | Flower crown | Clear |
 | Easter | Anonymous Gregorian ±1 day | Flower crown | Clear |
 | Star Wars Day | May 4 | None | Stars |
 | Programmer's Day | 256th day (Sep 12 / 13) | Straw hat | Fireflies |
-| Mid-Autumn Festival | Verified lookup ±1 day | Witch hat | Stars |
+| Mid-Autumn Festival | Dynamic lunisolar 8/15 ±1 day | Witch hat | Stars |
 | Halloween | Oct 25 – Oct 31 | Witch hat | Fireflies |
 | Christmas | Dec 20 – Dec 26 | Winter hat | Snow |
 

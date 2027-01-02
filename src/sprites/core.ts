@@ -690,7 +690,40 @@ function scaleGridForStage(src: Grid, stage: Exclude<Stage, 'egg'>): Grid {
   return out
 }
 
-function findCrownAnchor(g: Grid): { topY: number; crownCx: number } {
+/** Manual head-crown anchors for asymmetric sprites where tails/horns sit higher than the head. */
+const HEAD_ANCHORS: Partial<Record<SpeciesId, { topY: number; crownCx: number }>> = {
+  unicorn: { topY: 4, crownCx: 9 },
+  kitsune: { topY: 8, crownCx: 6 },
+}
+
+function getStageBounds(src: Grid): { minX: number; maxX: number; maxY: number } | null {
+  let maxY = -1
+  let minX = GRID_SIZE
+  let maxX = -1
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (src[y][x]) {
+        if (y > maxY) maxY = y
+        if (x < minX) minX = x
+        if (x > maxX) maxX = x
+      }
+    }
+  }
+  return maxY < 0 ? null : { minX, maxX, maxY }
+}
+
+function findCrownAnchor(g: Grid, rawBounds: { minX: number; maxX: number; maxY: number } | null, species: SpeciesId, stage: Exclude<Stage, 'egg'>): { topY: number; crownCx: number } {
+  const override = HEAD_ANCHORS[species]
+  if (override && rawBounds) {
+    if (stage === 'adult') return override
+    const factor = stage === 'baby' ? 0.72 : 0.86
+    const anchorX = (rawBounds.minX + rawBounds.maxX) / 2
+    const anchorY = rawBounds.maxY
+    return {
+      topY: Math.round(anchorY - (anchorY - override.topY) * factor),
+      crownCx: Math.round(anchorX + (override.crownCx - anchorX) * factor),
+    }
+  }
   let topY = -1
   for (let y = 0; y < GRID_SIZE; y++) {
     if (g[y].some(Boolean)) {
@@ -770,8 +803,9 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
         }
       }
     }
+    const rawBounds = getStageBounds(g)
     const scaled = scaleGridForStage(g, stage)
-    const { topY, crownCx } = findCrownAnchor(scaled)
+    const { topY, crownCx } = findCrownAnchor(scaled, rawBounds, species, stage)
     if (accessory !== 'none') {
       stampAccessoryOnCrown(scaled, accessory, topY, crownCx)
     }
@@ -789,8 +823,9 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
         if (ch && ch !== '.') g[y][x] = ch
       }
     }
+    const rawBounds = getStageBounds(g)
     const scaled = scaleGridForStage(g, stage)
-    const { topY, crownCx } = findCrownAnchor(scaled)
+    const { topY, crownCx } = findCrownAnchor(scaled, rawBounds, species, stage)
     if (accessory !== 'none') {
       stampAccessoryOnCrown(scaled, accessory, topY, crownCx)
     }

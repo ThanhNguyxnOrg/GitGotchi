@@ -24019,34 +24019,26 @@ function calculateEaster(year) {
   const day = (h + l - 7 * m + 114) % 31 + 1;
   return { month, day };
 }
-var LUNAR_NEW_YEAR_DATES = {
-  2024: [2, 10],
-  2025: [1, 29],
-  2026: [2, 17],
-  2027: [2, 6],
-  2028: [1, 26],
-  2029: [2, 13],
-  2030: [2, 3],
-  2031: [1, 23],
-  2032: [2, 11],
-  2033: [1, 31],
-  2034: [2, 19],
-  2035: [2, 8]
-};
-var MID_AUTUMN_DATES = {
-  2024: [9, 17],
-  2025: [10, 6],
-  2026: [9, 25],
-  2027: [9, 15],
-  2028: [10, 3],
-  2029: [9, 22],
-  2030: [9, 12],
-  2031: [10, 1],
-  2032: [9, 19],
-  2033: [9, 8],
-  2034: [9, 27],
-  2035: [9, 16]
-};
+function getLunarMD(date, timezone) {
+  const formatter = new Intl.DateTimeFormat("en-US-u-ca-chinese", {
+    timeZone: timezone,
+    month: "numeric",
+    day: "numeric"
+  });
+  const parts = Object.fromEntries(formatter.formatToParts(date).map((p) => [p.type, p.value]));
+  return {
+    lunarMonth: Number.parseInt(parts.month ?? "0", 10),
+    lunarDay: Number.parseInt(parts.day ?? "0", 10)
+  };
+}
+function isNearLunarDate(date, timezone, targetMonth, targetDay, radiusDays) {
+  for (let offset = -radiusDays; offset <= radiusDays; offset++) {
+    const candidate = new Date(date.getTime() + offset * 24 * 60 * 60 * 1e3);
+    const { lunarMonth, lunarDay } = getLunarMD(candidate, timezone);
+    if (lunarMonth === targetMonth && lunarDay === targetDay) return true;
+  }
+  return false;
+}
 function isLeapYear(year) {
   return year % 4 === 0 && year % 100 !== 0 || year % 400 === 0;
 }
@@ -24091,14 +24083,8 @@ function getSeasonalEvent(date = /* @__PURE__ */ new Date(), timezone = "UTC") {
   if (month === prog.month && day === prog.day) {
     return { id: "programmer_day", label: "DEV DAY", accessory: "summer", weather: "fireflies" };
   }
-  const tet = LUNAR_NEW_YEAR_DATES[year];
-  if (tet) {
-    const target = Date.UTC(year, tet[0] - 1, tet[1]);
-    const current = Date.UTC(year, month - 1, day);
-    const diffDays = Math.abs((current - target) / (1e3 * 60 * 60 * 24));
-    if (diffDays <= 2) {
-      return { id: "lunar_new_year", label: "LUNAR NEW YEAR", accessory: "spring", weather: "fireflies" };
-    }
+  if (isNearLunarDate(date, timezone, 1, 1, 2)) {
+    return { id: "lunar_new_year", label: "LUNAR NEW YEAR", accessory: "spring", weather: "fireflies" };
   }
   const easter = calculateEaster(year);
   {
@@ -24109,14 +24095,8 @@ function getSeasonalEvent(date = /* @__PURE__ */ new Date(), timezone = "UTC") {
       return { id: "easter", label: "EASTER", accessory: "spring", weather: "none" };
     }
   }
-  const mid = MID_AUTUMN_DATES[year];
-  if (mid) {
-    const target = Date.UTC(year, mid[0] - 1, mid[1]);
-    const current = Date.UTC(year, month - 1, day);
-    const diffDays = Math.abs((current - target) / (1e3 * 60 * 60 * 24));
-    if (diffDays <= 1) {
-      return { id: "mid_autumn", label: "MID AUTUMN", accessory: "autumn", weather: "stars" };
-    }
+  if (isNearLunarDate(date, timezone, 8, 15, 1)) {
+    return { id: "mid_autumn", label: "MID AUTUMN", accessory: "autumn", weather: "stars" };
   }
   return null;
 }
@@ -27473,7 +27453,37 @@ function scaleGridForStage(src, stage) {
   }
   return out;
 }
-function findCrownAnchor(g) {
+var HEAD_ANCHORS = {
+  unicorn: { topY: 4, crownCx: 9 },
+  kitsune: { topY: 8, crownCx: 6 }
+};
+function getStageBounds(src) {
+  let maxY = -1;
+  let minX = GRID_SIZE;
+  let maxX = -1;
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (src[y][x]) {
+        if (y > maxY) maxY = y;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+      }
+    }
+  }
+  return maxY < 0 ? null : { minX, maxX, maxY };
+}
+function findCrownAnchor(g, rawBounds, species, stage) {
+  const override = HEAD_ANCHORS[species];
+  if (override && rawBounds) {
+    if (stage === "adult") return override;
+    const factor = stage === "baby" ? 0.72 : 0.86;
+    const anchorX = (rawBounds.minX + rawBounds.maxX) / 2;
+    const anchorY = rawBounds.maxY;
+    return {
+      topY: Math.round(anchorY - (anchorY - override.topY) * factor),
+      crownCx: Math.round(anchorX + (override.crownCx - anchorX) * factor)
+    };
+  }
   let topY = -1;
   for (let y = 0; y < GRID_SIZE; y++) {
     if (g[y].some(Boolean)) {
@@ -27540,8 +27550,9 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
         }
       }
     }
+    const rawBounds = getStageBounds(g);
     const scaled = scaleGridForStage(g, stage);
-    const { topY: topY2, crownCx } = findCrownAnchor(scaled);
+    const { topY: topY2, crownCx } = findCrownAnchor(scaled, rawBounds, species, stage);
     if (accessory !== "none") {
       stampAccessoryOnCrown(scaled, accessory, topY2, crownCx);
     }
@@ -27557,8 +27568,9 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
         if (ch && ch !== ".") g[y][x] = ch;
       }
     }
+    const rawBounds = getStageBounds(g);
     const scaled = scaleGridForStage(g, stage);
-    const { topY: topY2, crownCx } = findCrownAnchor(scaled);
+    const { topY: topY2, crownCx } = findCrownAnchor(scaled, rawBounds, species, stage);
     if (accessory !== "none") {
       stampAccessoryOnCrown(scaled, accessory, topY2, crownCx);
     }
