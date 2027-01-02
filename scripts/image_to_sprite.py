@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-🎨 Image to Sprite Converter
+ðŸŽ¨ Image to Sprite Converter
 ============================
 Converts pixel art images to the sprite string format used in GitGotchi.
 
@@ -218,7 +218,7 @@ class SpriteConverter:
 
 def main():
     parser = argparse.ArgumentParser(
-        description='🎨 Convert pixel art images to GitGotchi sprite format',
+        description='ðŸŽ¨ Convert pixel art images to GitGotchi sprite format',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -238,7 +238,7 @@ Color Legend:
     )
     
     parser.add_argument('image', help='Path to the input image')
-    parser.add_argument('--size', '-s', type=int, default=16,
+    parser.add_argument('--size', '-s', type=int, default=32,
                         help='Output sprite size (default: 16)')
     parser.add_argument('--output', '-o', help='Save output to file')
     parser.add_argument('--name', '-n', help='Sprite name for JS output')
@@ -260,7 +260,7 @@ Color Legend:
     converter = SpriteConverter(size=args.size)
     
     if not args.quiet:
-        print(f"🎨 Converting: {args.image}")
+        print(f"ðŸŽ¨ Converting: {args.image}")
         print(f"   Target size: {args.size}x{args.size}")
     
     result = converter.convert(args.image)
@@ -293,7 +293,7 @@ Color Legend:
     # Save or print
     if args.output:
         Path(args.output).write_text(output)
-        print(f"✅ Saved to: {args.output}")
+        print(f"âœ… Saved to: {args.output}")
     else:
         print(output)
     
