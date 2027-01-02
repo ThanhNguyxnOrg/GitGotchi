@@ -4,7 +4,7 @@
 
 All previews below are generated directly from `src/svg/renderer.ts` via `npm run gallery`.
 
-- **Live interactive studio & docs:** https://thanhnguyxn.cv/GitGotchi/
+- **Live interactive studio & docs:** https://thanhnguyxnorg.github.io/GitGotchi/
 - **Complete rules & inputs reference:** [docs/GUIDE.md](docs/GUIDE.md)
 
 ---

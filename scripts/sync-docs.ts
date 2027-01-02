@@ -39,7 +39,7 @@ function writeGalleryMd() {
 
 All previews below are generated directly from \`src/svg/renderer.ts\` via \`npm run gallery\`.
 
-- **Live interactive studio & docs:** https://thanhnguyxn.cv/GitGotchi/
+- **Live interactive studio & docs:** https://thanhnguyxnorg.github.io/GitGotchi/
 - **Complete rules & inputs reference:** [docs/GUIDE.md](docs/GUIDE.md)
 
 ---
@@ -107,7 +107,7 @@ function writeGuideMd() {
 
 GitGotchi automatically detects your pet from your GitHub activity. There is no manual species override in the Action.
 
-- **Interactive site:** https://thanhnguyxn.cv/GitGotchi/
+- **Interactive site:** https://thanhnguyxnorg.github.io/GitGotchi/
 - **Visual gallery (${SPECIES_LIST.length} species):** [../GALLERY.md](../GALLERY.md)
 
 ---

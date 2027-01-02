@@ -9,7 +9,7 @@
 <div align="center">
   <img src="docs/social-preview.png" alt="GitGotchi" width="640" />
   <br /><br />
-  <a href="https://thanhnguyxn.cv/GitGotchi/"><strong>Live Studio &amp; Docs</strong></a> ·
+  <a href="https://thanhnguyxnorg.github.io/GitGotchi/"><strong>Live Studio &amp; Docs</strong></a> ·
   <a href="GALLERY.md"><strong>54-Species Gallery</strong></a> ·
   <a href="docs/GUIDE.md"><strong>Reference Guide</strong></a>
 </div>
@@ -105,7 +105,7 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
 
 ## 🦁 Pet Roster, Themes & Moods
 
-👉 **[View the full 54-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxn.cv/GitGotchi/)**
+👉 **[View the full 54-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxnorg.github.io/GitGotchi/)**
 
 ---
 
