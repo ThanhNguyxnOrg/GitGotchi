@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Check,
   Copy,
@@ -54,7 +54,75 @@ const CURATED_COMPACTS: SpeciesId[] = [
   'whale',
   'blood',
   'astro',
+  'vue',
+  'gleam',
+  'sql',
+  'nix',
 ]
+
+const EVO_CHAPTERS: Array<{
+  stage: Stage
+  mood: Mood
+  level: number
+  xp: number
+  streak: number
+  commits: string
+  title: string
+  copy: string
+}> = [
+  {
+    stage: 'egg',
+    mood: 'sleeping',
+    level: 1,
+    xp: 40,
+    streak: 1,
+    commits: '0 commits',
+    title: 'Egg',
+    copy: 'A fresh profile starts dormant. Add the workflow file and wait for your first push.',
+  },
+  {
+    stage: 'baby',
+    mood: 'chill',
+    level: 6,
+    xp: 180,
+    streak: 5,
+    commits: '10+ commits',
+    title: 'Baby',
+    copy: 'Early commits hatch your language pet and start tracking your daily streak.',
+  },
+  {
+    stage: 'teen',
+    mood: 'happy',
+    level: 18,
+    xp: 290,
+    streak: 14,
+    commits: '50+ commits',
+    title: 'Teen',
+    copy: 'Consistent pushes unlock badges, weather particles, and sharper expressions.',
+  },
+  {
+    stage: 'adult',
+    mood: 'hyper',
+    level: 42,
+    xp: 360,
+    streak: 32,
+    commits: '200+ commits',
+    title: 'Adult',
+    copy: 'Full evolution with seasonal accessories and mythical unlocks ready when you cross milestones.',
+  },
+]
+
+function getInitialDarkUi(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    const saved = window.localStorage.getItem('gitgotchi-theme')
+    if (saved === 'dark') return true
+    if (saved === 'light') return false
+  } catch {
+    // ignore storage errors
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+}
 
 const MATCHER_LANGUAGES = Object.keys(LANGUAGE_TO_SPECIES)
 
@@ -91,7 +159,34 @@ export function App() {
   const [route, setRoute] = useState<PageRoute>(() =>
     typeof window !== 'undefined' ? parseRoute(window.location.hash) : 'home',
   )
-  const [darkUi, setDarkUi] = useState(false)
+  const [darkUi, setDarkUi] = useState<boolean>(getInitialDarkUi)
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)')
+    if (!mq) return
+    const onChange = (e: MediaQueryListEvent) => {
+      try {
+        if (window.localStorage.getItem('gitgotchi-theme')) return
+      } catch {
+        // ignore storage errors
+      }
+      setDarkUi(e.matches)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  function toggleTheme() {
+    setDarkUi((prev) => {
+      const next = !prev
+      try {
+        window.localStorage.setItem('gitgotchi-theme', next ? 'dark' : 'light')
+      } catch {
+        // ignore storage errors
+      }
+      return next
+    })
+  }
 
   useEffect(() => {
     const onHashChange = () => {
@@ -126,6 +221,69 @@ export function App() {
   const [setupTab, setSetupTab] = useState<SetupTab>('workflow')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
+  // Scroll-craft state (Home route only)
+  const heroRef = useRef<HTMLElement | null>(null)
+  const evoRef = useRef<HTMLElement | null>(null)
+  const wipeRef = useRef<HTMLElement | null>(null)
+  const railRef = useRef<HTMLElement | null>(null)
+  const [evoIdx, setEvoIdx] = useState(0)
+  const [evoProgress, setEvoProgress] = useState(0)
+  const [wipePct, setWipePct] = useState(46)
+  const [wipeManual, setWipeManual] = useState(false)
+
+  useEffect(() => {
+    if (route !== 'home') return
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    if (reduced) {
+      setEvoIdx(3)
+      setEvoProgress(1)
+      return
+    }
+    let raf = 0
+    const clamp = (v: number) => Math.max(0, Math.min(1, v))
+    const update = () => {
+      raf = 0
+      const vh = window.innerHeight || 1
+
+      if (heroRef.current) {
+        const r = heroRef.current.getBoundingClientRect()
+        const p = clamp(-r.top / Math.max(r.height, 1))
+        heroRef.current.style.setProperty('--hero-p', p.toFixed(4))
+      }
+
+      if (evoRef.current) {
+        const r = evoRef.current.getBoundingClientRect()
+        const span = Math.max(r.height - vh, 1)
+        const p = clamp(-r.top / span)
+        setEvoProgress(p)
+        setEvoIdx(Math.min(3, Math.floor(p * 4)))
+      }
+
+      if (wipeRef.current && !wipeManual) {
+        const r = wipeRef.current.getBoundingClientRect()
+        const p = clamp((vh * 0.85 - r.top) / (vh * 0.75 + r.height * 0.4))
+        setWipePct(Math.round(14 + p * 72))
+      }
+
+      if (railRef.current) {
+        const r = railRef.current.getBoundingClientRect()
+        const p = clamp((vh - r.top) / (vh + r.height))
+        railRef.current.style.setProperty('--rail-p', p.toFixed(4))
+      }
+    }
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [route, wipeManual])
+
   const heroMainSvg = useMemo(
     () =>
       renderBadge({
@@ -145,6 +303,69 @@ export function App() {
         clipId: 'hero-main-clip',
       }),
     [heroTheme],
+  )
+
+  const activeEvo = EVO_CHAPTERS[evoIdx]
+  const evoSvg = useMemo(
+    () =>
+      renderBadge({
+        theme: darkUi ? 'minimal-dark' : 'minimal-light',
+        layout: 'card',
+        species: 'pysnek',
+        stage: activeEvo.stage,
+        mood: activeEvo.mood,
+        level: activeEvo.level,
+        xp: activeEvo.xp,
+        xpMax: 400,
+        streak: activeEvo.streak,
+        best: Math.max(activeEvo.streak, 12),
+        weather: activeEvo.stage === 'adult' ? 'fireflies' : activeEvo.stage === 'teen' ? 'stars' : 'none',
+        minis: activeEvo.stage === 'adult' ? ['200+', '30D'] : activeEvo.stage === 'teen' ? ['50+'] : [],
+        animate: true,
+        clipId: `evo-clip-${activeEvo.stage}`,
+      }),
+    [activeEvo, darkUi],
+  )
+
+  const wipeLightSvg = useMemo(
+    () =>
+      renderBadge({
+        theme: 'minimal-light',
+        layout: 'card',
+        species: 'rustling',
+        stage: 'adult',
+        mood: 'happy',
+        level: 28,
+        xp: 310,
+        xpMax: 400,
+        streak: 19,
+        best: 40,
+        minis: ['100+', '7D'],
+        animate: false,
+        clipId: 'wipe-light-clip',
+      }),
+    [],
+  )
+
+  const wipeDarkSvg = useMemo(
+    () =>
+      renderBadge({
+        theme: 'cyberpunk',
+        layout: 'card',
+        species: 'rustling',
+        stage: 'adult',
+        mood: 'hyper',
+        level: 28,
+        xp: 310,
+        xpMax: 400,
+        streak: 19,
+        best: 40,
+        weather: 'stars',
+        minis: ['100+', '7D'],
+        animate: false,
+        clipId: 'wipe-dark-clip',
+      }),
+    [],
   )
 
   const matcherSpecies = LANGUAGE_TO_SPECIES[matcherLang] ?? 'cat'
@@ -304,7 +525,7 @@ jobs:
             <button
               type="button"
               className="btn"
-              onClick={() => setDarkUi((d) => !d)}
+              onClick={toggleTheme}
               aria-label="Toggle color theme"
             >
               {darkUi ? <Sun size={15} /> : <Moon size={15} />}
@@ -326,7 +547,8 @@ jobs:
         {/* HOME / OVERVIEW */}
         {route === 'home' && (
           <>
-            <section className="hero">
+            {/* Act 1: Dimensional layered hero */}
+            <section ref={heroRef} className="hero hero-layered">
               <div className="container hero-grid">
                 <div className="hero-lead">
                   <h1>A pixel pet generated from your GitHub.</h1>
@@ -358,7 +580,9 @@ jobs:
 
                 <div className="hero-showcase">
                   <div className="hero-mat">
+                    <span className="hero-float hero-float-top mono" aria-hidden="true">32×32 SVG</span>
                     <div className="hero-card-frame" dangerouslySetInnerHTML={{ __html: heroMainSvg }} />
+                    <span className="hero-float hero-float-bottom mono" aria-hidden="true">AUTO-DETECT</span>
                   </div>
                   <div className="hero-theme-row" role="group" aria-label="Preview hero theme">
                     {(['cyberpunk', 'minimal-dark', 'lcd-retro', 'synthwave', 'nature'] as ThemeId[]).map((t) => (
@@ -377,51 +601,80 @@ jobs:
               </div>
             </section>
 
-            {/* Curated Static Compact Samples */}
-            <section className="section section-tight section-bordered">
-              <div className="container">
-                <div className="strip-head">
-                  <h2>Compact 220×40 badges</h2>
-                  <a
-                    href="#/roster"
-                    className="text-link"
-                    onClick={(e) => { e.preventDefault(); navigate('roster') }}
-                  >
-                    View all {SPECIES_LIST.length}
-                  </a>
-                </div>
-                <div className="compact-strip">
-                  {CURATED_COMPACTS.map((spId) => {
-                    const svg = renderBadge({
-                      theme: darkUi ? 'minimal-dark' : 'minimal-light',
-                      layout: 'compact',
-                      species: spId,
-                      stage: 'adult',
-                      mood: 'happy',
-                      level: 16,
-                      xp: 260,
-                      xpMax: 400,
-                      streak: 12,
-                      animate: false,
-                      clipId: `cur-${spId}`,
-                    })
-                    return (
-                      <button
-                        key={spId}
-                        type="button"
-                        className="compact-sample"
-                        onClick={() => jumpToPlayground(spId)}
-                        title={`Preview ${SPECIES[spId].name}`}
-                      >
-                        <div dangerouslySetInnerHTML={{ __html: svg }} />
-                      </button>
-                    )
-                  })}
+            {/* Act 2 (Peak): Sticky scroll-scrubbed evolution stage */}
+            <section ref={evoRef} className="evo-track section-bordered">
+              <div className="evo-sticky">
+                <div className="container evo-grid">
+                  <div className="evo-copy-col">
+                    <p className="evo-kicker">Scroll to evolve</p>
+                    <h2 className="evo-title">{activeEvo.title}</h2>
+                    <p className="evo-desc">{activeEvo.copy}</p>
+                    <div className="evo-steps" role="group" aria-label="Evolution stages">
+                      {EVO_CHAPTERS.map((ch, idx) => (
+                        <button
+                          key={ch.stage}
+                          type="button"
+                          className="evo-step-btn"
+                          data-active={idx === evoIdx}
+                          onClick={() => setEvoIdx(idx)}
+                        >
+                          <span className="evo-step-name">{ch.title}</span>
+                          <span className="evo-step-meta mono">{ch.commits}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="evo-progress-track" aria-hidden="true">
+                      <div className="evo-progress-fill" style={{ width: `${Math.round(evoProgress * 100)}%` }} />
+                    </div>
+                  </div>
+                  <div className="evo-stage-mat">
+                    <div className="evo-card-frame" dangerouslySetInnerHTML={{ __html: evoSvg }} />
+                  </div>
                 </div>
               </div>
             </section>
 
-            {/* Interactive Language Matcher */}
+            {/* Act 3: Light ↔ Dark theme split reveal */}
+            <section ref={wipeRef} className="section section-bordered">
+              <div className="container wipe-split">
+                <div>
+                  <h2 className="section-title-lg">Same stats, different atmosphere</h2>
+                  <p className="matcher-copy">
+                    GitGotchi renders pure SVGs for both GitHub light and dark themes using the{' '}
+                    <code className="mono">&lt;picture&gt;</code> tag. Scroll or drag to compare{' '}
+                    <strong>minimal-light</strong> against <strong>cyberpunk</strong>.
+                  </p>
+                  <label className="wipe-slider-wrap">
+                    <span className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+                      Reveal split: {wipePct}%
+                    </span>
+                    <input
+                      type="range"
+                      className="range-input"
+                      min={10}
+                      max={90}
+                      value={wipePct}
+                      onChange={(e) => {
+                        setWipeManual(true)
+                        setWipePct(Number(e.target.value))
+                      }}
+                    />
+                  </label>
+                </div>
+
+                <div className="wipe-frame" aria-label="Theme comparison">
+                  <div className="wipe-layer wipe-base" dangerouslySetInnerHTML={{ __html: wipeDarkSvg }} />
+                  <div
+                    className="wipe-layer wipe-top"
+                    style={{ clipPath: `inset(0 ${100 - wipePct}% 0 0)` }}
+                    dangerouslySetInnerHTML={{ __html: wipeLightSvg }}
+                  />
+                  <div className="wipe-divider" style={{ left: `${wipePct}%` }} aria-hidden="true" />
+                </div>
+              </div>
+            </section>
+
+            {/* Act 4: Interactive Language Matcher */}
             <section className="section section-bordered">
               <div className="container matcher-split">
                 <div>
@@ -458,7 +711,53 @@ jobs:
               </div>
             </section>
 
-            {/* How it works — flat hairline columns */}
+            {/* Act 5: Scroll-linked compact badge pan rail */}
+            <section ref={railRef} className="section section-tight section-bordered rail-section">
+              <div className="container">
+                <div className="strip-head">
+                  <h2>Compact 220×40 badges</h2>
+                  <a
+                    href="#/roster"
+                    className="text-link"
+                    onClick={(e) => { e.preventDefault(); navigate('roster') }}
+                  >
+                    View all {SPECIES_LIST.length}
+                  </a>
+                </div>
+              </div>
+              <div className="pan-rail-viewport">
+                <div className="pan-rail-track">
+                  {CURATED_COMPACTS.map((spId) => {
+                    const svg = renderBadge({
+                      theme: darkUi ? 'minimal-dark' : 'minimal-light',
+                      layout: 'compact',
+                      species: spId,
+                      stage: 'adult',
+                      mood: 'happy',
+                      level: 16,
+                      xp: 260,
+                      xpMax: 400,
+                      streak: 12,
+                      animate: false,
+                      clipId: `cur-${spId}`,
+                    })
+                    return (
+                      <button
+                        key={spId}
+                        type="button"
+                        className="compact-sample pan-rail-item"
+                        onClick={() => jumpToPlayground(spId)}
+                        title={`Preview ${SPECIES[spId].name}`}
+                      >
+                        <div dangerouslySetInnerHTML={{ __html: svg }} />
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </section>
+
+            {/* Act 6: How it works — flat hairline columns */}
             <section id="overview" className="section section-bordered">
               <div className="container">
                 <div className="section-header">

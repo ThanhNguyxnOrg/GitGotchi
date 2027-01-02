@@ -1289,6 +1289,283 @@ section[id] {
   font-weight: 700;
 }
 
+/* =========================================================
+   Scroll-Craft Acts (Home Route)
+   ========================================================= */
+.hero-layered {
+  --hero-p: 0;
+}
+
+.hero-layered .hero-mat {
+  position: relative;
+  overflow: visible;
+  transform: translate3d(0, calc(var(--hero-p) * -18px), 0);
+  will-change: transform;
+}
+
+.hero-layered .hero-card-frame {
+  transform: translate3d(0, calc(var(--hero-p) * -32px), 0);
+  will-change: transform;
+}
+
+.hero-float {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.hero-float-top {
+  top: -12px;
+  left: 18px;
+  transform: translate3d(0, calc(var(--hero-p) * -48px), 0);
+}
+
+.hero-float-bottom {
+  bottom: -12px;
+  right: 18px;
+  transform: translate3d(0, calc(var(--hero-p) * 26px), 0);
+}
+
+/* Act 2: Sticky Evolution Track */
+.evo-track {
+  position: relative;
+  height: 220vh;
+}
+
+.evo-sticky {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+}
+
+.evo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+}
+
+.evo-kicker {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.evo-title {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.evo-desc {
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  max-width: 42ch;
+}
+
+.evo-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.evo-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.evo-step-btn[data-active='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.evo-step-name {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.evo-step-meta {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.evo-progress-track {
+  height: 3px;
+  width: 100%;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.evo-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 90ms linear;
+}
+
+.evo-stage-mat {
+  padding: 40px 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--stage-bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evo-card-frame {
+  width: 100%;
+  max-width: 460px;
+}
+
+.evo-card-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Act 3: Theme Wipe Reveal */
+.wipe-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.wipe-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 280px;
+}
+
+.wipe-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 360 / 140;
+  margin-left: auto;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.wipe-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.wipe-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+/* Act 5: Scroll-linked Pan Rail */
+.rail-section {
+  --rail-p: 0;
+  overflow: hidden;
+}
+
+.pan-rail-viewport {
+  overflow: hidden;
+  padding: 6px 0 12px;
+}
+
+.pan-rail-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  padding: 0 24px;
+  transform: translate3d(calc((var(--rail-p) - 0.15) * -28%), 0, 0);
+  will-change: transform;
+}
+
+.pan-rail-item {
+  width: 230px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .evo-track {
+    height: auto;
+    padding: 56px 0;
+  }
+  .evo-sticky {
+    position: static;
+    height: auto;
+  }
+  .evo-grid,
+  .wipe-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .wipe-frame {
+    margin-left: 0;
+  }
+  .pan-rail-track {
+    transform: none;
+    overflow-x: auto;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-layered .hero-mat,
+  .hero-layered .hero-card-frame,
+  .hero-float-top,
+  .hero-float-bottom,
+  .pan-rail-track {
+    transform: none;
+  }
+  .evo-track {
+    height: auto;
+    padding: 56px 0;
+  }
+  .evo-sticky {
+    position: static;
+    height: auto;
+  }
+}
+
 .controls-section {
   display: flex;
   flex-direction: column;
@@ -1555,6 +1832,283 @@ section[id] {
 }
 
 /* Responsive */
+/* =========================================================
+   Scroll-Craft Acts (Home Route)
+   ========================================================= */
+.hero-layered {
+  --hero-p: 0;
+}
+
+.hero-layered .hero-mat {
+  position: relative;
+  overflow: visible;
+  transform: translate3d(0, calc(var(--hero-p) * -18px), 0);
+  will-change: transform;
+}
+
+.hero-layered .hero-card-frame {
+  transform: translate3d(0, calc(var(--hero-p) * -32px), 0);
+  will-change: transform;
+}
+
+.hero-float {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.hero-float-top {
+  top: -12px;
+  left: 18px;
+  transform: translate3d(0, calc(var(--hero-p) * -48px), 0);
+}
+
+.hero-float-bottom {
+  bottom: -12px;
+  right: 18px;
+  transform: translate3d(0, calc(var(--hero-p) * 26px), 0);
+}
+
+/* Act 2: Sticky Evolution Track */
+.evo-track {
+  position: relative;
+  height: 220vh;
+}
+
+.evo-sticky {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+}
+
+.evo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+}
+
+.evo-kicker {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.evo-title {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.evo-desc {
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  max-width: 42ch;
+}
+
+.evo-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.evo-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.evo-step-btn[data-active='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.evo-step-name {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.evo-step-meta {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.evo-progress-track {
+  height: 3px;
+  width: 100%;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.evo-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 90ms linear;
+}
+
+.evo-stage-mat {
+  padding: 40px 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--stage-bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evo-card-frame {
+  width: 100%;
+  max-width: 460px;
+}
+
+.evo-card-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Act 3: Theme Wipe Reveal */
+.wipe-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.wipe-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 280px;
+}
+
+.wipe-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 360 / 140;
+  margin-left: auto;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.wipe-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.wipe-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+/* Act 5: Scroll-linked Pan Rail */
+.rail-section {
+  --rail-p: 0;
+  overflow: hidden;
+}
+
+.pan-rail-viewport {
+  overflow: hidden;
+  padding: 6px 0 12px;
+}
+
+.pan-rail-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  padding: 0 24px;
+  transform: translate3d(calc((var(--rail-p) - 0.15) * -28%), 0, 0);
+  will-change: transform;
+}
+
+.pan-rail-item {
+  width: 230px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .evo-track {
+    height: auto;
+    padding: 56px 0;
+  }
+  .evo-sticky {
+    position: static;
+    height: auto;
+  }
+  .evo-grid,
+  .wipe-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .wipe-frame {
+    margin-left: 0;
+  }
+  .pan-rail-track {
+    transform: none;
+    overflow-x: auto;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-layered .hero-mat,
+  .hero-layered .hero-card-frame,
+  .hero-float-top,
+  .hero-float-bottom,
+  .pan-rail-track {
+    transform: none;
+  }
+  .evo-track {
+    height: auto;
+    padding: 56px 0;
+  }
+  .evo-sticky {
+    position: static;
+    height: auto;
+  }
+}
+
 .controls-section {
   display: flex;
   flex-direction: column;
