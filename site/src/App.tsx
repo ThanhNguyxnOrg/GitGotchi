@@ -348,12 +348,12 @@ jobs:
                   <ArrowRight size={16} />
                 </a>
                 <a href="#roster" className="btn btn-lg">
-                  <span>Browse 38 Species</span>
+                  <span>Browse {SPECIES_LIST.length} Species</span>
                 </a>
               </div>
               <div className="hero-stats">
                 <div className="stat-item">
-                  <span className="stat-val">38</span>
+                  <span className="stat-val">{SPECIES_LIST.length}</span>
                   <span className="stat-lbl">Pixel species</span>
                 </div>
                 <div className="stat-item">

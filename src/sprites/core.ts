@@ -5,6 +5,7 @@ import { WAVE2_SPRITES_32 } from './wave2-exact'
 import { WAVE3A_SPRITES_32 } from './wave3a-exact'
 import { WAVE3B_SPRITES_32 } from './wave3b-exact'
 import { WAVE4_SPRITES_32 } from './wave4-exact'
+import { WAVE5_SPRITES_32 } from './wave5-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -40,6 +41,15 @@ export type SpeciesId =
   | 'ant'
   | 'dino'
   | 'lion'
+  // Wave 5 — modern languages
+  | 'blood'
+  | 'vue'
+  | 'svelte'
+  | 'mojo'
+  | 'gleam'
+  | 'sql'
+  | 'nix'
+  | 'gdscript'
   // Special / Easter Egg / Legendary / Mythical
   | 'unicorn'
   | 'dragon'
@@ -314,6 +324,71 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['cat', 'mane'],
     pal: { ...base, o: '#5C4600', d: '#D4B400', b: '#FFE953', l: '#FFF9C4', a: '#F59E0B', A: '#5C4600' },
   },
+  // --- Wave 5: Modern Languages ---
+  blood: {
+    id: 'blood',
+    name: 'BLOODBAT',
+    lang: 'Blood',
+    rarity: 'rare',
+    features: ['wings'],
+    pal: { ...base, o: '#3D070F', d: '#8B0F1A', b: '#C81E1E', l: '#FF6B6B', a: '#FF9E9E', A: '#3D070F' },
+  },
+  vue: {
+    id: 'vue',
+    name: 'VUEFROG',
+    lang: 'Vue',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#1A3B2D', d: '#2E8B63', b: '#42B883', l: '#A3F0CA', a: '#35495E', A: '#1A3B2D' },
+  },
+  svelte: {
+    id: 'svelte',
+    name: 'SVELTEFOX',
+    lang: 'Svelte',
+    rarity: 'common',
+    features: ['wings'],
+    pal: { ...base, o: '#5A1400', d: '#C42F00', b: '#FF3E00', l: '#FFB07A', a: '#FF8A3D', A: '#5A1400' },
+  },
+  mojo: {
+    id: 'mojo',
+    name: 'MOJODRAKE',
+    lang: 'Mojo',
+    rarity: 'common',
+    features: ['wings', 'horns'],
+    pal: { ...base, o: '#5C2200', d: '#CC5500', b: '#FF7A00', l: '#FFE08A', a: '#FFD166', A: '#5C2200' },
+  },
+  gleam: {
+    id: 'gleam',
+    name: 'LUCY',
+    lang: 'Gleam',
+    rarity: 'common',
+    features: ['halo'],
+    pal: { ...base, o: '#6B245C', d: '#D67BC4', b: '#FFAFF3', l: '#FFE6FA', a: '#FFFFFF', A: '#6B245C' },
+  },
+  sql: {
+    id: 'sql',
+    name: 'QUERYTURTLE',
+    lang: 'SQL',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#0E2438', d: '#1F5682', b: '#3B82B6', l: '#9AD0F5', a: '#1E40AF', A: '#0E2438' },
+  },
+  nix: {
+    id: 'nix',
+    name: 'NIXFOX',
+    lang: 'Nix',
+    rarity: 'common',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#213B56', d: '#5282B0', b: '#7EBAE4', l: '#E3F2FD', a: '#FFFFFF', A: '#213B56' },
+  },
+  gdscript: {
+    id: 'gdscript',
+    name: 'GODOBOT',
+    lang: 'GDScript',
+    rarity: 'common',
+    features: ['antenna'],
+    pal: { ...base, o: '#1A2D42', d: '#2F5C86', b: '#478CBF', l: '#B0E0FF', a: '#6EE7FF', A: '#1A2D42' },
+  },
   // --- Special / Easter Egg / Legendary / Mythical ---
   unicorn: {
     id: 'unicorn',
@@ -540,7 +615,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE2_SPRITES_32[species] ??
     WAVE3A_SPRITES_32[species] ??
     WAVE3B_SPRITES_32[species] ??
-    WAVE4_SPRITES_32[species]
+    WAVE4_SPRITES_32[species] ??
+    WAVE5_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]

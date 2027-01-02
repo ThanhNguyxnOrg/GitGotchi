@@ -30,6 +30,17 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   Assembly: 'ant',
   COBOL: 'dino',
   Nim: 'lion',
+  // Wave 5 — modern languages
+  Blood: 'blood',
+  Vue: 'vue',
+  Svelte: 'svelte',
+  Mojo: 'mojo',
+  Gleam: 'gleam',
+  SQL: 'sql',
+  PLpgSQL: 'sql',
+  TSQL: 'sql',
+  Nix: 'nix',
+  GDScript: 'gdscript',
 }
 
 export type SpeciesUnlockContext = {
