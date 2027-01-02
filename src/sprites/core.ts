@@ -12,6 +12,7 @@ import { WAVE8_SPRITES_32 } from './wave8-exact'
 import { WAVE9_SPRITES_32 } from './wave9-exact'
 import { WAVE10_SPRITES_32 } from './wave10-exact'
 import { WAVE11_SPRITES_32 } from './wave11-exact'
+import { WAVE12_SPRITES_32 } from './wave12-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -100,6 +101,21 @@ export type SpeciesId =
   | 'void_butterfly'
   | 'solar_phoenix'
   | 'mimic_king'
+  | 'microgecko'
+  | 'objecpanda'
+  | 'fortron'
+  | 'groovyfrog'
+  | 'adabird'
+  | 'elmlet'
+  | 'prologic'
+  | 'vbnettle'
+  | 'dotnetfox'
+  | 'pgdragon'
+  | 'crystal_griffin'
+  | 'helios'
+  | 'technidra'
+  | 'astral_leviathan'
+  | 'worldroot'
 
 export type Feature =
   | 'cat'
@@ -768,6 +784,127 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['round', 'crown'],
     pal: { ...base, o: '#3B1D0A', d: '#92400E', b: '#F59E0B', l: '#FEF08A', a: '#DC2626', A: '#78350F' },
   },
+  // --- Wave 12: language expansion, splits & mythical/legendary creatures ---
+  microgecko: {
+    id: 'microgecko',
+    name: 'MICROGECKO',
+    lang: 'MicroPython',
+    rarity: 'rare',
+    features: ['tail'],
+    pal: { ...base, o: '#052E16', d: '#15803D', b: '#22C55E', l: '#DCFCE7', a: '#FACC15', A: '#4ADE80' },
+  },
+  objecpanda: {
+    id: 'objecpanda',
+    name: 'OBJECPANDA',
+    lang: 'Objective-C',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#18181B', d: '#3F3F46', b: '#F8FAFC', l: '#FFFFFF', a: '#DC2626', A: '#F59E0B' },
+  },
+  fortron: {
+    id: 'fortron',
+    name: 'FORTRON',
+    lang: 'Fortran',
+    rarity: 'rare',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#1E293B', d: '#475569', b: '#64748B', l: '#CBD5E1', a: '#D97706', A: '#F59E0B' },
+  },
+  groovyfrog: {
+    id: 'groovyfrog',
+    name: 'GROOVYFROG',
+    lang: 'Groovy',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#064E3B', d: '#10B981', b: '#34D399', l: '#FEF08A', a: '#A855F7', A: '#F97316' },
+  },
+  adabird: {
+    id: 'adabird',
+    name: 'ADABIRD',
+    lang: 'Ada',
+    rarity: 'rare',
+    features: ['wings', 'tail'],
+    pal: { ...base, o: '#451A03', d: '#92400E', b: '#B45309', l: '#FEF3C7', a: '#DC2626', A: '#FACC15' },
+  },
+  elmlet: {
+    id: 'elmlet',
+    name: 'ELMLET',
+    lang: 'Elm',
+    rarity: 'rare',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#14532D', d: '#16A34A', b: '#D97706', l: '#FEF3C7', a: '#84CC16', A: '#78350F' },
+  },
+  prologic: {
+    id: 'prologic',
+    name: 'PROLOGIC',
+    lang: 'Prolog',
+    rarity: 'rare',
+    features: ['wings', 'horn'],
+    pal: { ...base, o: '#1E293B', d: '#B45309', b: '#475569', l: '#FEF3C7', a: '#22D3EE', A: '#FACC15' },
+  },
+  vbnettle: {
+    id: 'vbnettle',
+    name: 'VBNETTLE',
+    lang: 'Visual Basic .NET',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#365314', d: '#15803D', b: '#FDE68A', l: '#FEF3C7', a: '#A855F7', A: '#22C55E' },
+  },
+  dotnetfox: {
+    id: 'dotnetfox',
+    name: 'DOTNETCAT',
+    lang: 'C#',
+    rarity: 'common',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#1E293B', d: '#334155', b: '#475569', l: '#CBD5E1', a: '#38BDF8', A: '#EC4899' },
+  },
+  pgdragon: {
+    id: 'pgdragon',
+    name: 'PGELEPH',
+    lang: 'PostgreSQL',
+    rarity: 'common',
+    features: ['round', 'crown'],
+    pal: { ...base, o: '#0F172A', d: '#1E3A8A', b: '#2563EB', l: '#BFDBFE', a: '#FACC15', A: '#F59E0B' },
+  },
+  crystal_griffin: {
+    id: 'crystal_griffin',
+    name: 'GRIFFIN',
+    lang: 'Epic',
+    rarity: 'epic',
+    features: ['wings', 'tail', 'horn'],
+    pal: { ...base, o: '#312E81', d: '#38BDF8', b: '#A5F3FC', l: '#FFFFFF', a: '#C4B5FD', A: '#F9A8D4' },
+  },
+  helios: {
+    id: 'helios',
+    name: 'HELIOS',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#7C2D12', d: '#EA580C', b: '#FACC15', l: '#FEF08A', a: '#F59E0B', A: '#EF4444' },
+  },
+  technidra: {
+    id: 'technidra',
+    name: 'TECHNIDRA',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['wings', 'horn', 'tail'],
+    pal: { ...base, o: '#0F172A', d: '#334155', b: '#64748B', l: '#CBD5E1', a: '#22D3EE', A: '#10B981' },
+  },
+  astral_leviathan: {
+    id: 'astral_leviathan',
+    name: 'ASTRAL',
+    lang: 'Mythical',
+    rarity: 'mythical',
+    features: ['horn', 'tail'],
+    pal: { ...base, o: '#1E1B4B', d: '#312E81', b: '#3B82F6', l: '#67E8F9', a: '#FDE047', A: '#C084FC' },
+  },
+  worldroot: {
+    id: 'worldroot',
+    name: 'WORLDROOT',
+    lang: 'Mythical',
+    rarity: 'mythical',
+    features: ['wings', 'horn', 'tail'],
+    pal: { ...base, o: '#451A03', d: '#78350F', b: '#A16207', l: '#DCFCE7', a: '#22C55E', A: '#F9A8D4' },
+  },
 }
 
 export const SPECIES_LIST = Object.values(SPECIES)
@@ -1077,7 +1214,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE8_SPRITES_32[species] ??
     WAVE9_SPRITES_32[species] ??
     WAVE10_SPRITES_32[species] ??
-    WAVE11_SPRITES_32[species]
+    WAVE11_SPRITES_32[species] ??
+    WAVE12_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]

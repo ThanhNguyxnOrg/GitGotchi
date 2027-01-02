@@ -94,9 +94,13 @@ const FLYERS = new Set<SpeciesId>([
   'aegis',
   'void_butterfly',
   'solar_phoenix',
+  'crystal_griffin',
+  'adabird',
+  'prologic',
+  'worldroot',
 ])
 
-const SWIMMERS = new Set<SpeciesId>(['whale', 'powershell', 'leviathan', 'octopus'])
+const SWIMMERS = new Set<SpeciesId>(['whale', 'powershell', 'leviathan', 'octopus', 'astral_leviathan'])
 
 function renderPetArt(
   species: SpeciesId,

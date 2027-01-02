@@ -10,7 +10,7 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   Java: 'coffee',
   Swift: 'bird',
   'C++': 'robot',
-  'C#': 'robot',
+  'C#': 'dotnetfox',
   C: 'gear',
   Kotlin: 'fox',
   Dart: 'hummingbird',
@@ -37,7 +37,8 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   Mojo: 'mojo',
   Gleam: 'gleam',
   SQL: 'sql',
-  PLpgSQL: 'sql',
+  PLpgSQL: 'pgdragon',
+  PostgreSQL: 'pgdragon',
   TSQL: 'sql',
   Nix: 'nix',
   GDScript: 'gdscript',
@@ -72,12 +73,20 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   Crystal: 'crystal',
   Odin: 'crystal',
   // Wave 11 — versatile & polyglot mascots
-  Groovy: 'axolotl',
+  Groovy: 'groovyfrog',
   Racket: 'axolotl',
   Scheme: 'axolotl',
   ReScript: 'chroma',
   PureScript: 'chroma',
-  Elm: 'chroma',
+  Elm: 'elmlet',
+  // Wave 12 — embedded, scientific & heritage languages
+  MicroPython: 'microgecko',
+  'Objective-C': 'objecpanda',
+  Fortran: 'fortron',
+  Ada: 'adabird',
+  Prolog: 'prologic',
+  'Visual Basic .NET': 'vbnettle',
+  VB: 'vbnettle',
 }
 
 export type SpeciesUnlockContext = {
@@ -112,6 +121,8 @@ export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   if ((ctx.mergedPrs ?? 0) >= 250) return 'thunderbird'
   // Active consecutive streak — resets to language pet if streak breaks
   if ((ctx.streak ?? 0) >= 100) return 'leviathan'
+  if (ctx.totalStarsReceived >= 1000) return 'astral_leviathan'
+  if ((ctx.externalMergedPrs ?? 0) >= 150) return 'worldroot'
   if (ctx.totalStarsReceived >= 500) return 'celestial'
   if (ctx.languagesCount >= 15) return 'polyglot_king'
   if (ctx.activeReposCount >= 30) return 'kitsune'
@@ -124,8 +135,11 @@ export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   if ((ctx.reviewedPrs ?? 0) >= 100) return 'arbiter'
   if ((ctx.ossComments ?? 0) >= 50) return 'oracle'
   if ((ctx.releasesCount ?? 0) >= 25) return 'captain'
+  if ((ctx.maintainedMergedPrs ?? 0) >= 50 && ctx.totalStarsReceived >= 100) return 'helios'
+  if (ctx.languagesCount >= 12) return 'technidra'
   if (ctx.languagesCount >= 10) return 'hydra'
   if (ctx.closedIssues >= 150) return 'cyber_golem'
+  if (ctx.totalStarsReceived >= 100 && ctx.activeReposCount >= 5) return 'crystal_griffin'
   if (ctx.committedOnFestival && ctx.totalCommits >= 500) return 'mimic_king'
   if (ctx.committedOnFestival) return 'mimic'
   if (ctx.isWeekendBuilder) return 'nomad'
