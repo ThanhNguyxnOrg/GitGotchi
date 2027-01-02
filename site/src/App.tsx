@@ -42,16 +42,16 @@ const STAGES: { id: Stage; label: string }[] = [
 
 const FESTIVALS: Array<{ id: FestivalId | 'none'; label: string; acc: Accessory; weather: Weather }> = [
   { id: 'none', label: 'None', acc: 'none', weather: 'stars' },
-  { id: 'new_year', label: 'New Year', acc: 'winter', weather: 'stars' },
-  { id: 'lunar_new_year', label: 'Lunar New Year (Tet)', acc: 'spring', weather: 'fireflies' },
+  { id: 'new_year', label: 'New Year', acc: 'crown', weather: 'stars' },
+  { id: 'lunar_new_year', label: 'Lunar New Year (Tet)', acc: 'crown', weather: 'fireflies' },
   { id: 'valentine', label: "Valentine's Day", acc: 'spring', weather: 'stars' },
   { id: 'pi_day', label: 'Pi Day', acc: 'spring', weather: 'none' },
-  { id: 'easter', label: 'Easter', acc: 'spring', weather: 'none' },
-  { id: 'star_wars', label: 'May 4th', acc: 'none', weather: 'stars' },
-  { id: 'programmer_day', label: "Programmer's Day", acc: 'summer', weather: 'fireflies' },
+  { id: 'easter', label: 'Easter', acc: 'bunny', weather: 'none' },
+  { id: 'star_wars', label: 'May 4th', acc: 'shades', weather: 'stars' },
+  { id: 'programmer_day', label: "Programmer's Day", acc: 'shades', weather: 'fireflies' },
   { id: 'mid_autumn', label: 'Mid-Autumn', acc: 'autumn', weather: 'stars' },
   { id: 'halloween', label: 'Halloween', acc: 'autumn', weather: 'fireflies' },
-  { id: 'christmas', label: 'Christmas', acc: 'winter', weather: 'snow' },
+  { id: 'christmas', label: 'Christmas', acc: 'santa', weather: 'snow' },
 ]
 
 const WEATHERS: { id: Weather; label: string }[] = [

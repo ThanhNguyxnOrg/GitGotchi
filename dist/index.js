@@ -24792,10 +24792,10 @@ function getLocalYMD(date, timezone) {
 function getSeasonalEvent(date = /* @__PURE__ */ new Date(), timezone = "UTC") {
   const { year, month, day } = getLocalYMD(date, timezone);
   if (month === 12 && day === 31 || month === 1 && day <= 2) {
-    return { id: "new_year", label: "NEW YEAR", accessory: "winter", weather: "stars" };
+    return { id: "new_year", label: "NEW YEAR", accessory: "crown", weather: "stars" };
   }
   if (month === 12 && day >= 20 && day <= 26) {
-    return { id: "christmas", label: "CHRISTMAS", accessory: "winter", weather: "snow" };
+    return { id: "christmas", label: "CHRISTMAS", accessory: "santa", weather: "snow" };
   }
   if (month === 10 && day >= 25 && day <= 31) {
     return { id: "halloween", label: "HALLOWEEN", accessory: "autumn", weather: "fireflies" };
@@ -24807,14 +24807,14 @@ function getSeasonalEvent(date = /* @__PURE__ */ new Date(), timezone = "UTC") {
     return { id: "pi_day", label: "PI DAY", accessory: "spring", weather: "none" };
   }
   if (month === 5 && day === 4) {
-    return { id: "star_wars", label: "MAY 4TH", accessory: "none", weather: "stars" };
+    return { id: "star_wars", label: "MAY 4TH", accessory: "shades", weather: "stars" };
   }
   const prog = calculateProgrammersDay(year);
   if (month === prog.month && day === prog.day) {
-    return { id: "programmer_day", label: "DEV DAY", accessory: "summer", weather: "fireflies" };
+    return { id: "programmer_day", label: "DEV DAY", accessory: "shades", weather: "fireflies" };
   }
   if (isNearLunarDate(date, timezone, 1, 1, 2)) {
-    return { id: "lunar_new_year", label: "LUNAR NEW YEAR", accessory: "spring", weather: "fireflies" };
+    return { id: "lunar_new_year", label: "LUNAR NEW YEAR", accessory: "crown", weather: "fireflies" };
   }
   const easter = calculateEaster(year);
   {
@@ -24822,7 +24822,7 @@ function getSeasonalEvent(date = /* @__PURE__ */ new Date(), timezone = "UTC") {
     const current = Date.UTC(year, month - 1, day);
     const diffDays = Math.abs((current - target) / (1e3 * 60 * 60 * 24));
     if (diffDays <= 1) {
-      return { id: "easter", label: "EASTER", accessory: "spring", weather: "none" };
+      return { id: "easter", label: "EASTER", accessory: "bunny", weather: "none" };
     }
   }
   if (isNearLunarDate(date, timezone, 8, 15, 1)) {
@@ -28761,6 +28761,63 @@ var ACCESSORIES = {
     dy: -6,
     pal: { h: "#5B3A8C", H: "#2E1B4D" },
     rows: ["......oo....", ".....ohho...", ".....ohhho..", "....ohhhho..", "....oggggo..", "oooohhhhhhoo", "ohhhhhhhhhho", "oooooooooooo"]
+  },
+  santa: {
+    label: "Santa hat",
+    dx: 10,
+    dy: -5,
+    pal: { h: "#DC2626", H: "#991B1B" },
+    rows: [
+      "......ooo...",
+      ".....ohhoo..",
+      "....ohhhhoo.",
+      "...ohhhhhoww",
+      "..ohhhhhhoww",
+      ".ohHHHHHHo..",
+      "owwwwwwwwwo.",
+      "ooooooooooo."
+    ]
+  },
+  crown: {
+    label: "Gold crown",
+    dx: 11,
+    dy: -4,
+    pal: { h: "#FACC15", H: "#D97706" },
+    rows: [
+      "o...o...o...o",
+      "oh..oo..oo..o",
+      "ohhohhhhohho.",
+      "ohHhgHHhrHho.",
+      "ohhhhhhhhhho.",
+      "oooooooooooo."
+    ]
+  },
+  bunny: {
+    label: "Bunny ears",
+    dx: 11,
+    dy: -6,
+    pal: { h: "#FFFFFF", H: "#F472B6" },
+    rows: [
+      ".oo....oo.",
+      "ohho..ohho",
+      "ohHo..oHho",
+      "ohHo..oHho",
+      "ohHo..oHho",
+      "ohho..ohho",
+      "oooo..oooo"
+    ]
+  },
+  shades: {
+    label: "Pixel shades",
+    dx: 9,
+    dy: 4,
+    pal: { h: "#0F172A", H: "#38BDF8" },
+    rows: [
+      "oooooooooooooo",
+      "oHwwhoooowhHho",
+      "ohhhhoooohhhho",
+      ".oooo....oooo."
+    ]
   }
 };
 var GRID_SIZE = 32;

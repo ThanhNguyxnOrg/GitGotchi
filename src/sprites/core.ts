@@ -12,7 +12,7 @@ import { WAVE8_SPRITES_32 } from './wave8-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
-export type Accessory = 'none' | 'winter' | 'spring' | 'summer' | 'autumn'
+export type Accessory = 'none' | 'winter' | 'spring' | 'summer' | 'autumn' | 'santa' | 'crown' | 'bunny' | 'shades'
 export type Weather = 'none' | 'rain' | 'snow' | 'fireflies' | 'stars'
 
 export type SpeciesId =
@@ -682,6 +682,63 @@ export const ACCESSORIES: Record<
     dy: -6,
     pal: { h: '#5B3A8C', H: '#2E1B4D' },
     rows: ['......oo....', '.....ohho...', '.....ohhho..', '....ohhhho..', '....oggggo..', 'oooohhhhhhoo', 'ohhhhhhhhhho', 'oooooooooooo'],
+  },
+  santa: {
+    label: 'Santa hat',
+    dx: 10,
+    dy: -5,
+    pal: { h: '#DC2626', H: '#991B1B' },
+    rows: [
+      '......ooo...',
+      '.....ohhoo..',
+      '....ohhhhoo.',
+      '...ohhhhhoww',
+      '..ohhhhhhoww',
+      '.ohHHHHHHo..',
+      'owwwwwwwwwo.',
+      'ooooooooooo.',
+    ],
+  },
+  crown: {
+    label: 'Gold crown',
+    dx: 11,
+    dy: -4,
+    pal: { h: '#FACC15', H: '#D97706' },
+    rows: [
+      'o...o...o...o',
+      'oh..oo..oo..o',
+      'ohhohhhhohho.',
+      'ohHhgHHhrHho.',
+      'ohhhhhhhhhho.',
+      'oooooooooooo.',
+    ],
+  },
+  bunny: {
+    label: 'Bunny ears',
+    dx: 11,
+    dy: -6,
+    pal: { h: '#FFFFFF', H: '#F472B6' },
+    rows: [
+      '.oo....oo.',
+      'ohho..ohho',
+      'ohHo..oHho',
+      'ohHo..oHho',
+      'ohHo..oHho',
+      'ohho..ohho',
+      'oooo..oooo',
+    ],
+  },
+  shades: {
+    label: 'Pixel shades',
+    dx: 9,
+    dy: 4,
+    pal: { h: '#0F172A', H: '#38BDF8' },
+    rows: [
+      'oooooooooooooo',
+      'oHwwhoooowhHho',
+      'ohhhhoooohhhho',
+      '.oooo....oooo.',
+    ],
   },
 }
 

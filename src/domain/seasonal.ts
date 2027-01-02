@@ -101,12 +101,12 @@ export function getSeasonalEvent(date: Date = new Date(), timezone = 'UTC'): Sea
 
   // New Year (Dec 31 - Jan 2)
   if ((month === 12 && day === 31) || (month === 1 && day <= 2)) {
-    return { id: 'new_year', label: 'NEW YEAR', accessory: 'winter', weather: 'stars' }
+    return { id: 'new_year', label: 'NEW YEAR', accessory: 'crown', weather: 'stars' }
   }
 
   // Christmas (Dec 20 - Dec 26)
   if (month === 12 && day >= 20 && day <= 26) {
-    return { id: 'christmas', label: 'CHRISTMAS', accessory: 'winter', weather: 'snow' }
+    return { id: 'christmas', label: 'CHRISTMAS', accessory: 'santa', weather: 'snow' }
   }
 
   // Halloween (Oct 25 - Oct 31)
@@ -126,18 +126,18 @@ export function getSeasonalEvent(date: Date = new Date(), timezone = 'UTC'): Sea
 
   // Star Wars Day (May 4)
   if (month === 5 && day === 4) {
-    return { id: 'star_wars', label: 'MAY 4TH', accessory: 'none', weather: 'stars' }
+    return { id: 'star_wars', label: 'MAY 4TH', accessory: 'shades', weather: 'stars' }
   }
 
   // Programmer's Day (256th day)
   const prog = calculateProgrammersDay(year)
   if (month === prog.month && day === prog.day) {
-    return { id: 'programmer_day', label: 'DEV DAY', accessory: 'summer', weather: 'fireflies' }
+    return { id: 'programmer_day', label: 'DEV DAY', accessory: 'shades', weather: 'fireflies' }
   }
 
   // Lunar New Year / Tet (dynamic lunisolar 1/1 within +/- 2 days)
   if (isNearLunarDate(date, timezone, 1, 1, 2)) {
-    return { id: 'lunar_new_year', label: 'LUNAR NEW YEAR', accessory: 'spring', weather: 'fireflies' }
+    return { id: 'lunar_new_year', label: 'LUNAR NEW YEAR', accessory: 'crown', weather: 'fireflies' }
   }
 
   // Easter (exact day +/- 1)
@@ -147,7 +147,7 @@ export function getSeasonalEvent(date: Date = new Date(), timezone = 'UTC'): Sea
     const current = Date.UTC(year, month - 1, day)
     const diffDays = Math.abs((current - target) / (1000 * 60 * 60 * 24))
     if (diffDays <= 1) {
-      return { id: 'easter', label: 'EASTER', accessory: 'spring', weather: 'none' }
+      return { id: 'easter', label: 'EASTER', accessory: 'bunny', weather: 'none' }
     }
   }
 
