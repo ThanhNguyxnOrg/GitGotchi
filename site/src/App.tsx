@@ -120,20 +120,6 @@ export function App() {
   const [setupTab, setSetupTab] = useState<SetupTab>('workflow')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
-  const brandIconSvg = useMemo(
-    () =>
-      renderBadge({
-        theme: 'cyberpunk',
-        layout: 'compact',
-        species: 'unicorn',
-        stage: 'baby',
-        mood: 'happy',
-        animate: false,
-        clipId: 'nav-icon-clip',
-      }),
-    [],
-  )
-
   const heroMainSvg = useMemo(
     () =>
       renderBadge({
@@ -343,7 +329,7 @@ jobs:
       <header className="navbar">
         <div className="navbar-inner">
           <a href="#top" className="brand">
-            <span className="brand-icon" dangerouslySetInnerHTML={{ __html: brandIconSvg }} />
+            <img src="./logo.png" alt="GitGotchi logo" className="brand-icon" style={{ border: 'none', objectFit: 'contain' }} />
             <span className="brand-name">GitGotchi</span>
             <span className="brand-pill mono">v3.0</span>
           </a>
