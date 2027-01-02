@@ -18,7 +18,6 @@ async function run(): Promise<void> {
     const theme = normalizeThemeId(core.getInput('background_theme') || 'minimal-light')
     const layoutRaw = (core.getInput('layout') || 'card').trim().toLowerCase()
     const layout: Layout = layoutRaw === 'compact' ? 'compact' : 'card'
-    const overridePet = core.getInput('pet') || undefined
     const showLevel = core.getInput('show_level') !== 'false'
     const seasonalEnabled = core.getInput('seasonal') !== 'false'
     const isStatic = core.getInput('static') === 'true'
@@ -39,7 +38,6 @@ async function run(): Promise<void> {
     })
 
     const species = resolveSpecies({
-      overridePet,
       topLanguage: snapshot.topLanguage,
       totalCommits: snapshot.totalCommits,
       languagesCount: snapshot.languagesCount,

@@ -20,10 +20,6 @@ inputs:
     description: "Badge layout: 'card' (360x140) or 'compact' (220x40)"
     required: false
     default: "card"
-  pet:
-    description: "Optional species override (e.g., 'unicorn', 'dragon', 'pysnek', 'byteblob', 'rustling')"
-    required: false
-    default: ""
   show_level:
     description: "Show level, XP bar, and streak stats on card layout"
     required: false

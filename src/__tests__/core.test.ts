@@ -71,11 +71,10 @@ describe('stats & species', () => {
     expect(calculateStats(500, { isDead: true }).level).toBe(0)
   })
 
-  it('picks top language by bytes and respects override & easter egg priority', () => {
+  it('picks top language by bytes and enforces auto-detect unlock priority', () => {
     expect(pickTopLanguage({ CSS: 1000, TypeScript: 50000, Python: 2000 })).toBe('TypeScript')
     expect(
       resolveSpecies({
-        overridePet: 'gophling',
         topLanguage: 'Python',
         totalCommits: 5000,
         languagesCount: 10,
@@ -85,7 +84,7 @@ describe('stats & species', () => {
         totalStarsReceived: 200,
         activeReposCount: 20,
       }),
-    ).toBe('gophling')
+    ).toBe('dragon')
     expect(
       resolveSpecies({
         topLanguage: 'Python',
@@ -98,6 +97,18 @@ describe('stats & species', () => {
         activeReposCount: 2,
       }),
     ).toBe('unicorn')
+    expect(
+      resolveSpecies({
+        topLanguage: 'Rust',
+        totalCommits: 50,
+        languagesCount: 1,
+        closedIssues: 0,
+        isNightCoder: false,
+        isStarredOrForked: false,
+        totalStarsReceived: 0,
+        activeReposCount: 1,
+      }),
+    ).toBe('rustling')
   })
 })
 

@@ -24129,6 +24129,269 @@ function defaultWeatherForMood(mood, date, timezone) {
   return "none";
 }
 
+// src/domain/species.ts
+var LANGUAGE_TO_SPECIES = {
+  JavaScript: "byteblob",
+  TypeScript: "typepup",
+  Python: "pysnek",
+  Rust: "rustling",
+  Go: "gophling",
+  PHP: "elephant",
+  Java: "coffee",
+  Swift: "bird",
+  "C++": "robot",
+  "C#": "robot",
+  C: "gear",
+  Kotlin: "fox",
+  Dart: "hummingbird",
+  R: "owl",
+  Perl: "camel",
+  Shell: "tux",
+  Dockerfile: "whale",
+  Ruby: "gem",
+  HTML: "chameleon",
+  CSS: "chameleon",
+  Lua: "capybara",
+  Julia: "alpaca",
+  Elixir: "phoenix",
+  Zig: "salamander",
+  Haskell: "hedgehog",
+  Clojure: "octopus",
+  Assembly: "ant",
+  COBOL: "dino",
+  Nim: "lion"
+};
+function resolveSpecies(ctx) {
+  if (ctx.totalCommits >= 2e3) return "dragon";
+  if (ctx.totalStarsReceived >= 50) return "celestial";
+  if (ctx.activeReposCount >= 10) return "kitsune";
+  if (ctx.totalCommits >= 1e3) return "mecha_rex";
+  if (ctx.languagesCount >= 5) return "hydra";
+  if (ctx.closedIssues >= 50) return "cyber_golem";
+  if (ctx.isStarredOrForked) return "unicorn";
+  if (ctx.isNightCoder) return "void_spirit";
+  return LANGUAGE_TO_SPECIES[ctx.topLanguage] ?? "cat";
+}
+
+// src/domain/stats.ts
+function stageForLevel(level) {
+  if (level <= 2) return "egg";
+  if (level <= 9) return "baby";
+  if (level <= 24) return "teen";
+  return "adult";
+}
+function calculateStats(totalCommits, options = {}) {
+  const safeCommits = Math.max(0, Math.floor(totalCommits));
+  const totalXp = safeCommits * 10;
+  const xpMax = 400;
+  const rawLevel = Math.floor(totalXp / xpMax);
+  const level = options.isDead ? 0 : Math.min(999, rawLevel);
+  const xp = options.isDead ? 0 : totalXp % xpMax;
+  const stage = options.isDead ? "baby" : stageForLevel(level);
+  const minis = [];
+  if (safeCommits >= 1e3) minis.push("1K+");
+  else if (safeCommits >= 500) minis.push("500+");
+  else if (safeCommits >= 100) minis.push("100+");
+  else if (safeCommits >= 1) minis.push("FIRST");
+  const streak = options.streak ?? 0;
+  if (streak >= 30) minis.push("30D");
+  else if (streak >= 7) minis.push("7D");
+  if ((options.languagesCount ?? 0) >= 5) minis.push("POLY");
+  return {
+    totalCommits: safeCommits,
+    level,
+    xp,
+    xpMax,
+    stage,
+    minis: minis.slice(0, 3)
+  };
+}
+
+// src/github/client.ts
+var ACTION_REPO_OWNER = "ThanhNguyxnOrg";
+var ACTION_REPO_NAME = "GitGotchi";
+function pickTopLanguage(languageBytes) {
+  let bestLang = "Unknown";
+  let bestBytes = 0;
+  for (const [lang, bytes] of Object.entries(languageBytes)) {
+    if (bytes > bestBytes) {
+      bestLang = lang;
+      bestBytes = bytes;
+    }
+  }
+  return bestLang;
+}
+async function fetchUserSnapshot(octokit, username) {
+  const { data: events } = await octokit.rest.activity.listPublicEventsForUser({
+    username,
+    per_page: 100
+  });
+  const { data: allRepos } = await octokit.rest.repos.listForUser({
+    username,
+    sort: "updated",
+    per_page: 30
+  });
+  const ownRepos = allRepos.filter((r) => !r.fork && !r.archived);
+  const totalStarsReceived = ownRepos.reduce((sum, r) => sum + (r.stargazers_count ?? 0), 0);
+  const activeReposCount = ownRepos.length;
+  const languageBytes = {};
+  const sampleRepos = ownRepos.slice(0, 12);
+  await Promise.all(
+    sampleRepos.map(async (repo) => {
+      try {
+        const { data: langs } = await octokit.rest.repos.listLanguages({ owner: username, repo: repo.name });
+        for (const [lang, bytes] of Object.entries(langs)) {
+          languageBytes[lang] = (languageBytes[lang] ?? 0) + bytes;
+        }
+      } catch {
+        if (repo.language) {
+          languageBytes[repo.language] = (languageBytes[repo.language] ?? 0) + 1;
+        }
+      }
+    })
+  );
+  const topLanguage = pickTopLanguage(languageBytes);
+  const languagesCount = Object.keys(languageBytes).length;
+  let totalCommits = events.filter((e) => e.type === "PushEvent").length;
+  try {
+    const res = await octokit.rest.search.commits({ q: `author:${username}`, per_page: 1 });
+    totalCommits = Math.max(totalCommits, res.data.total_count ?? 0);
+  } catch {
+  }
+  let closedIssues = 0;
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `author:${username} type:issue is:closed`,
+      per_page: 1
+    });
+    closedIssues = res.data.total_count ?? 0;
+  } catch {
+  }
+  let isStarredOrForked = false;
+  const lowerUser = username.toLowerCase();
+  try {
+    const { data: stars } = await octokit.rest.activity.listStargazersForRepo({
+      owner: ACTION_REPO_OWNER,
+      repo: ACTION_REPO_NAME,
+      per_page: 100
+    });
+    if (stars.some((u) => u.login.toLowerCase() === lowerUser)) {
+      isStarredOrForked = true;
+    } else {
+      const { data: forks } = await octokit.rest.repos.listForks({
+        owner: ACTION_REPO_OWNER,
+        repo: ACTION_REPO_NAME,
+        per_page: 100
+      });
+      isStarredOrForked = forks.some((f) => f.owner?.login.toLowerCase() === lowerUser);
+    }
+  } catch {
+    isStarredOrForked = false;
+  }
+  return {
+    events,
+    topLanguage,
+    languagesCount,
+    languageBytes,
+    totalCommits,
+    closedIssues,
+    totalStarsReceived,
+    activeReposCount,
+    isStarredOrForked
+  };
+}
+
+// src/svg/font.ts
+var G = {
+  A: ".###.|#...#|#...#|#####|#...#|#...#|#...#",
+  B: "####.|#...#|#...#|####.|#...#|#...#|####.",
+  C: ".###.|#...#|#....|#....|#....|#...#|.###.",
+  D: "###..|#..#.|#...#|#...#|#...#|#..#.|###..",
+  E: "#####|#....|#....|####.|#....|#....|#####",
+  F: "#####|#....|#....|####.|#....|#....|#....",
+  G: ".###.|#...#|#....|#.###|#...#|#...#|.####",
+  H: "#...#|#...#|#...#|#####|#...#|#...#|#...#",
+  I: ".###.|..#..|..#..|..#..|..#..|..#..|.###.",
+  J: "..###|...#.|...#.|...#.|...#.|#..#.|.##..",
+  K: "#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#",
+  L: "#....|#....|#....|#....|#....|#....|#####",
+  M: "#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#",
+  N: "#...#|#...#|##..#|#.#.#|#..##|#...#|#...#",
+  O: ".###.|#...#|#...#|#...#|#...#|#...#|.###.",
+  P: "####.|#...#|#...#|####.|#....|#....|#....",
+  Q: ".###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#",
+  R: "####.|#...#|#...#|####.|#.#..|#..#.|#...#",
+  S: ".####|#....|#....|.###.|....#|....#|####.",
+  T: "#####|..#..|..#..|..#..|..#..|..#..|..#..",
+  U: "#...#|#...#|#...#|#...#|#...#|#...#|.###.",
+  V: "#...#|#...#|#...#|#...#|#...#|.#.#.|..#..",
+  W: "#...#|#...#|#...#|#.#.#|#.#.#|#.#.#|.#.#.",
+  X: "#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#",
+  Y: "#...#|#...#|.#.#.|..#..|..#..|..#..|..#..",
+  Z: "#####|....#|...#.|..#..|.#...|#....|#####",
+  "0": ".###.|#...#|#..##|#.#.#|##..#|#...#|.###.",
+  "1": "..#..|.##..|..#..|..#..|..#..|..#..|.###.",
+  "2": ".###.|#...#|....#|...#.|..#..|.#...|#####",
+  "3": "#####|...#.|..#..|...#.|....#|#...#|.###.",
+  "4": "...#.|..##.|.#.#.|#..#.|#####|...#.|...#.",
+  "5": "#####|#....|####.|....#|....#|#...#|.###.",
+  "6": "..##.|.#...|#....|####.|#...#|#...#|.###.",
+  "7": "#####|....#|...#.|..#..|.#...|.#...|.#...",
+  "8": ".###.|#...#|#...#|.###.|#...#|#...#|.###.",
+  "9": ".###.|#...#|#...#|.####|....#|...#.|.##..",
+  " ": ".....|.....|.....|.....|.....|.....|.....",
+  ".": ".....|.....|.....|.....|.....|.....|..#..",
+  ",": ".....|.....|.....|.....|.....|..#..|.#...",
+  ":": ".....|..#..|.....|.....|.....|..#..|.....",
+  "-": ".....|.....|.....|.###.|.....|.....|.....",
+  "/": "....#|...#.|...#.|..#..|.#...|.#...|#....",
+  "+": ".....|..#..|..#..|#####|..#..|..#..|.....",
+  "!": "..#..|..#..|..#..|..#..|..#..|.....|..#..",
+  "?": ".###.|#...#|....#|...#.|..#..|.....|..#..",
+  "%": "##..#|##..#|...#.|..#..|.#...|#..##|#..##",
+  "#": ".#.#.|.#.#.|#####|.#.#.|#####|.#.#.|.#.#.",
+  _: ".....|.....|.....|.....|.....|.....|#####",
+  "(": "...#.|..#..|.#...|.#...|.#...|..#..|...#.",
+  ")": ".#...|..#..|...#.|...#.|...#.|..#..|.#...",
+  "'": "..#..|..#..|.....|.....|.....|.....|.....",
+  ">": ".#...|..#..|...#.|....#|...#.|..#..|.#...",
+  "<": "...#.|..#..|.#...|#....|.#...|..#..|...#.",
+  "*": ".....|..#..|#.#.#|.###.|#.#.#|..#..|.....",
+  "\u2665": ".....|.#.#.|#####|#####|.###.|..#..|.....",
+  "\xD7": ".....|#...#|.#.#.|..#..|.#.#.|#...#|.....",
+  "\xB7": ".....|.....|.....|..#..|.....|.....|....."
+};
+var GLYPHS = Object.fromEntries(
+  Object.entries(G).map(([k, v]) => [k, v.split("|")])
+);
+var ADVANCE = 6;
+function textWidth(s, scale = 1) {
+  if (s.length === 0) return 0;
+  return (s.length * ADVANCE - 1) * scale;
+}
+function textPath(str, x, y, s = 1) {
+  let d = "";
+  const chars = str.toUpperCase().split("");
+  chars.forEach((ch, i) => {
+    const g = GLYPHS[ch] ?? GLYPHS["?"];
+    const ox = x + i * ADVANCE * s;
+    g.forEach((row, ry) => {
+      let rx = 0;
+      while (rx < 5) {
+        if (row[rx] === "#") {
+          let len = 1;
+          while (rx + len < 5 && row[rx + len] === "#") len++;
+          d += `M${ox + rx * s} ${y + ry * s}h${len * s}v${s}h${-len * s}z`;
+          rx += len;
+        } else {
+          rx++;
+        }
+      }
+    });
+  });
+  return d;
+}
+
 // src/svg/tokens.ts
 var THEMES = {
   "minimal-light": {
@@ -24275,6 +24538,315 @@ var RARITY = {
   epic: { label: "EPIC", color: "#A855F7", glow: "#D9B8FF" },
   legendary: { label: "LEGENDARY", color: "#F5B400", glow: "#FFE38A" }
 };
+
+// src/sprites/custom-32.ts
+var CUSTOM_SPRITES_32 = {
+  // Python — coiled snake with raised head, shiny eyes, and forked tongue
+  pysnek: [
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "...............oooooo...........",
+    "..............obbbbbbo..........",
+    ".............obllbbbbbo.........",
+    ".............obbweebwbo.........",
+    ".............obbeebbebo.........",
+    "............oobbbccbbboo........",
+    "...........c.obbbbbbbbo.........",
+    "..........c.c.oobbbboo..........",
+    "...............obbbbo...........",
+    "...............oaaaao...........",
+    "..............obbbbbbbo.........",
+    ".............obllbbbbaao........",
+    ".........oooobbbbbbbbaaao.......",
+    ".......oobbbbbbbbbbbaaabbo......",
+    "......obllbbbbbdddddbbbbddo.....",
+    ".....obbbbbbbddooooooodddddo....",
+    "....obbaabbbdoobbbbboobddddo....",
+    "....obaaabbbobllbbbbobbbbddo....",
+    "...obbbbbbbobbbbaaaaabbbbddo....",
+    "...obddbbbbobbaaaaaaaabbbddo....",
+    "...odddbbbbbddddddddddbbbddo....",
+    "....odddbbbbbbbbbbbbbbbbddo.....",
+    ".....oodddddddddddddddddoo......",
+    ".......ooooooooooooooooo........",
+    "................................",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  // Rust — Ferris-style crab with giant raised pincers and legs
+  rustling: [
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "....oooo................oooo....",
+    "...obbbbo..............obbbbo...",
+    "..obllbbbo............obllbbbo..",
+    "..obbboobbo..........obboobbbo..",
+    "..obbbo.obbo........obbo.obbbo..",
+    "..obddo..obbo......obbo..obddo..",
+    "...obbo..obbo..oo..obbo..obbo...",
+    "....obbooobbo.oeeo.obbooobbo....",
+    ".....oddddobboo..oobboooddo.....",
+    "......ooooobbbbbbbbbbooooo......",
+    ".........obllbbbbbbbbbo.........",
+    "........obbbbbbbbbbbbbbo........",
+    ".......obbbbeewbbwweebbbo.......",
+    ".......obbbbeewbbwweebbbo.......",
+    ".......obbbbccbbbbccbbbbo.......",
+    "......obbbbbbbboobbbbbbbbo......",
+    ".....obdobbbbbbbbbbbbbbodbo.....",
+    "....obdo.obddddddddddbo.odbo....",
+    "...obdo..obdoobbbbodbo...odbo...",
+    "..obdo..obdo..o..o.odbo...odbo..",
+    "..ooo..obdo........odbo....ooo..",
+    ".......ooo..........ooo.........",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  // Java — steaming coffee mug with curved handle and saucer
+  coffee: [
+    "................................",
+    "................................",
+    "...........oo......oo...........",
+    "..........oaa......aoo..........",
+    "...........oo......oo...........",
+    "............oo....oo............",
+    "...........oao....oao...........",
+    "..........oo..oo...oo...........",
+    ".............oao................",
+    "..............oo................",
+    "................................",
+    "......oooooooooooooooooo........",
+    ".....owwwwwwwwwwwwwwwwwwo.......",
+    ".....owwwaaaaaaaaaaaawwwooooo...",
+    ".....owwaAAaaaaaaaaAAwwwoooaoo..",
+    ".....owwwwwwwwwwwwwwwwwwo..oao..",
+    ".....obbbbbbbbbbbbbbbbbbo..oao..",
+    ".....obllbbbbbbbbbbbbbbbo..oao..",
+    ".....obllbbeewbbwweebbbboooaoo..",
+    ".....obbbbbeewbbwweebbbbooooo...",
+    ".....obbbbbccbbbbccbbbbbo.......",
+    ".....obbbbbbbboobbbbbbbbo.......",
+    ".....obdddddddddddddddddo.......",
+    "......obdddddddddddddddo........",
+    ".......obbbbbbbbbbbbbbo.........",
+    "...oooooddddddddddddddoooooo....",
+    "..owwwwwwwwwwwwwwwwwwwwwwwwwo...",
+    "..oodddddddddddddddddddddddoo...",
+    "....oooooooooooooooooooooooo....",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  // Shell — iconic Tux penguin with white belly, flippers, orange beak & feet
+  tux: [
+    "................................",
+    "................................",
+    "................................",
+    "............ooooooo.............",
+    "..........oobbbbbbbbo...........",
+    ".........obbbllbbbbbbbo.........",
+    "........obbllllllllbbbbo........",
+    "........obbwwwbbwwwbbbbo........",
+    "........obwwewbwwewbbbbo........",
+    "........obwwewbwwewbbbbo........",
+    "........obbwwwggwwwbbbbo........",
+    "........obbbggggggbbbbbo........",
+    "........obbbbggggbbbbbbo........",
+    ".......obbbllllllllbbbbo........",
+    "......obbbllllllllllbbbbo.......",
+    ".....obbobllllllllllbobbo.......",
+    "....obbbobllllllllllobbbo.......",
+    "...obbbbobllllllllllobbbbo......",
+    "...obbbdobllllllllllodbbbo......",
+    "...odddooblllllllllloodddo......",
+    "....ooo.obllllllllllbo.ooo......",
+    "........obbbllllllbbbo..........",
+    "........obbbddddddbbbo..........",
+    ".........oooddddddooo...........",
+    "......ooogggoooooogggooo........",
+    ".....ogggggggo..ogggggggo.......",
+    ".....ooooooooo..ooooooooo.......",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  // Docker — friendly blue whale with tail fluke, containers, and water spout
+  whale: [
+    "................................",
+    "................................",
+    ".............oo..oo.............",
+    "............oao..oao............",
+    "...........oa.oooo.ao...........",
+    "..............oooo..............",
+    "..............oaa...............",
+    "..........oo..oooo..oo..........",
+    ".........oggo.owwo.oaao.........",
+    ".........oggo.owwo.oaao.........",
+    ".........oooo.oooo.oooo.........",
+    ".......ooooooooooooooooo........",
+    "......obllllllllllllllllbo......",
+    ".....obllbbbbbbbbbbbbbbbbo......",
+    ".oo..obbbbbbbbbbbbbbbbbbbo..oo..",
+    "obbo.obbbbbbbbbbbbbbbbbbbo.obbo.",
+    "obbboobbbbbbbbbbbbweebbbooobbbo.",
+    ".obbobbbbbbbbbbbbbeeebboobbbbo..",
+    "..obobbbbbbbbbbbbbbbbbboobbdo...",
+    "...oobbbbbbbbbbbbbbccbboobdo....",
+    "....obbbbbbbllllllbbbbbbddo.....",
+    ".....obbbllllllllllllbbddo......",
+    "......oddlllllllllllldddo.......",
+    ".......oodddllllllldddoo........",
+    ".........ooooooooooooo..........",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  // C++ / C# — boxy retro robot with antenna, dark visor screen, and chest dial
+  robot: [
+    "................................",
+    "...............oo...............",
+    "..............oggo..............",
+    "..............oggo..............",
+    "...............oo...............",
+    "...............oo...............",
+    "...............oo...............",
+    ".......oooooooooooooooooo.......",
+    "......obllllllllllllllllbo......",
+    "......obboooooooooooooobbo......",
+    "......obboeeeeeeeeeeeeobbo......",
+    "....ooobboeaaweeeewaeeobbooo....",
+    "...oAAobboeaaweeeewaaeobboAAo...",
+    "...oAAobboeeeeeAAeeeeeobboAAo...",
+    "...oAAobboooooooooooooobboAAo...",
+    "....ooobdddddddddddddddbbooo....",
+    ".......oooooooobboooooooo.......",
+    "........obllllllllllllbo........",
+    ".....ooobbbbbaaaaaabbbbbooo.....",
+    "....obboobbbbaoggoabbbboobbo....",
+    "....obboobbbbaaaaaabbbboobbo....",
+    "....obboobbbllbbbbllbbboobbo....",
+    "....obboobddddddddddddboobbo....",
+    ".....ooo.oooooooooooooo.ooo.....",
+    "..........obbo....obbo..........",
+    "..........obbo....obbo..........",
+    ".........oAAAo....oAAAo.........",
+    ".........ooooo....ooooo.........",
+    "................................",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  // Dragon (Mythical) — true winged dragon with curved horns, snout, spikes & flame tail
+  dragon: [
+    "................................",
+    "................................",
+    ".......oo........oo.............",
+    "......oggo......oggo............",
+    ".......oggo....oggo.............",
+    "........ooobbbbooo..............",
+    ".......oobllbbbbbooooo..........",
+    "......obbbbbbbbbboaaaaoo........",
+    ".....obweebbbbbaaoaaaaaoo.......",
+    "....obbeebbbbbbboaaAAaaaoo......",
+    "...obbbbbbbccbbboaaAAaaaoo......",
+    "...obbbgggggbbbboaaaaaaaao......",
+    "....ooddggggddoooaaaaaaao.......",
+    ".....ooooooooobbboooooao........",
+    "........oobllbbbbboo.oo.........",
+    ".......obllbbllbbbbbo...........",
+    "......obbllbbllbbbbbbo..........",
+    "......obblllllllbbbbbo....oo....",
+    ".....obbblllllllbbbbbbo..oggo...",
+    ".....obbblllllllbbbbbbbo.ogao...",
+    ".....obbblllllllbbbbbbbbo.oo....",
+    "......obddlllllbbbbddddbo.oo....",
+    "......obddoooooobbbddddboooo....",
+    ".......obdo....obddoobddooo.....",
+    ".......obdo....obdo..obdo.......",
+    "......ogggo...ogggo..oooo.......",
+    "......ooooo...ooooo.............",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................"
+  ],
+  // Unicorn (Easter Egg) — 4-legged side-profile unicorn with golden horn & rainbow mane
+  unicorn: [
+    "................................",
+    ".....................ooo........",
+    "....................oggo........",
+    "...................ogao.........",
+    "..................oggo..........",
+    "...............oooogoo..........",
+    "..............oAAAo.oboo........",
+    ".............oaaaaobllbbbo......",
+    "............oAAAAobbllbbweeo....",
+    "...........oaaaaaobbbbbbeebo....",
+    "...........oAAAAobbbbbbccbbo....",
+    "...........oaaaobbbbbbbbbbbo....",
+    "...........oAAobbbbbbbbbbboo....",
+    "......oo..oaaobbbbbbbboooo......",
+    ".....oaaao.ooobllbbbbbo.........",
+    "....oAAAAaooobllbbbbbbo.........",
+    "...oaaaaaaobbbbbbbbbbbbo........",
+    "...oAAAAAaobbbbbbbbbbbbo........",
+    "....oaaaaobbbbbbbbbdddbo........",
+    ".....ooo..obbbbdddddddbo........",
+    "..........obddoooooobddo........",
+    "..........obdo......obdo........",
+    "..........obdo......obdo........",
+    "..........obdo......obdo........",
+    "..........obdo......obdo........",
+    "..........oggo......oggo........",
+    "..........oooo......oooo........",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................"
+  ]
+};
+function applyCustomMoodOverlay(grid, mood) {
+  const N = grid.length;
+  const put = (x, y, ch) => {
+    if (x >= 0 && y >= 0 && x < N && y < N) grid[y][x] = ch;
+  };
+  const stamp2 = (rows, x0, y0) => {
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] !== ".") put(x0 + x, y0 + y, row[x]);
+      }
+    });
+  };
+  if (mood === "sleeping") {
+    stamp2(["FFF", ".F.", "FFF"], 22, 4);
+    stamp2(["FFFF", "..F.", ".F..", "FFFF"], 26, 0);
+  } else if (mood === "hyper") {
+    stamp2([".f.", "fff", ".f."], 1, 3);
+    stamp2([".f.", "fff", ".f."], 27, 4);
+    stamp2(["f"], 29, 10);
+  } else if (mood === "ghost") {
+    stamp2([".gggggg.", "g......g", ".gggggg."], 12, 1);
+  } else if (mood === "nightowl") {
+    stamp2([".F.F", "F.F.", "oooo", "owwo", "owwo", "oooo"], 26, 18);
+  }
+}
 
 // src/sprites/core.ts
 var MOODS = [
@@ -24706,6 +25278,24 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
     else stamp(g, ["e..e", "e..e"], 14, 18);
     return { grid: g, topY: 11 };
   }
+  const custom = CUSTOM_SPRITES_32[species];
+  if (custom && custom.length === GRID_SIZE) {
+    for (let y = 0; y < GRID_SIZE; y++) {
+      const row = custom[y];
+      for (let x = 0; x < GRID_SIZE; x++) {
+        const ch = row[x];
+        if (ch && ch !== ".") g[y][x] = ch;
+      }
+    }
+    const customTopY = custom.findIndex((row) => /[^.]/.test(row));
+    const topY2 = customTopY >= 0 ? customTopY : 4;
+    if (accessory !== "none") {
+      const a = ACCESSORIES[accessory];
+      stamp(g, a.rows, a.dx, Math.max(0, topY2 + a.dy));
+    }
+    applyCustomMoodOverlay(g, mood);
+    return { grid: g, topY: topY2 };
+  }
   const { rx, ry, cy: cy0 } = DIMS[stage];
   const cy = ghost ? cy0 - 1 : cy0;
   const topY = Math.round(cy - ry);
@@ -24951,273 +25541,6 @@ function iconPath(name, x, y, s = 1) {
   return d;
 }
 
-// src/domain/species.ts
-var LANGUAGE_TO_SPECIES = {
-  JavaScript: "byteblob",
-  TypeScript: "typepup",
-  Python: "pysnek",
-  Rust: "rustling",
-  Go: "gophling",
-  PHP: "elephant",
-  Java: "coffee",
-  Swift: "bird",
-  "C++": "robot",
-  "C#": "robot",
-  C: "gear",
-  Kotlin: "fox",
-  Dart: "hummingbird",
-  R: "owl",
-  Perl: "camel",
-  Shell: "tux",
-  Dockerfile: "whale",
-  Ruby: "gem",
-  HTML: "chameleon",
-  CSS: "chameleon",
-  Lua: "capybara",
-  Julia: "alpaca",
-  Elixir: "phoenix",
-  Zig: "salamander",
-  Haskell: "hedgehog",
-  Clojure: "octopus",
-  Assembly: "ant",
-  COBOL: "dino",
-  Nim: "lion"
-};
-function resolveSpecies(ctx) {
-  if (ctx.overridePet) {
-    const key = ctx.overridePet.trim().toLowerCase();
-    if (key in SPECIES) return key;
-  }
-  if (ctx.totalCommits >= 2e3) return "dragon";
-  if (ctx.totalStarsReceived >= 50) return "celestial";
-  if (ctx.activeReposCount >= 10) return "kitsune";
-  if (ctx.totalCommits >= 1e3) return "mecha_rex";
-  if (ctx.languagesCount >= 5) return "hydra";
-  if (ctx.closedIssues >= 50) return "cyber_golem";
-  if (ctx.isStarredOrForked) return "unicorn";
-  if (ctx.isNightCoder) return "void_spirit";
-  return LANGUAGE_TO_SPECIES[ctx.topLanguage] ?? "cat";
-}
-
-// src/domain/stats.ts
-function stageForLevel(level) {
-  if (level <= 2) return "egg";
-  if (level <= 9) return "baby";
-  if (level <= 24) return "teen";
-  return "adult";
-}
-function calculateStats(totalCommits, options = {}) {
-  const safeCommits = Math.max(0, Math.floor(totalCommits));
-  const totalXp = safeCommits * 10;
-  const xpMax = 400;
-  const rawLevel = Math.floor(totalXp / xpMax);
-  const level = options.isDead ? 0 : Math.min(999, rawLevel);
-  const xp = options.isDead ? 0 : totalXp % xpMax;
-  const stage = options.isDead ? "baby" : stageForLevel(level);
-  const minis = [];
-  if (safeCommits >= 1e3) minis.push("1K+");
-  else if (safeCommits >= 500) minis.push("500+");
-  else if (safeCommits >= 100) minis.push("100+");
-  else if (safeCommits >= 1) minis.push("FIRST");
-  const streak = options.streak ?? 0;
-  if (streak >= 30) minis.push("30D");
-  else if (streak >= 7) minis.push("7D");
-  if ((options.languagesCount ?? 0) >= 5) minis.push("POLY");
-  return {
-    totalCommits: safeCommits,
-    level,
-    xp,
-    xpMax,
-    stage,
-    minis: minis.slice(0, 3)
-  };
-}
-
-// src/github/client.ts
-var ACTION_REPO_OWNER = "ThanhNguyxnOrg";
-var ACTION_REPO_NAME = "GitGotchi";
-function pickTopLanguage(languageBytes) {
-  let bestLang = "Unknown";
-  let bestBytes = 0;
-  for (const [lang, bytes] of Object.entries(languageBytes)) {
-    if (bytes > bestBytes) {
-      bestLang = lang;
-      bestBytes = bytes;
-    }
-  }
-  return bestLang;
-}
-async function fetchUserSnapshot(octokit, username) {
-  const { data: events } = await octokit.rest.activity.listPublicEventsForUser({
-    username,
-    per_page: 100
-  });
-  const { data: allRepos } = await octokit.rest.repos.listForUser({
-    username,
-    sort: "updated",
-    per_page: 30
-  });
-  const ownRepos = allRepos.filter((r) => !r.fork && !r.archived);
-  const totalStarsReceived = ownRepos.reduce((sum, r) => sum + (r.stargazers_count ?? 0), 0);
-  const activeReposCount = ownRepos.length;
-  const languageBytes = {};
-  const sampleRepos = ownRepos.slice(0, 12);
-  await Promise.all(
-    sampleRepos.map(async (repo) => {
-      try {
-        const { data: langs } = await octokit.rest.repos.listLanguages({ owner: username, repo: repo.name });
-        for (const [lang, bytes] of Object.entries(langs)) {
-          languageBytes[lang] = (languageBytes[lang] ?? 0) + bytes;
-        }
-      } catch {
-        if (repo.language) {
-          languageBytes[repo.language] = (languageBytes[repo.language] ?? 0) + 1;
-        }
-      }
-    })
-  );
-  const topLanguage = pickTopLanguage(languageBytes);
-  const languagesCount = Object.keys(languageBytes).length;
-  let totalCommits = events.filter((e) => e.type === "PushEvent").length;
-  try {
-    const res = await octokit.rest.search.commits({ q: `author:${username}`, per_page: 1 });
-    totalCommits = Math.max(totalCommits, res.data.total_count ?? 0);
-  } catch {
-  }
-  let closedIssues = 0;
-  try {
-    const res = await octokit.rest.search.issuesAndPullRequests({
-      q: `author:${username} type:issue is:closed`,
-      per_page: 1
-    });
-    closedIssues = res.data.total_count ?? 0;
-  } catch {
-  }
-  let isStarredOrForked = false;
-  const lowerUser = username.toLowerCase();
-  try {
-    const { data: stars } = await octokit.rest.activity.listStargazersForRepo({
-      owner: ACTION_REPO_OWNER,
-      repo: ACTION_REPO_NAME,
-      per_page: 100
-    });
-    if (stars.some((u) => u.login.toLowerCase() === lowerUser)) {
-      isStarredOrForked = true;
-    } else {
-      const { data: forks } = await octokit.rest.repos.listForks({
-        owner: ACTION_REPO_OWNER,
-        repo: ACTION_REPO_NAME,
-        per_page: 100
-      });
-      isStarredOrForked = forks.some((f) => f.owner?.login.toLowerCase() === lowerUser);
-    }
-  } catch {
-    isStarredOrForked = false;
-  }
-  return {
-    events,
-    topLanguage,
-    languagesCount,
-    languageBytes,
-    totalCommits,
-    closedIssues,
-    totalStarsReceived,
-    activeReposCount,
-    isStarredOrForked
-  };
-}
-
-// src/svg/font.ts
-var G = {
-  A: ".###.|#...#|#...#|#####|#...#|#...#|#...#",
-  B: "####.|#...#|#...#|####.|#...#|#...#|####.",
-  C: ".###.|#...#|#....|#....|#....|#...#|.###.",
-  D: "###..|#..#.|#...#|#...#|#...#|#..#.|###..",
-  E: "#####|#....|#....|####.|#....|#....|#####",
-  F: "#####|#....|#....|####.|#....|#....|#....",
-  G: ".###.|#...#|#....|#.###|#...#|#...#|.####",
-  H: "#...#|#...#|#...#|#####|#...#|#...#|#...#",
-  I: ".###.|..#..|..#..|..#..|..#..|..#..|.###.",
-  J: "..###|...#.|...#.|...#.|...#.|#..#.|.##..",
-  K: "#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#",
-  L: "#....|#....|#....|#....|#....|#....|#####",
-  M: "#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#",
-  N: "#...#|#...#|##..#|#.#.#|#..##|#...#|#...#",
-  O: ".###.|#...#|#...#|#...#|#...#|#...#|.###.",
-  P: "####.|#...#|#...#|####.|#....|#....|#....",
-  Q: ".###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#",
-  R: "####.|#...#|#...#|####.|#.#..|#..#.|#...#",
-  S: ".####|#....|#....|.###.|....#|....#|####.",
-  T: "#####|..#..|..#..|..#..|..#..|..#..|..#..",
-  U: "#...#|#...#|#...#|#...#|#...#|#...#|.###.",
-  V: "#...#|#...#|#...#|#...#|#...#|.#.#.|..#..",
-  W: "#...#|#...#|#...#|#.#.#|#.#.#|#.#.#|.#.#.",
-  X: "#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#",
-  Y: "#...#|#...#|.#.#.|..#..|..#..|..#..|..#..",
-  Z: "#####|....#|...#.|..#..|.#...|#....|#####",
-  "0": ".###.|#...#|#..##|#.#.#|##..#|#...#|.###.",
-  "1": "..#..|.##..|..#..|..#..|..#..|..#..|.###.",
-  "2": ".###.|#...#|....#|...#.|..#..|.#...|#####",
-  "3": "#####|...#.|..#..|...#.|....#|#...#|.###.",
-  "4": "...#.|..##.|.#.#.|#..#.|#####|...#.|...#.",
-  "5": "#####|#....|####.|....#|....#|#...#|.###.",
-  "6": "..##.|.#...|#....|####.|#...#|#...#|.###.",
-  "7": "#####|....#|...#.|..#..|.#...|.#...|.#...",
-  "8": ".###.|#...#|#...#|.###.|#...#|#...#|.###.",
-  "9": ".###.|#...#|#...#|.####|....#|...#.|.##..",
-  " ": ".....|.....|.....|.....|.....|.....|.....",
-  ".": ".....|.....|.....|.....|.....|.....|..#..",
-  ",": ".....|.....|.....|.....|.....|..#..|.#...",
-  ":": ".....|..#..|.....|.....|.....|..#..|.....",
-  "-": ".....|.....|.....|.###.|.....|.....|.....",
-  "/": "....#|...#.|...#.|..#..|.#...|.#...|#....",
-  "+": ".....|..#..|..#..|#####|..#..|..#..|.....",
-  "!": "..#..|..#..|..#..|..#..|..#..|.....|..#..",
-  "?": ".###.|#...#|....#|...#.|..#..|.....|..#..",
-  "%": "##..#|##..#|...#.|..#..|.#...|#..##|#..##",
-  "#": ".#.#.|.#.#.|#####|.#.#.|#####|.#.#.|.#.#.",
-  _: ".....|.....|.....|.....|.....|.....|#####",
-  "(": "...#.|..#..|.#...|.#...|.#...|..#..|...#.",
-  ")": ".#...|..#..|...#.|...#.|...#.|..#..|.#...",
-  "'": "..#..|..#..|.....|.....|.....|.....|.....",
-  ">": ".#...|..#..|...#.|....#|...#.|..#..|.#...",
-  "<": "...#.|..#..|.#...|#....|.#...|..#..|...#.",
-  "*": ".....|..#..|#.#.#|.###.|#.#.#|..#..|.....",
-  "\u2665": ".....|.#.#.|#####|#####|.###.|..#..|.....",
-  "\xD7": ".....|#...#|.#.#.|..#..|.#.#.|#...#|.....",
-  "\xB7": ".....|.....|.....|..#..|.....|.....|....."
-};
-var GLYPHS = Object.fromEntries(
-  Object.entries(G).map(([k, v]) => [k, v.split("|")])
-);
-var ADVANCE = 6;
-function textWidth(s, scale = 1) {
-  if (s.length === 0) return 0;
-  return (s.length * ADVANCE - 1) * scale;
-}
-function textPath(str, x, y, s = 1) {
-  let d = "";
-  const chars = str.toUpperCase().split("");
-  chars.forEach((ch, i) => {
-    const g = GLYPHS[ch] ?? GLYPHS["?"];
-    const ox = x + i * ADVANCE * s;
-    g.forEach((row, ry) => {
-      let rx = 0;
-      while (rx < 5) {
-        if (row[rx] === "#") {
-          let len = 1;
-          while (rx + len < 5 && row[rx + len] === "#") len++;
-          d += `M${ox + rx * s} ${y + ry * s}h${len * s}v${s}h${-len * s}z`;
-          rx += len;
-        } else {
-          rx++;
-        }
-      }
-    });
-  });
-  return d;
-}
-
 // src/svg/renderer.ts
 var DEFAULT_STATUS = {
   happy: "ACTIVE TODAY",
@@ -25456,7 +25779,6 @@ async function run() {
     const theme = normalizeThemeId(core.getInput("background_theme") || "minimal-light");
     const layoutRaw = (core.getInput("layout") || "card").trim().toLowerCase();
     const layout = layoutRaw === "compact" ? "compact" : "card";
-    const overridePet = core.getInput("pet") || void 0;
     const showLevel = core.getInput("show_level") !== "false";
     const seasonalEnabled = core.getInput("seasonal") !== "false";
     const isStatic = core.getInput("static") === "true";
@@ -25473,7 +25795,6 @@ async function run() {
       languagesCount: snapshot.languagesCount
     });
     const species = resolveSpecies({
-      overridePet,
       topLanguage: snapshot.topLanguage,
       totalCommits: snapshot.totalCommits,
       languagesCount: snapshot.languagesCount,

@@ -90,7 +90,6 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
 | `timezone` | IANA timezone for mood & holiday detection (e.g. `Asia/Ho_Chi_Minh`). | ❌ | `UTC` |
 | `background_theme` | `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, `lcd-retro` (alias: `minimal`). | ❌ | `minimal-light` |
 | `layout` | `card` (`360×140`) or `compact` (`220×40`). | ❌ | `card` |
-| `pet` | Optional species override (e.g. `unicorn`, `dragon`, `pysnek`, `byteblob`, `rustling`). | ❌ | `""` |
 | `show_level` | Show level, XP bar, and streak stats on `card` layout. | ❌ | `true` |
 | `seasonal` | Enable automatic seasonal pixel accessories & weather. | ❌ | `true` |
 | `static` | Disable SVG animations. | ❌ | `false` |

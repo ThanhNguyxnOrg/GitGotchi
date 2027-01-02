@@ -33,7 +33,6 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
 }
 
 export type SpeciesUnlockContext = {
-  overridePet?: string
   topLanguage: string
   totalCommits: number
   languagesCount: number
@@ -45,13 +44,7 @@ export type SpeciesUnlockContext = {
 }
 
 export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
-  // 1. Explicit user override via action input `pet`
-  if (ctx.overridePet) {
-    const key = ctx.overridePet.trim().toLowerCase() as SpeciesId
-    if (key in SPECIES) return key
-  }
-
-  // 2. Mythical unlocks (highest priority)
+  // 1. Mythical unlocks (highest priority)
   if (ctx.totalCommits >= 2000) return 'dragon'
   if (ctx.totalStarsReceived >= 50) return 'celestial'
   if (ctx.activeReposCount >= 10) return 'kitsune'

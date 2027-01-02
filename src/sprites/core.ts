@@ -1,4 +1,5 @@
 import { LCD, type Rarity, type Theme } from '../svg/tokens'
+import { applyCustomMoodOverlay, CUSTOM_SPRITES_32 } from './custom-32'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -526,6 +527,26 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     if (ghost) stamp(g, ['o.', '.o', 'o.', '.o', 'o.'], 16, 13)
     else stamp(g, ['e..e', 'e..e'], 14, 18)
     return { grid: g, topY: 11 }
+  }
+
+  // Prefer distinct Wave 1+ custom 32x32 silhouette when available
+  const custom = CUSTOM_SPRITES_32[species]
+  if (custom && custom.length === GRID_SIZE) {
+    for (let y = 0; y < GRID_SIZE; y++) {
+      const row = custom[y]
+      for (let x = 0; x < GRID_SIZE; x++) {
+        const ch = row[x]
+        if (ch && ch !== '.') g[y][x] = ch
+      }
+    }
+    const customTopY = custom.findIndex((row) => /[^.]/.test(row))
+    const topY = customTopY >= 0 ? customTopY : 4
+    if (accessory !== 'none') {
+      const a = ACCESSORIES[accessory]
+      stamp(g, a.rows, a.dx, Math.max(0, topY + a.dy))
+    }
+    applyCustomMoodOverlay(g, mood)
+    return { grid: g, topY }
   }
 
   const { rx, ry, cy: cy0 } = DIMS[stage]
