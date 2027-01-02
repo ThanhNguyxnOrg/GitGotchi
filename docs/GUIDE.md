@@ -5,7 +5,7 @@
 GitGotchi automatically detects your pet from your GitHub activity. There is no manual species override in the Action.
 
 - **Interactive site:** https://thanhnguyxnorg.github.io/GitGotchi/
-- **Visual gallery (65 species):** [../GALLERY.md](../GALLERY.md)
+- **Visual gallery (67 species):** [../GALLERY.md](../GALLERY.md)
 
 ---
 
@@ -20,15 +20,17 @@ Higher-ranked conditions take precedence over lower ones:
 | 3 | **THUNDERBIRD** (`thunderbird`) | Mythical | 250+ merged PRs in the last 12 months |
 | 4 | **LEVIATHAN** (`leviathan`) | Mythical | 100+ day active streak (lost if streak breaks) |
 | 5 | **CELESTIAL** (`celestial`) | Mythical | 500+ stars across repos active in the last 12 months |
-| 6 | **KITSUNE** (`kitsune`) | Mythical | 30+ non-fork repos pushed in the last 12 months |
-| 7 | **MECHA-REX** (`mecha_rex`) | Legendary | 2,500+ commits in the last 12 months |
-| 8 | **VALKYRIE** (`valkyrie`) | Legendary | 100+ merged PRs in other users repos (last 12 months) |
-| 9 | **HYDRA** (`hydra`) | Legendary | 10+ languages across repos active in the last 12 months |
-| 10 | **CYBER GOLEM** (`cyber_golem`) | Legendary | 150+ closed issues in the last 12 months |
-| 11 | **MIMIC** (`mimic`) | Easter Egg | Committed on a global festival day in the last 30 days |
-| 12 | **UNICORN** (`unicorn`) | Easter Egg | Star or fork ThanhNguyxnOrg/GitGotchi |
-| 13 | **VOID SPIRIT** (`void_spirit`) | Legendary | Latest commit 00:00–04:59 local time with 7+ day streak |
-| 14 | **Language Pet** | Common | Top programming language across up to 12 recent non-fork, non-archived repos (weighted by bytes). Defaults to `cat`. |
+| 6 | **POLYKING** (`polyglot_king`) | Mythical | 15+ languages across repos active in the last 12 months |
+| 7 | **KITSUNE** (`kitsune`) | Mythical | 30+ non-fork repos pushed in the last 12 months |
+| 8 | **MECHA-REX** (`mecha_rex`) | Legendary | 2,500+ commits in the last 12 months |
+| 9 | **VALKYRIE** (`valkyrie`) | Legendary | 100+ merged PRs in other users repos (last 12 months) |
+| 10 | **SENTINEL** (`sentinel`) | Legendary | 100+ community PRs merged into your repos (last 12 months) |
+| 11 | **HYDRA** (`hydra`) | Legendary | 10+ languages across repos active in the last 12 months |
+| 12 | **CYBER GOLEM** (`cyber_golem`) | Legendary | 150+ closed issues in the last 12 months |
+| 13 | **MIMIC** (`mimic`) | Easter Egg | Committed on a global festival day in the last 30 days |
+| 14 | **UNICORN** (`unicorn`) | Easter Egg | Star or fork ThanhNguyxnOrg/GitGotchi |
+| 15 | **VOID SPIRIT** (`void_spirit`) | Legendary | Latest commit 00:00–04:59 local time with 7+ day streak |
+| 16 | **Language Pet** | Common | Top programming language across up to 12 recent non-fork, non-archived repos (weighted by bytes). Defaults to `cat`. |
 
 ---
 

@@ -54,6 +54,7 @@ export type GitHubUserSnapshot = {
   totalCommits: number
   mergedPrs: number
   externalMergedPrs: number
+  maintainedMergedPrs: number
   closedIssues: number
   totalStarsReceived: number
   activeReposCount: number
@@ -173,6 +174,17 @@ export async function fetchUserSnapshot(
     // optional
   }
 
+  let maintainedMergedPrs = 0
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `user:${username} -author:${username} type:pr is:merged merged:>=${sinceDate}`,
+      per_page: 1,
+    })
+    maintainedMergedPrs = res.data.total_count ?? 0
+  } catch {
+    // optional
+  }
+
   let accountAgeYears = 0
   try {
     const profile = await octokit.rest.users?.getByUsername({ username })
@@ -226,6 +238,7 @@ export async function fetchUserSnapshot(
     totalCommits,
     mergedPrs,
     externalMergedPrs,
+    maintainedMergedPrs,
     closedIssues,
     totalStarsReceived,
     activeReposCount,

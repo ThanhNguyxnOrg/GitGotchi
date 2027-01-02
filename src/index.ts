@@ -42,6 +42,7 @@ async function run(): Promise<void> {
       totalCommits: snapshot.totalCommits,
       mergedPrs: snapshot.mergedPrs,
       externalMergedPrs: snapshot.externalMergedPrs,
+      maintainedMergedPrs: snapshot.maintainedMergedPrs,
       streak,
       accountAgeYears: snapshot.accountAgeYears,
       committedOnFestival: snapshot.committedOnFestival,

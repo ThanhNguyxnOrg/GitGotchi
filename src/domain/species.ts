@@ -78,6 +78,7 @@ export type SpeciesUnlockContext = {
   totalCommits: number
   mergedPrs?: number
   externalMergedPrs?: number
+  maintainedMergedPrs?: number
   streak?: number
   accountAgeYears?: number
   committedOnFestival?: boolean
@@ -97,11 +98,13 @@ export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   // Active consecutive streak — resets to language pet if streak breaks
   if ((ctx.streak ?? 0) >= 100) return 'leviathan'
   if (ctx.totalStarsReceived >= 500) return 'celestial'
+  if (ctx.languagesCount >= 15) return 'polyglot_king'
   if (ctx.activeReposCount >= 30) return 'kitsune'
 
   // 2. Legendary / Easter Egg unlocks
   if (ctx.totalCommits >= 2500) return 'mecha_rex'
   if ((ctx.externalMergedPrs ?? 0) >= 100) return 'valkyrie'
+  if ((ctx.maintainedMergedPrs ?? 0) >= 100) return 'sentinel'
   if (ctx.languagesCount >= 10) return 'hydra'
   if (ctx.closedIssues >= 150) return 'cyber_golem'
   if (ctx.committedOnFestival) return 'mimic'

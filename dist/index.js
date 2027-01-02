@@ -24918,9 +24918,11 @@ function resolveSpecies(ctx) {
   if ((ctx.mergedPrs ?? 0) >= 250) return "thunderbird";
   if ((ctx.streak ?? 0) >= 100) return "leviathan";
   if (ctx.totalStarsReceived >= 500) return "celestial";
+  if (ctx.languagesCount >= 15) return "polyglot_king";
   if (ctx.activeReposCount >= 30) return "kitsune";
   if (ctx.totalCommits >= 2500) return "mecha_rex";
   if ((ctx.externalMergedPrs ?? 0) >= 100) return "valkyrie";
+  if ((ctx.maintainedMergedPrs ?? 0) >= 100) return "sentinel";
   if (ctx.languagesCount >= 10) return "hydra";
   if (ctx.closedIssues >= 150) return "cyber_golem";
   if (ctx.committedOnFestival) return "mimic";
@@ -25053,6 +25055,15 @@ async function fetchUserSnapshot(octokit, username, timezone = "UTC") {
     externalMergedPrs = res.data.total_count ?? 0;
   } catch {
   }
+  let maintainedMergedPrs = 0;
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `user:${username} -author:${username} type:pr is:merged merged:>=${sinceDate}`,
+      per_page: 1
+    });
+    maintainedMergedPrs = res.data.total_count ?? 0;
+  } catch {
+  }
   let accountAgeYears = 0;
   try {
     const profile = await octokit.rest.users?.getByUsername({ username });
@@ -25100,6 +25111,7 @@ async function fetchUserSnapshot(octokit, username, timezone = "UTC") {
     totalCommits,
     mergedPrs,
     externalMergedPrs,
+    maintainedMergedPrs,
     closedIssues,
     totalStarsReceived,
     activeReposCount,
@@ -28196,6 +28208,84 @@ var WAVE8_SPRITES_32 = {
   }
 };
 
+// src/sprites/wave9-exact.ts
+var WAVE9_SPRITES_32 = {
+  polyglot_king: {
+    palette: { a: "#402346", b: "#381838", c: "#edce9d", d: "#4b1f41", e: "#481b41", f: "#d4784e", g: "#4c2542", h: "#781f3e", i: "#f9d899", j: "#cc8e72", k: "#f7c866", l: "#d89d72", m: "#6dc0a1", n: "#748a8b", o: "#855a6f", p: "#d83a53", q: "#c12444", r: "#823073" },
+    rows: [
+      "................................",
+      "................................",
+      "...............ab...............",
+      "............ca.dd.ec............",
+      "......ae..c..fdeghf..i..aa......",
+      "......jaccj.idbikbei.lg.bj......",
+      ".....emncga.jeffffej.ejifkb.....",
+      "....ommnmmapbcpddpkbphkkfkkc....",
+      "....ommdmmmchpppppphckkkakkc....",
+      "....mammcmapfpeppbpfpdfkkkqf....",
+      "....mmgcljnnppppppppffglcqkk....",
+      ".....e...fcndddpphaefkj...d.....",
+      "...ln..e.bina.eicb.dfic.g..cc...",
+      "...looil.bcmm.hjjh.kkcc.lcnmj...",
+      "...arrjaa.ccmeqllhakcc.aafmna...",
+      "..jrnrrrrrainnpjjpffiannnnmmmm..",
+      "..arejrnannajnccccfjammammmama..",
+      ".rrrrcrrjirrgeiccleenmjjmgcmmma.",
+      ".brgca...jcrrqccccqnncd...acamn.",
+      "..ig...ed.fgfdccckefdo.gd...ao..",
+      "......php.bekkbjjhkkea.php......",
+      ".....pjqjqdqhefkffdhqdqjhjp..p..",
+      "....ojchijqqqkjccjkqqqjihcjce...",
+      "....hcghahqkkeikdiaikhhaqacdda..",
+      "....o..b.bdqhiekfochhdj.b..b.q..",
+      "........cqepqccbkglppepcc..ccp..",
+      "........epefpgcccfpphqfda.pbpl..",
+      "........epqppdjjjjqehqpeqpppqa..",
+      ".........rhepdojjogeqhdjhqhjj...",
+      "........achhqqeddgdfdhodgdg.....",
+      "........bbbcbba....bcbbb........",
+      "................................"
+    ]
+  },
+  sentinel: {
+    palette: { a: "#51524f", b: "#37393a", c: "#2a2e39", d: "#dcc572", e: "#96805b", f: "#253446", g: "#3c596f", h: "#9fdce4", i: "#6388a2", j: "#4d6270", k: "#6595af", l: "#212d3d", m: "#477088", n: "#2a3747", o: "#33495b", p: "#5786a1", q: "#eedb8b", r: "#b4ae85" },
+    rows: [
+      "................................",
+      "..............abb...............",
+      "...........c..ddeee...f.........",
+      "...........f.fddfgg...h.........",
+      "...........hhiejkgigchi.........",
+      "..........lfilljiiiglih.........",
+      "..........llhhmihlnghkf.........",
+      "..........lkkhmikimdgik.........",
+      ".......a..heehmdaojeoh....a.....",
+      ".......ff..dhochhodgf....hi.....",
+      "........kohibnfnadpnob.nhil.....",
+      ".......kgpdckfcepogneclmoki.....",
+      ".......lmoqfkbleikgqjimnjoh.....",
+      "........hkdlfecilfbaihgmjf......",
+      "........kganolflmobbiicjn.......",
+      "........dopfkomnmmdjeqdec.......",
+      "........cfcghhiiiincqakoeec.....",
+      "........ofogprempgqaikkggge.....",
+      "........qnolegjldgqkkkkmpme.....",
+      "........ieb.nippgldkhkimhjeh....",
+      ".......qajccbedanaeihhkhmjegf...",
+      ".......knecmaqkdafbjkkhmholfmh..",
+      "......cngjlmfocoedmdkkkhmeooff..",
+      "....m.calcjdcoomdfjdipimgeol.n..",
+      "...mkkc.h.ldnmmmdaabdpijo....h..",
+      "....hk.m..hkbdmjdckpcdpoe.......",
+      "..ihhkhp..nejgrh.gbegcdbgigir...",
+      ".hm.mkm....kmg....mkjnoojgj.....",
+      "....h....nnoon....okmf.hhh......",
+      "........cnfijn....oiik..........",
+      "..................aamo..........",
+      "................................"
+    ]
+  }
+};
+
 // src/sprites/core.ts
 var MOODS = [
   { id: "happy", label: "HAPPY", rule: "Commits in the last 24h" },
@@ -28730,6 +28820,22 @@ var SPECIES = {
     rarity: "epic",
     features: ["round"],
     pal: { ...base, o: "#3B1D0A", d: "#78350F", b: "#B45309", l: "#FACC15", a: "#EF4444", A: "#FEF3C7" }
+  },
+  polyglot_king: {
+    id: "polyglot_king",
+    name: "POLYKING",
+    lang: "Mythical",
+    rarity: "legendary",
+    features: ["wings", "horn", "tail"],
+    pal: { ...base, o: "#3B0764", d: "#991B1B", b: "#DC2626", l: "#FDE68A", a: "#FACC15", A: "#38BDF8" }
+  },
+  sentinel: {
+    id: "sentinel",
+    name: "SENTINEL",
+    lang: "Legendary",
+    rarity: "legendary",
+    features: ["wings", "horn"],
+    pal: { ...base, o: "#0F172A", d: "#334155", b: "#64748B", l: "#CBD5E1", a: "#FACC15", A: "#22D3EE" }
   }
 };
 var SPECIES_LIST = Object.values(SPECIES);
@@ -28995,7 +29101,7 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
     else stamp(g, ["e..e", "e..e"], 14, 18);
     return { grid: g, topY: 11 };
   }
-  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species];
+  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species];
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y];
@@ -29724,6 +29830,7 @@ async function run() {
       totalCommits: snapshot.totalCommits,
       mergedPrs: snapshot.mergedPrs,
       externalMergedPrs: snapshot.externalMergedPrs,
+      maintainedMergedPrs: snapshot.maintainedMergedPrs,
       streak,
       accountAgeYears: snapshot.accountAgeYears,
       committedOnFestival: snapshot.committedOnFestival,

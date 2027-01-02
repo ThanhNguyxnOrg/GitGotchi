@@ -9,6 +9,7 @@ import { WAVE5_SPRITES_32 } from './wave5-exact'
 import { WAVE6_SPRITES_32 } from './wave6-exact'
 import { WAVE7_SPRITES_32 } from './wave7-exact'
 import { WAVE8_SPRITES_32 } from './wave8-exact'
+import { WAVE9_SPRITES_32 } from './wave9-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -84,6 +85,8 @@ export type SpeciesId =
   | 'chronos'
   | 'valkyrie'
   | 'mimic'
+  | 'polyglot_king'
+  | 'sentinel'
 
 export type Feature =
   | 'cat'
@@ -647,6 +650,22 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['round'],
     pal: { ...base, o: '#3B1D0A', d: '#78350F', b: '#B45309', l: '#FACC15', a: '#EF4444', A: '#FEF3C7' },
   },
+  polyglot_king: {
+    id: 'polyglot_king',
+    name: 'POLYKING',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['wings', 'horn', 'tail'],
+    pal: { ...base, o: '#3B0764', d: '#991B1B', b: '#DC2626', l: '#FDE68A', a: '#FACC15', A: '#38BDF8' },
+  },
+  sentinel: {
+    id: 'sentinel',
+    name: 'SENTINEL',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['wings', 'horn'],
+    pal: { ...base, o: '#0F172A', d: '#334155', b: '#64748B', l: '#CBD5E1', a: '#FACC15', A: '#22D3EE' },
+  },
 }
 
 export const SPECIES_LIST = Object.values(SPECIES)
@@ -953,7 +972,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE5_SPRITES_32[species] ??
     WAVE6_SPRITES_32[species] ??
     WAVE7_SPRITES_32[species] ??
-    WAVE8_SPRITES_32[species]
+    WAVE8_SPRITES_32[species] ??
+    WAVE9_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]
