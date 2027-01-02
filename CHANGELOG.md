@@ -32,3 +32,26 @@
 - Remove legacy `backup/v3-blob-sprites` tag and backup note ([a5a5055](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/a5a5055))
 - Bump `github-actions` group (#7) ([c70016e](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/c70016e)) and `@types/node` to `26.6.12` (#8) ([3da7b6c](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/3da7b6c))
 
+## [2.5.1] - 2027-01-02
+
+### Features
+
+- auto-update live GitGotchi pets for @RealThanhNguyxn & @ThanhNguyxn07 ([9bf9a0e](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/9bf9a0ebbcb9013e4ad0003cf0e7653b22014ae1))
+
+### Bug Fixes and Performance
+
+- remove invalid secrets expression from action.yml description ([9cbf770](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/9cbf770f85deb32266690d3db308b1ea337ab1c7))
+- use cluster-aware head detection for accessories across all 104 species ([919c987](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/919c98742cd5595e3f1fda5c731f34009c6f173b))
+
+### Other changes
+
+- chore(action): rename Marketplace action to GitGotchi Pixel Pet ([929a3cd](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/929a3cd4855aeb3968ad039582ae5c5efd9ecbbb))
+- docs(readme): add Live Studio badge and interactive SVG demo strip ([e883a8b](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/e883a8ba28f07d6c129cecff7962dff04aba82c6))
+- chore(demo): set demo timezone to America/New_York (Boston) ([48d5e01](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/48d5e011d21cc47006a3ccdde2ccb6ee57b60824))
+- chore(demo): update live pets for @RealThanhNguyxn & @ThanhNguyxn07 ([facd33c](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/facd33c88be9b20c2f2cfce2632225f73533b94e))
+- ci: run Update Pet and floating major tag workflows as thanhnguyxnagent[bot] ([08aa25f](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/08aa25fb0b461c4bf699ac51f79f30ccd8d081ae))
+- chore(demo): update live pets for @RealThanhNguyxn & @ThanhNguyxn07 ([fc3044e](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/fc3044ee005fc9cee9991d26b203993e972476ba))
+- docs(readme): rewrite Quick Start into 3 clear steps with troubleshooting FAQ ([f1c68a1](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/f1c68a1938f8c6d13e6647c22ae04aa74610602a))
+- chore(docs): auto-sync floating major tag (@vN) in README from package.json ([99b8f53](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/99b8f532a459a8eb5a6cff01b5dc6f0d3e186448))
+- chore(demo): update live pets for @RealThanhNguyxn & @ThanhNguyxn07 ([9356490](https://github.com/ThanhNguyxnOrg/GitGotchi/commit/9356490bf11458f1d4fe3d5d0d463863cce03ffb))
+
