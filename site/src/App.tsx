@@ -501,7 +501,7 @@ jobs:
           <a href="#/" className="brand" onClick={(e) => { e.preventDefault(); navigate('home') }}>
             <img src="./logo.png" alt="GitGotchi logo" className="brand-icon" style={{ border: 'none', objectFit: 'contain' }} />
             <span className="brand-name">GitGotchi</span>
-            <span className="brand-pill mono">v3.0</span>
+            <span className="brand-pill mono">v{__APP_VERSION__}</span>
           </a>
 
           <nav className="nav-links" aria-label="Primary">

@@ -166,6 +166,29 @@ ${ACTION_INPUTS.map((i) => `| \`${i.name}\` | ${i.required ? 'Yes' : 'No'} | \`$
   fs.writeFileSync(path.join(root, 'docs/GUIDE.md'), md, 'utf8')
 }
 
+function syncSiteHtmlAndReadme() {
+  const spCount = SPECIES_LIST.length
+  const themeCount = PUBLIC_THEMES.length
+
+  const siteHtmlPath = path.join(root, 'site/index.html')
+  if (fs.existsSync(siteHtmlPath)) {
+    let html = fs.readFileSync(siteHtmlPath, 'utf8')
+    html = html.replace(/\b\d+\s+species,\s+\d+\s+themes\b/g, `${spCount} species, ${themeCount} themes`)
+    html = html.replace(/\b\d+\s+pixel species,\s+\d+\s+themes\b/g, `${spCount} pixel species, ${themeCount} themes`)
+    fs.writeFileSync(siteHtmlPath, html, 'utf8')
+  }
+
+  const readmePath = path.join(root, 'README.md')
+  if (fs.existsSync(readmePath)) {
+    let readme = fs.readFileSync(readmePath, 'utf8')
+    readme = readme.replace(/View the full \d+-Species Gallery/g, `View the full ${spCount}-Species Gallery`)
+    fs.writeFileSync(readmePath, readme, 'utf8')
+  }
+}
+
 writeGalleryMd()
 writeGuideMd()
-console.log(`Synced GALLERY.md and docs/GUIDE.md (${SPECIES_LIST.length} species, ${UNLOCK_RULES.length} unlock rules).`)
+syncSiteHtmlAndReadme()
+console.log(
+  `Synced GALLERY.md, docs/GUIDE.md, site/index.html, and README.md (${SPECIES_LIST.length} species, ${PUBLIC_THEMES.length} themes, ${UNLOCK_RULES.length} unlock rules).`,
+)
