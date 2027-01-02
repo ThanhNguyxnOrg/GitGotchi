@@ -101,7 +101,7 @@ describe('stats & species', () => {
       resolveSpecies({
         topLanguage: 'Rust',
         totalCommits: 50,
-        mergedPrs: 120,
+        mergedPrs: 260,
         languagesCount: 1,
         closedIssues: 0,
         isNightCoder: false,
@@ -114,7 +114,7 @@ describe('stats & species', () => {
       resolveSpecies({
         topLanguage: 'Rust',
         totalCommits: 50,
-        streak: 35,
+        streak: 105,
         languagesCount: 1,
         closedIssues: 0,
         isNightCoder: false,
@@ -123,10 +123,12 @@ describe('stats & species', () => {
         activeReposCount: 1,
       }),
     ).toBe('leviathan')
+    // Breaking streak drops Leviathan back to the language pet
     expect(
       resolveSpecies({
         topLanguage: 'Rust',
         totalCommits: 50,
+        streak: 0,
         languagesCount: 1,
         closedIssues: 0,
         isNightCoder: false,
@@ -135,6 +137,34 @@ describe('stats & species', () => {
         activeReposCount: 1,
       }),
     ).toBe('rustling')
+    // One-off late push should NOT override language pet with void_spirit
+    expect(
+      resolveSpecies({
+        topLanguage: 'Rust',
+        totalCommits: 50,
+        streak: 1,
+        languagesCount: 1,
+        closedIssues: 0,
+        isNightCoder: true,
+        isStarredOrForked: false,
+        totalStarsReceived: 0,
+        activeReposCount: 1,
+      }),
+    ).toBe('rustling')
+    // Sustained night streak (7+ days) unlocks void_spirit
+    expect(
+      resolveSpecies({
+        topLanguage: 'Rust',
+        totalCommits: 50,
+        streak: 7,
+        languagesCount: 1,
+        closedIssues: 0,
+        isNightCoder: true,
+        isStarredOrForked: false,
+        totalStarsReceived: 0,
+        activeReposCount: 1,
+      }),
+    ).toBe('void_spirit')
   })
 })
 

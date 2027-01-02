@@ -24892,16 +24892,16 @@ var LANGUAGE_TO_SPECIES = {
   Erlang: "erlang"
 };
 function resolveSpecies(ctx) {
-  if (ctx.totalCommits >= 2e3) return "dragon";
-  if ((ctx.mergedPrs ?? 0) >= 100) return "thunderbird";
-  if ((ctx.streak ?? 0) >= 30) return "leviathan";
-  if (ctx.totalStarsReceived >= 50) return "celestial";
-  if (ctx.activeReposCount >= 10) return "kitsune";
-  if (ctx.totalCommits >= 1e3) return "mecha_rex";
-  if (ctx.languagesCount >= 5) return "hydra";
-  if (ctx.closedIssues >= 50) return "cyber_golem";
+  if (ctx.totalCommits >= 5e3) return "dragon";
+  if ((ctx.mergedPrs ?? 0) >= 250) return "thunderbird";
+  if ((ctx.streak ?? 0) >= 100) return "leviathan";
+  if (ctx.totalStarsReceived >= 500) return "celestial";
+  if (ctx.activeReposCount >= 30) return "kitsune";
+  if (ctx.totalCommits >= 2500) return "mecha_rex";
+  if (ctx.languagesCount >= 10) return "hydra";
+  if (ctx.closedIssues >= 150) return "cyber_golem";
   if (ctx.isStarredOrForked) return "unicorn";
-  if (ctx.isNightCoder) return "void_spirit";
+  if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) return "void_spirit";
   return LANGUAGE_TO_SPECIES[ctx.topLanguage] ?? "cat";
 }
 

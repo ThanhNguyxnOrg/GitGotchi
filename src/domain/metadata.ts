@@ -9,16 +9,16 @@ export type UnlockRule = {
 
 /** Ordered waterfall matching `resolveSpecies()` in `src/domain/species.ts`. */
 export const UNLOCK_RULES: UnlockRule[] = [
-  { rank: 1, species: 'dragon', tier: 'Mythical', rule: '2,000+ total commits' },
-  { rank: 2, species: 'thunderbird', tier: 'Mythical', rule: '100+ merged pull requests' },
-  { rank: 3, species: 'leviathan', tier: 'Mythical', rule: '30+ day consecutive streak' },
-  { rank: 4, species: 'celestial', tier: 'Mythical', rule: '50+ stars received on own repos' },
-  { rank: 5, species: 'kitsune', tier: 'Mythical', rule: '10+ active non-fork repositories' },
-  { rank: 6, species: 'mecha_rex', tier: 'Legendary', rule: '1,000+ total commits' },
-  { rank: 7, species: 'hydra', tier: 'Legendary', rule: '5+ programming languages detected' },
-  { rank: 8, species: 'cyber_golem', tier: 'Legendary', rule: '50+ closed issues' },
+  { rank: 1, species: 'dragon', tier: 'Mythical', rule: '5,000+ total commits' },
+  { rank: 2, species: 'thunderbird', tier: 'Mythical', rule: '250+ merged pull requests' },
+  { rank: 3, species: 'leviathan', tier: 'Mythical', rule: '100+ day active streak (lost if streak breaks)' },
+  { rank: 4, species: 'celestial', tier: 'Mythical', rule: '500+ stars received on own repos' },
+  { rank: 5, species: 'kitsune', tier: 'Mythical', rule: '30+ active non-fork repositories' },
+  { rank: 6, species: 'mecha_rex', tier: 'Legendary', rule: '2,500+ total commits' },
+  { rank: 7, species: 'hydra', tier: 'Legendary', rule: '10+ programming languages detected' },
+  { rank: 8, species: 'cyber_golem', tier: 'Legendary', rule: '150+ closed issues' },
   { rank: 9, species: 'unicorn', tier: 'Easter Egg', rule: 'Star or fork ThanhNguyxnOrg/GitGotchi' },
-  { rank: 10, species: 'void_spirit', tier: 'Legendary', rule: 'Latest commit between 00:00 and 04:59 local time' },
+  { rank: 10, species: 'void_spirit', tier: 'Legendary', rule: 'Latest commit 00:00–04:59 local time with 7+ day streak' },
 ]
 
 export const EVOLUTION_STAGES: Array<{ id: Stage; label: string; lv: string; xpRange: string; sampleLevel: number }> = [

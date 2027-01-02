@@ -66,20 +66,22 @@ export type SpeciesUnlockContext = {
 }
 
 export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
-  // 1. Mythical unlocks (highest priority)
-  if (ctx.totalCommits >= 2000) return 'dragon'
-  if ((ctx.mergedPrs ?? 0) >= 100) return 'thunderbird'
-  if ((ctx.streak ?? 0) >= 30) return 'leviathan'
-  if (ctx.totalStarsReceived >= 50) return 'celestial'
-  if (ctx.activeReposCount >= 10) return 'kitsune'
+  // 1. Mythical unlocks (highest priority — prestigious milestones)
+  if (ctx.totalCommits >= 5000) return 'dragon'
+  if ((ctx.mergedPrs ?? 0) >= 250) return 'thunderbird'
+  // Active consecutive streak — resets to language pet if streak breaks
+  if ((ctx.streak ?? 0) >= 100) return 'leviathan'
+  if (ctx.totalStarsReceived >= 500) return 'celestial'
+  if (ctx.activeReposCount >= 30) return 'kitsune'
 
   // 2. Legendary / Easter Egg unlocks
-  if (ctx.totalCommits >= 1000) return 'mecha_rex'
-  if (ctx.languagesCount >= 5) return 'hydra'
-  if (ctx.closedIssues >= 50) return 'cyber_golem'
+  if (ctx.totalCommits >= 2500) return 'mecha_rex'
+  if (ctx.languagesCount >= 10) return 'hydra'
+  if (ctx.closedIssues >= 150) return 'cyber_golem'
   if (ctx.isStarredOrForked) return 'unicorn'
-  if (ctx.isNightCoder) return 'void_spirit'
+  // Must be actively committing at night on a 7+ day streak (not a one-off late push)
+  if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) return 'void_spirit'
 
-  // 4. Language-based species (default: cat)
+  // 3. Language-based species (default: cat)
   return LANGUAGE_TO_SPECIES[ctx.topLanguage] ?? 'cat'
 }

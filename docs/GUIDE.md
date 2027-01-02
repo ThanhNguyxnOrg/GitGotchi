@@ -15,16 +15,16 @@ Higher-ranked conditions take precedence over lower ones:
 
 | Priority | Species | Tier | Condition |
 | :---: | :--- | :--- | :--- |
-| 1 | **DRAGON** (`dragon`) | Mythical | 2,000+ total commits |
-| 2 | **THUNDERBIRD** (`thunderbird`) | Mythical | 100+ merged pull requests |
-| 3 | **LEVIATHAN** (`leviathan`) | Mythical | 30+ day consecutive streak |
-| 4 | **CELESTIAL** (`celestial`) | Mythical | 50+ stars received on own repos |
-| 5 | **KITSUNE** (`kitsune`) | Mythical | 10+ active non-fork repositories |
-| 6 | **MECHA-REX** (`mecha_rex`) | Legendary | 1,000+ total commits |
-| 7 | **HYDRA** (`hydra`) | Legendary | 5+ programming languages detected |
-| 8 | **CYBER GOLEM** (`cyber_golem`) | Legendary | 50+ closed issues |
+| 1 | **DRAGON** (`dragon`) | Mythical | 5,000+ total commits |
+| 2 | **THUNDERBIRD** (`thunderbird`) | Mythical | 250+ merged pull requests |
+| 3 | **LEVIATHAN** (`leviathan`) | Mythical | 100+ day active streak (lost if streak breaks) |
+| 4 | **CELESTIAL** (`celestial`) | Mythical | 500+ stars received on own repos |
+| 5 | **KITSUNE** (`kitsune`) | Mythical | 30+ active non-fork repositories |
+| 6 | **MECHA-REX** (`mecha_rex`) | Legendary | 2,500+ total commits |
+| 7 | **HYDRA** (`hydra`) | Legendary | 10+ programming languages detected |
+| 8 | **CYBER GOLEM** (`cyber_golem`) | Legendary | 150+ closed issues |
 | 9 | **UNICORN** (`unicorn`) | Easter Egg | Star or fork ThanhNguyxnOrg/GitGotchi |
-| 10 | **VOID SPIRIT** (`void_spirit`) | Legendary | Latest commit between 00:00 and 04:59 local time |
+| 10 | **VOID SPIRIT** (`void_spirit`) | Legendary | Latest commit 00:00–04:59 local time with 7+ day streak |
 | 11 | **Language Pet** | Common | Top programming language across up to 12 recent non-fork, non-archived repos (weighted by bytes). Defaults to `cat`. |
 
 ---
