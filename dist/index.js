@@ -24975,6 +24975,9 @@ function pickTopLanguage(languageBytes) {
   return bestLang;
 }
 async function fetchUserSnapshot(octokit, username) {
+  const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1e3);
+  const sinceDate = since.toISOString().slice(0, 10);
+  const sinceMs = since.getTime();
   const { data: events } = await octokit.rest.activity.listPublicEventsForUser({
     username,
     per_page: 100
@@ -24982,13 +24985,19 @@ async function fetchUserSnapshot(octokit, username) {
   const { data: allRepos } = await octokit.rest.repos.listForUser({
     username,
     sort: "updated",
-    per_page: 30
+    per_page: 100
   });
   const ownRepos = allRepos.filter((r) => !r.fork && !r.archived);
-  const totalStarsReceived = ownRepos.reduce((sum, r) => sum + (r.stargazers_count ?? 0), 0);
-  const activeReposCount = ownRepos.length;
+  const activeOwnRepos = ownRepos.filter((r) => {
+    if (!r.pushed_at) return false;
+    const t = Date.parse(r.pushed_at);
+    return Number.isFinite(t) && t >= sinceMs;
+  });
+  const totalStarsReceived = activeOwnRepos.reduce((sum, r) => sum + (r.stargazers_count ?? 0), 0);
+  const activeReposCount = activeOwnRepos.length;
   const languageBytes = {};
-  const sampleRepos = ownRepos.slice(0, 12);
+  const samplePool = activeOwnRepos.length > 0 ? activeOwnRepos : ownRepos;
+  const sampleRepos = samplePool.slice(0, 15);
   await Promise.all(
     sampleRepos.map(async (repo) => {
       try {
@@ -25004,17 +25013,20 @@ async function fetchUserSnapshot(octokit, username) {
     })
   );
   const topLanguage = pickTopLanguage(languageBytes);
-  const languagesCount = Object.keys(languageBytes).length;
+  const languagesCount = activeOwnRepos.length > 0 ? Object.keys(languageBytes).length : 0;
   let totalCommits = events.filter((e) => e.type === "PushEvent").length;
   try {
-    const res = await octokit.rest.search.commits({ q: `author:${username}`, per_page: 1 });
+    const res = await octokit.rest.search.commits({
+      q: `author:${username} committer-date:>=${sinceDate}`,
+      per_page: 1
+    });
     totalCommits = Math.max(totalCommits, res.data.total_count ?? 0);
   } catch {
   }
   let closedIssues = 0;
   try {
     const res = await octokit.rest.search.issuesAndPullRequests({
-      q: `author:${username} type:issue is:closed`,
+      q: `author:${username} type:issue is:closed closed:>=${sinceDate}`,
       per_page: 1
     });
     closedIssues = res.data.total_count ?? 0;
@@ -25023,7 +25035,7 @@ async function fetchUserSnapshot(octokit, username) {
   let mergedPrs = 0;
   try {
     const res = await octokit.rest.search.issuesAndPullRequests({
-      q: `author:${username} type:pr is:merged`,
+      q: `author:${username} type:pr is:merged merged:>=${sinceDate}`,
       per_page: 1
     });
     mergedPrs = res.data.total_count ?? 0;

@@ -25,6 +25,7 @@ export type OctokitLike = {
           archived: boolean
           language: string | null
           stargazers_count?: number
+          pushed_at?: string | null
         }>
       }>
       listLanguages: (args: { owner: string; repo: string }) => Promise<{ data: Record<string, number> }>
@@ -67,25 +68,36 @@ export function pickTopLanguage(languageBytes: Record<string, number>): string {
 }
 
 export async function fetchUserSnapshot(octokit: OctokitLike, username: string): Promise<GitHubUserSnapshot> {
+  // Rolling 365-day window — unlocks are earned AND maintained, never permanent trophies
+  const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000)
+  const sinceDate = since.toISOString().slice(0, 10)
+  const sinceMs = since.getTime()
+
   // 1. Public activity events (for mood & streak)
   const { data: events } = await octokit.rest.activity.listPublicEventsForUser({
     username,
     per_page: 100,
   })
 
-  // 2. Repositories — exclude forks & archived, weight languages by actual bytes
+  // 2. Repositories — exclude forks & archived; rolling 12-month active filter
   const { data: allRepos } = await octokit.rest.repos.listForUser({
     username,
     sort: 'updated',
-    per_page: 30,
+    per_page: 100,
   })
   const ownRepos = allRepos.filter((r) => !r.fork && !r.archived)
-  const totalStarsReceived = ownRepos.reduce((sum, r) => sum + (r.stargazers_count ?? 0), 0)
-  const activeReposCount = ownRepos.length
+  const activeOwnRepos = ownRepos.filter((r) => {
+    if (!r.pushed_at) return false
+    const t = Date.parse(r.pushed_at)
+    return Number.isFinite(t) && t >= sinceMs
+  })
+  const totalStarsReceived = activeOwnRepos.reduce((sum, r) => sum + (r.stargazers_count ?? 0), 0)
+  const activeReposCount = activeOwnRepos.length
 
   const languageBytes: Record<string, number> = {}
-  // Limit byte-level calls to the 12 most recently updated own repos to protect rate limits
-  const sampleRepos = ownRepos.slice(0, 12)
+  // Prefer repos pushed within the last 12 months; fallback to all own repos if inactive
+  const samplePool = activeOwnRepos.length > 0 ? activeOwnRepos : ownRepos
+  const sampleRepos = samplePool.slice(0, 15)
   await Promise.all(
     sampleRepos.map(async (repo) => {
       try {
@@ -103,12 +115,15 @@ export async function fetchUserSnapshot(octokit: OctokitLike, username: string):
   )
 
   const topLanguage = pickTopLanguage(languageBytes)
-  const languagesCount = Object.keys(languageBytes).length
+  const languagesCount = activeOwnRepos.length > 0 ? Object.keys(languageBytes).length : 0
 
-  // 3. Total commits & closed issues (graceful fallback if search API is rate-limited)
+  // 3. Rolling 12-month commits, closed issues & merged PRs
   let totalCommits = events.filter((e) => e.type === 'PushEvent').length
   try {
-    const res = await octokit.rest.search.commits({ q: `author:${username}`, per_page: 1 })
+    const res = await octokit.rest.search.commits({
+      q: `author:${username} committer-date:>=${sinceDate}`,
+      per_page: 1,
+    })
     totalCommits = Math.max(totalCommits, res.data.total_count ?? 0)
   } catch {
     // keep fallback count
@@ -117,7 +132,7 @@ export async function fetchUserSnapshot(octokit: OctokitLike, username: string):
   let closedIssues = 0
   try {
     const res = await octokit.rest.search.issuesAndPullRequests({
-      q: `author:${username} type:issue is:closed`,
+      q: `author:${username} type:issue is:closed closed:>=${sinceDate}`,
       per_page: 1,
     })
     closedIssues = res.data.total_count ?? 0
@@ -128,7 +143,7 @@ export async function fetchUserSnapshot(octokit: OctokitLike, username: string):
   let mergedPrs = 0
   try {
     const res = await octokit.rest.search.issuesAndPullRequests({
-      q: `author:${username} type:pr is:merged`,
+      q: `author:${username} type:pr is:merged merged:>=${sinceDate}`,
       per_page: 1,
     })
     mergedPrs = res.data.total_count ?? 0
