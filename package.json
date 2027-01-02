@@ -1,6 +1,6 @@
 {
   "name": "gitgotchi",
-  "version": "3.0.0",
+  "version": "2.5.0",
   "description": "A zero-config GitHub Action that renders a living 32x32 pixel-art virtual pet SVG for your GitHub Profile README.",
   "main": "dist/index.js",
   "scripts": {
