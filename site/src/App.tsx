@@ -1,17 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  ArrowRight,
   Check,
   Copy,
   Download,
   Github,
-  Layers,
   Moon,
   Search,
-  ShieldCheck,
-  Sparkles,
   Sun,
-  Zap,
 } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import {
@@ -52,23 +47,13 @@ const WEATHERS: { id: Weather; label: string }[] = [
   { id: 'stars', label: 'Stars' },
 ]
 
-const MARQUEE_SPECIES: SpeciesId[] = [
-  'blood',
+const CURATED_COMPACTS: SpeciesId[] = [
   'pysnek',
   'rustling',
   'coffee',
   'whale',
-  'vue',
-  'gleam',
-  'sql',
-  'nix',
-  'gdscript',
-  'solidity',
-  'graphql',
-  'terraform',
-  'jupyter',
+  'blood',
   'astro',
-  'ocaml',
 ]
 
 const MATCHER_LANGUAGES = Object.keys(LANGUAGE_TO_SPECIES)
@@ -106,7 +91,7 @@ export function App() {
   const [route, setRoute] = useState<PageRoute>(() =>
     typeof window !== 'undefined' ? parseRoute(window.location.hash) : 'home',
   )
-  const [darkUi, setDarkUi] = useState(true)
+  const [darkUi, setDarkUi] = useState(false)
 
   useEffect(() => {
     const onHashChange = () => {
@@ -181,83 +166,6 @@ export function App() {
         clipId: 'matcher-clip',
       }),
     [matcherSpecies, darkUi],
-  )
-
-  const heroLeftSvg = useMemo(
-    () =>
-      renderBadge({
-        theme: 'lcd-retro',
-        layout: 'card',
-        species: 'typepup',
-        stage: 'teen',
-        mood: 'happy',
-        level: 16,
-        xp: 220,
-        xpMax: 400,
-        streak: 9,
-        best: 19,
-        minis: ['100+'],
-        animate: false,
-        clipId: 'hero-left-clip',
-      }),
-    [],
-  )
-
-  const heroRightSvg = useMemo(
-    () =>
-      renderBadge({
-        theme: 'synthwave',
-        layout: 'card',
-        species: 'dragon',
-        stage: 'adult',
-        mood: 'hyper',
-        level: 88,
-        xp: 360,
-        xpMax: 400,
-        streak: 34,
-        best: 60,
-        weather: 'fireflies',
-        minis: ['2K+'],
-        animate: false,
-        clipId: 'hero-right-clip',
-      }),
-    [],
-  )
-
-  const heroCompactA = useMemo(
-    () =>
-      renderBadge({
-        theme: 'minimal-dark',
-        layout: 'compact',
-        species: 'byteblob',
-        stage: 'adult',
-        mood: 'happy',
-        level: 24,
-        xp: 280,
-        xpMax: 400,
-        streak: 14,
-        animate: false,
-        clipId: 'hero-comp-a',
-      }),
-    [],
-  )
-
-  const heroCompactB = useMemo(
-    () =>
-      renderBadge({
-        theme: 'nature',
-        layout: 'compact',
-        species: 'pysnek',
-        stage: 'teen',
-        mood: 'chill',
-        level: 12,
-        xp: 180,
-        xpMax: 400,
-        streak: 6,
-        animate: false,
-        clipId: 'hero-comp-b',
-      }),
-    [],
   )
 
   const liveSvg = useMemo(
@@ -420,18 +328,12 @@ jobs:
           <>
             <section className="hero">
               <div className="container hero-grid">
-                <div>
-                  <div className="eyebrow">
-                    <span className="eyebrow-dot" />
-                    <span className="mono">Zero-config GitHub Action · MIT License</span>
-                  </div>
-                  <h1>
-                    Your GitHub activity, alive in <span>32×32 pixels.</span>
-                  </h1>
+                <div className="hero-lead">
+                  <h1>A pixel pet generated from your GitHub.</h1>
                   <p className="hero-copy">
-                    GitGotchi turns your daily commits, coding language, and streaks into a crisp virtual
-                    pet SVG that lives directly inside your GitHub Profile README — no server, no database,
-                    just one workflow file.
+                    GitGotchi reads your top language by bytes, recent commits, and streaks inside
+                    GitHub Actions, then renders a 32×32 SVG directly into your profile README.
+                    No server, no database, no manual pet override.
                   </p>
                   <div className="hero-ctas">
                     <a
@@ -439,53 +341,31 @@ jobs:
                       className="btn btn-primary btn-lg"
                       onClick={(e) => { e.preventDefault(); navigate('playground') }}
                     >
-                      <span>Open Playground</span>
-                      <ArrowRight size={16} />
+                      Open playground
                     </a>
                     <a
                       href="#/roster"
                       className="btn btn-lg"
                       onClick={(e) => { e.preventDefault(); navigate('roster') }}
                     >
-                      <span>Browse {SPECIES_LIST.length} Species</span>
+                      Browse {SPECIES_LIST.length} species
                     </a>
                   </div>
-                  <div className="hero-stats">
-                    <div className="stat-item">
-                      <span className="stat-val">{SPECIES_LIST.length}</span>
-                      <span className="stat-lbl">Pixel species</span>
-                    </div>
-                    <div className="stat-item">
-                      <span className="stat-val">{PUBLIC_THEMES.length}</span>
-                      <span className="stat-lbl">Themes + LCD</span>
-                    </div>
-                    <div className="stat-item">
-                      <span className="stat-val">{MOODS.length}</span>
-                      <span className="stat-lbl">Live moods</span>
-                    </div>
-                    <div className="stat-item">
-                      <span className="stat-val">32×32</span>
-                      <span className="stat-lbl">Crisp grid</span>
-                    </div>
-                  </div>
+                  <p className="hero-footnote">
+                    MIT licensed, {SPECIES_LIST.length} species, {PUBLIC_THEMES.length} themes, {MOODS.length} live moods, 32×32 grid.
+                  </p>
                 </div>
 
-                <div className="hero-deck">
-                  <div className="deck-main" dangerouslySetInnerHTML={{ __html: heroMainSvg }} />
-                  <div className="deck-subrow">
-                    <div className="deck-mini" dangerouslySetInnerHTML={{ __html: heroLeftSvg }} />
-                    <div className="deck-mini" dangerouslySetInnerHTML={{ __html: heroRightSvg }} />
+                <div className="hero-showcase">
+                  <div className="hero-mat">
+                    <div className="hero-card-frame" dangerouslySetInnerHTML={{ __html: heroMainSvg }} />
                   </div>
-                  <div className="deck-compact-row">
-                    <div dangerouslySetInnerHTML={{ __html: heroCompactA }} />
-                    <div dangerouslySetInnerHTML={{ __html: heroCompactB }} />
-                  </div>
-                  <div className="hero-theme-bar" role="group" aria-label="Preview hero theme">
+                  <div className="hero-theme-row" role="group" aria-label="Preview hero theme">
                     {(['cyberpunk', 'minimal-dark', 'lcd-retro', 'synthwave', 'nature'] as ThemeId[]).map((t) => (
                       <button
                         key={t}
                         type="button"
-                        className="hero-theme-btn mono"
+                        className="hero-theme-btn"
                         data-active={heroTheme === t}
                         onClick={() => setHeroTheme(t)}
                       >
@@ -497,155 +377,169 @@ jobs:
               </div>
             </section>
 
-            {/* Infinite Species Marquee */}
-            <div className="marquee-band" aria-label="Featured species showcase">
-              <div className="marquee-track">
-                {[...MARQUEE_SPECIES, ...MARQUEE_SPECIES].map((spId, idx) => {
-                  const svg = renderBadge({
-                    theme: darkUi ? 'minimal-dark' : 'minimal-light',
-                    layout: 'compact',
-                    species: spId,
-                    stage: 'adult',
-                    mood: 'happy',
-                    level: 16,
-                    xp: 260,
-                    xpMax: 400,
-                    streak: 12,
-                    animate: false,
-                    clipId: `mq-${spId}-${idx}`,
-                  })
-                  return (
-                    <button
-                      key={`${spId}-${idx}`}
-                      type="button"
-                      className="marquee-item"
-                      onClick={() => jumpToPlayground(spId)}
-                      title={`Preview ${SPECIES[spId].name}`}
-                    >
-                      <div dangerouslySetInnerHTML={{ __html: svg }} />
-                    </button>
-                  )
-                })}
+            {/* Curated Static Compact Samples */}
+            <section className="section section-tight section-bordered">
+              <div className="container">
+                <div className="strip-head">
+                  <h2>Compact 220×40 badges</h2>
+                  <a
+                    href="#/roster"
+                    className="text-link"
+                    onClick={(e) => { e.preventDefault(); navigate('roster') }}
+                  >
+                    View all {SPECIES_LIST.length}
+                  </a>
+                </div>
+                <div className="compact-strip">
+                  {CURATED_COMPACTS.map((spId) => {
+                    const svg = renderBadge({
+                      theme: darkUi ? 'minimal-dark' : 'minimal-light',
+                      layout: 'compact',
+                      species: spId,
+                      stage: 'adult',
+                      mood: 'happy',
+                      level: 16,
+                      xp: 260,
+                      xpMax: 400,
+                      streak: 12,
+                      animate: false,
+                      clipId: `cur-${spId}`,
+                    })
+                    return (
+                      <button
+                        key={spId}
+                        type="button"
+                        className="compact-sample"
+                        onClick={() => jumpToPlayground(spId)}
+                        title={`Preview ${SPECIES[spId].name}`}
+                      >
+                        <div dangerouslySetInnerHTML={{ __html: svg }} />
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-
-            <section id="overview" className="section">
-          <div className="container">
-            <div className="section-header">
-              <div>
-                <span className="section-kicker mono">Why GitGotchi</span>
-                <h2>Built for READMEs, engineered like a tiny game</h2>
-                <p>
-                  Every SVG is generated offline inside GitHub Actions using horizontal run-length paths
-                  and a built-in 5×7 bitmap font, so it renders identically everywhere.
-                </p>
-              </div>
-            </div>
-
-            <div className="features-grid">
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <Layers size={18} />
-                </span>
-                <h3>Unified 32×32 Engine</h3>
-                <p>Pets, faces, pixel hats, and weather particles share one crisp coordinate grid.</p>
-              </article>
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <Zap size={18} />
-                </span>
-                <h3>Zero-Config Action</h3>
-                <p>No hosting, Redis, or OAuth app. Just drop one YAML workflow into your profile repo.</p>
-              </article>
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <Sparkles size={18} />
-                </span>
-                <h3>Smart Species &amp; Moods</h3>
-                <p>Weights languages by bytes, skips forks, and reacts to commits, streaks, and late nights.</p>
-              </article>
-              <article className="feature-card">
-                <span className="feature-icon">
-                  <ShieldCheck size={18} />
-                </span>
-                <h3>Camo-Safe &amp; Tiny</h3>
-                <p>No external fonts, no scripts, discrete stepped motion, plus a compact 220×40 badge.</p>
-              </article>
-            </div>
-
-            <div className="steps-grid">
-              <div className="step-card">
-                <span className="step-num mono">01 · ADD WORKFLOW</span>
-                <h3>Paste one YAML file</h3>
-                <p>Schedule it daily (or run manually) in your <code className="mono">username/username</code> profile repository.</p>
-              </div>
-              <div className="step-card">
-                <span className="step-num mono">02 · EVOLVE DAILY</span>
-                <h3>Commits feed your pet</h3>
-                <p>GitGotchi reads recent pushes, byte-weighted languages, and seasonal holidays.</p>
-              </div>
-              <div className="step-card">
-                <span className="step-num mono">03 · EMBED IN README</span>
-                <h3>Show it off everywhere</h3>
-                <p>Use <code className="mono">card</code> (360×140) or <code className="mono">compact</code> (220×40), with light/dark <code className="mono">&lt;picture&gt;</code> support.</p>
-              </div>
-            </div>
+            </section>
 
             {/* Interactive Language Matcher */}
-            <div style={{ marginTop: 40 }} className="matcher-card">
-              <div>
-                <span className="section-kicker mono">Auto-Detect Preview</span>
-                <h2 style={{ fontSize: 'clamp(22px, 2.8vw, 30px)', marginBottom: 10 }}>
-                  Which pet matches your stack?
-                </h2>
-                <p style={{ margin: '0 0 18px', fontSize: 14, color: 'var(--ink-muted)' }}>
-                  GitGotchi never lets users manually pick a pet in the Action — it reads your top
-                  language by bytes (skipping forks and archived repos). Pick a language below to preview.
-                </p>
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-                  <select
-                    className="select-input"
-                    style={{ maxWidth: 220 }}
-                    value={matcherLang}
-                    onChange={(e) => setMatcherLang(e.target.value)}
-                    aria-label="Choose a programming language"
-                  >
-                    {MATCHER_LANGUAGES.map((lang) => (
-                      <option key={lang} value={lang}>
-                        {lang}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => jumpToPlayground(matcherSpecies)}
-                  >
-                    <span>Customize in Studio</span>
-                    <ArrowRight size={14} />
+            <section className="section section-bordered">
+              <div className="container matcher-split">
+                <div>
+                  <h2 className="section-title-lg">Find your language's pet</h2>
+                  <p className="matcher-copy">
+                    Your pet is picked automatically from your top non-fork language by bytes.
+                    Select a language to see what GitGotchi renders for it.
+                  </p>
+                  <div className="matcher-controls">
+                    <select
+                      className="select-input matcher-select"
+                      value={matcherLang}
+                      onChange={(e) => setMatcherLang(e.target.value)}
+                      aria-label="Choose a programming language"
+                    >
+                      {MATCHER_LANGUAGES.map((lang) => (
+                        <option key={lang} value={lang}>
+                          {lang}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => jumpToPlayground(matcherSpecies)}
+                    >
+                      Customize {SPECIES[matcherSpecies].name}
+                    </button>
+                  </div>
+                </div>
+                <div className="matcher-mat">
+                  <div className="matcher-preview" dangerouslySetInnerHTML={{ __html: matcherSvg }} />
+                </div>
+              </div>
+            </section>
+
+            {/* How it works — flat hairline columns */}
+            <section id="overview" className="section section-bordered">
+              <div className="container">
+                <div className="section-header">
+                  <div>
+                    <h2>How it works</h2>
+                    <p>
+                      Everything runs inside your own GitHub Actions workflow using run-length SVG
+                      paths and a built-in 5×7 bitmap font.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="steps-rule-grid">
+                  <div className="step-rule">
+                    <span className="step-index">1</span>
+                    <h3>Add one workflow file</h3>
+                    <p>
+                      Drop <code className="mono">gitgotchi.yml</code> into your{' '}
+                      <code className="mono">username/username</code> repository and schedule it daily.
+                    </p>
+                  </div>
+                  <div className="step-rule">
+                    <span className="step-index">2</span>
+                    <h3>Commits drive every stat</h3>
+                    <p>
+                      GitGotchi weighs languages by bytes, skips forks, unlocks special tiers, and
+                      updates mood and seasonal accessories.
+                    </p>
+                  </div>
+                  <div className="step-rule">
+                    <span className="step-index">3</span>
+                    <h3>Embed the generated SVG</h3>
+                    <p>
+                      Use the <code className="mono">card</code> (360×140) or{' '}
+                      <code className="mono">compact</code> (220×40) badge, with light and dark{' '}
+                      <code className="mono">&lt;picture&gt;</code> variants.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="notes-grid">
+                  <div className="note-item">
+                    <h3>Unified 32×32 grid</h3>
+                    <p>Species, moods, accessories, and weather particles share one pixel grid.</p>
+                  </div>
+                  <div className="note-item">
+                    <h3>Zero external hosting</h3>
+                    <p>No server, Redis instance, or OAuth app. Your SVG lives right in your repo.</p>
+                  </div>
+                  <div className="note-item">
+                    <h3>Auto-detected species</h3>
+                    <p>Byte-weighted languages plus milestone unlocks for mythical and rare pets.</p>
+                  </div>
+                  <div className="note-item">
+                    <h3>Camo-safe output</h3>
+                    <p>Zero scripts, zero external fonts, discrete stepped animations only.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Closing flat action band */}
+            <section className="section section-tight section-bordered">
+              <div className="container closing-row">
+                <div className="closing-brand">
+                  <img src="./logo.png" alt="GitGotchi mascot" className="closing-mascot" />
+                  <div>
+                    <h2>Ready to add it to your README?</h2>
+                    <p>Copy the workflow snippet, review unlock rules, or inspect the full roster.</p>
+                  </div>
+                </div>
+                <div className="closing-actions">
+                  <button type="button" className="btn btn-primary btn-lg" onClick={() => navigate('docs')}>
+                    Read setup guide
+                  </button>
+                  <button type="button" className="btn btn-lg" onClick={() => navigate('playground')}>
+                    Open playground
                   </button>
                 </div>
               </div>
-              <div className="matcher-preview" dangerouslySetInnerHTML={{ __html: matcherSvg }} />
-            </div>
-
-            {/* Closing CTA */}
-            <div className="cta-band">
-              <img src="./logo.png" alt="GitGotchi mascot" className="cta-mascot" />
-              <h2>Put a living pet on your README.</h2>
-              <p>Zero hosting, MIT licensed, and 100% auto-detected from your real GitHub activity.</p>
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginTop: 6 }}>
-                <button type="button" className="btn btn-primary btn-lg" onClick={() => navigate('docs')}>
-                  <span>Read Setup Guide</span>
-                  <ArrowRight size={16} />
-                </button>
-                <button type="button" className="btn btn-lg" onClick={() => navigate('roster')}>
-                  <span>See all {SPECIES_LIST.length} species</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+            </section>
           </>
         )}
 
