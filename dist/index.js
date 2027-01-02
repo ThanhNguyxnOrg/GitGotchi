@@ -25006,6 +25006,16 @@ function resolveLineage(ctx) {
   if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) return "PHANTOM";
   return "BUILDER";
 }
+function resolveTitle(lineage, activeAchievements) {
+  if (activeAchievements.includes("OBLIVION")) return "VOID SOVEREIGN";
+  if (activeAchievements.includes("AEGIS")) return "SECURITY WARDEN";
+  if (lineage === "GUARDIAN") return "OSS GUARDIAN";
+  if (lineage === "ARCHITECT") return "SYSTEM ARCHITECT";
+  if (lineage === "SCHOLAR") return "POLYGLOT";
+  if (lineage === "EXPLORER") return "OSS EXPLORER";
+  if (lineage === "PHANTOM") return "NIGHT OWL";
+  return "BUILDER";
+}
 function loadPetState(statePath) {
   try {
     if (!import_node_fs.default.existsSync(statePath)) return null;
@@ -25018,6 +25028,8 @@ function loadPetState(statePath) {
       peakLevel: Math.max(0, Number(raw.peakLevel ?? 0)),
       lifetimeXp: Math.max(0, Number(raw.lifetimeXp ?? 0)),
       activeLineage: raw.activeLineage ?? "BUILDER",
+      activeTitle: typeof raw.activeTitle === "string" ? raw.activeTitle : "BUILDER",
+      detectedStack: Array.isArray(raw.detectedStack) ? raw.detectedStack : [],
       unlockedSpecies: Array.isArray(raw.unlockedSpecies) ? raw.unlockedSpecies : [],
       activeAchievements: Array.isArray(raw.activeAchievements) ? raw.activeAchievements : [],
       memories: Array.isArray(raw.memories) ? raw.memories.slice(-30) : [],
@@ -25054,6 +25066,8 @@ function updatePetState(prev, input) {
     peakLevel,
     lifetimeXp,
     activeLineage: input.lineage,
+    activeTitle: input.activeTitle ?? resolveTitle(input.lineage, input.activeAchievements),
+    detectedStack: input.detectedStack ?? prev?.detectedStack ?? [],
     unlockedSpecies: Array.from(unlockedSet),
     activeAchievements: input.activeAchievements,
     memories: memories.slice(-30),
@@ -25255,6 +25269,34 @@ async function fetchUserSnapshot(octokit, username, timezone = "UTC") {
     return day === 0 || day === 6;
   }).length;
   const isWeekendBuilder = pushDates.length >= 6 && weekendPushes / pushDates.length >= 0.6;
+  const stackSet = /* @__PURE__ */ new Set();
+  const configPool = activeOwnRepos.slice(0, 5);
+  await Promise.all(
+    configPool.map(async (repo) => {
+      try {
+        const res = await octokit.rest.repos.getContent?.({ owner: username, repo: repo.name, path: "" });
+        if (!res || !Array.isArray(res.data)) return;
+        const names = new Set(res.data.map((entry) => entry.name.toLowerCase()));
+        if (names.has("agents.md") || names.has("claude.md") || names.has(".claude") || names.has(".cursor")) {
+          stackSet.add("AI-AGENT");
+        }
+        if (names.has("dockerfile") || names.has("docker-compose.yml") || names.has("docker-compose.yaml") || names.has("compose.yml")) {
+          stackSet.add("DEVOPS");
+        }
+        if (names.has("pubspec.yaml")) {
+          stackSet.add("FLUTTER");
+        }
+        if (names.has("playwright.config.ts") || names.has("playwright.config.js") || names.has("vitest.config.ts") || names.has("jest.config.js") || names.has("pytest.ini")) {
+          stackSet.add("TESTED");
+        }
+        if (names.has("security.md")) {
+          stackSet.add("SECURE");
+        }
+      } catch {
+      }
+    })
+  );
+  const detectedStack = Array.from(stackSet);
   let accountAgeYears = 0;
   try {
     const profile = await octokit.rest.users?.getByUsername({ username });
@@ -25308,6 +25350,7 @@ async function fetchUserSnapshot(octokit, username, timezone = "UTC") {
     ossComments,
     releasesCount,
     isWeekendBuilder,
+    detectedStack,
     closedIssues,
     totalStarsReceived,
     activeReposCount,
@@ -31587,7 +31630,9 @@ function renderCardBadge(p2) {
   const lvText = `LV ${level}`;
   const chipW = 4 + 7 + 4 + textWidth(mood.label) + 5;
   const minis = (p2.minis ?? []).slice(0, special ? 2 : 3);
-  const sub = `${sp.lang} \xB7 ${p2.stage}`;
+  const baseSub = `${sp.lang} \xB7 ${p2.stage}`;
+  const candidateSub = p2.title ? `${baseSub} \xB7 ${p2.title}` : baseSub;
+  const sub = textWidth(candidateSub) <= 206 ? candidateSub : baseSub;
   const label = `${sp.name} GitGotchi, ${mood.label}, level ${level}`;
   let mx = X;
   let pills = "";
@@ -31690,6 +31735,7 @@ async function run() {
     const species = resolveSpecies(unlockCtx);
     const activeAchievements = resolveActiveAchievements(unlockCtx);
     const activeLineage = resolveLineage(unlockCtx);
+    const activeTitle = resolveTitle(activeLineage, activeAchievements);
     const dir = import_node_path2.default.dirname(outputPath);
     const statePath = import_node_path2.default.join(dir, "state.json");
     const prevState = loadPetState(statePath);
@@ -31701,6 +31747,8 @@ async function run() {
       streak,
       stage: stats.stage,
       lineage: activeLineage,
+      activeTitle,
+      detectedStack: snapshot.detectedStack,
       activeAchievements,
       now
     });
@@ -31709,6 +31757,7 @@ async function run() {
     const weather = seasonal?.weather ?? defaultWeatherForMood(moodResult.mood, now, timezone);
     const baseMinis = [
       ...seasonal ? [seasonal.label] : [],
+      ...snapshot.detectedStack,
       activeLineage !== "BUILDER" ? activeLineage : null,
       ...activeAchievements,
       ...stats.minis
@@ -31725,6 +31774,7 @@ async function run() {
       weather,
       festival: seasonal?.id ?? "none",
       variant,
+      title: activeTitle,
       level: Math.max(stats.level, nextState.peakLevel),
       xp: stats.xp,
       xpMax: stats.xpMax,

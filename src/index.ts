@@ -5,7 +5,14 @@ import * as github from '@actions/github'
 import { calculateStreak, evaluateMood } from './domain/mood'
 import { defaultWeatherForMood, getSeasonalEvent } from './domain/seasonal'
 import { resolveSpecies } from './domain/species'
-import { loadPetState, resolveActiveAchievements, resolveLineage, savePetState, updatePetState } from './domain/state'
+import {
+  loadPetState,
+  resolveActiveAchievements,
+  resolveLineage,
+  resolveTitle,
+  savePetState,
+  updatePetState,
+} from './domain/state'
 import { calculateStats } from './domain/stats'
 import { fetchUserSnapshot, type OctokitLike } from './github/client'
 import { renderBadge, type Layout } from './svg/renderer'
@@ -63,6 +70,7 @@ async function run(): Promise<void> {
     const species = resolveSpecies(unlockCtx)
     const activeAchievements = resolveActiveAchievements(unlockCtx)
     const activeLineage = resolveLineage(unlockCtx)
+    const activeTitle = resolveTitle(activeLineage, activeAchievements)
 
     // Persist lightweight zero-backend state beside the SVG for real best streak & Journal history
     const dir = path.dirname(outputPath)
@@ -76,6 +84,8 @@ async function run(): Promise<void> {
       streak,
       stage: stats.stage,
       lineage: activeLineage,
+      activeTitle,
+      detectedStack: snapshot.detectedStack,
       activeAchievements,
       now,
     })
@@ -84,9 +94,10 @@ async function run(): Promise<void> {
     const accessory = seasonal?.accessory ?? 'none'
     const weather = seasonal?.weather ?? defaultWeatherForMood(moodResult.mood, now, timezone)
 
-    // Show lineage / multi-achievement badges alongside seasonal & core stats
+    // Show lineage / config-detected stack / multi-achievement badges alongside seasonal & core stats
     const baseMinis = [
       ...(seasonal ? [seasonal.label] : []),
+      ...snapshot.detectedStack,
       activeLineage !== 'BUILDER' ? activeLineage : null,
       ...activeAchievements,
       ...stats.minis,
@@ -110,6 +121,7 @@ async function run(): Promise<void> {
       weather,
       festival: seasonal?.id ?? 'none',
       variant,
+      title: activeTitle,
       level: Math.max(stats.level, nextState.peakLevel),
       xp: stats.xp,
       xpMax: stats.xpMax,

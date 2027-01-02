@@ -40,6 +40,11 @@ export type OctokitLike = {
         repo: string
         per_page: number
       }) => Promise<{ data: Array<{ published_at?: string | null; draft?: boolean }> }>
+      getContent?: (args: {
+        owner: string
+        repo: string
+        path: string
+      }) => Promise<{ data: Array<{ name: string }> | { name: string } }>
     }
     search: {
       commits: (args: { q: string; per_page: number }) => Promise<{ data: { total_count: number } }>
@@ -65,6 +70,7 @@ export type GitHubUserSnapshot = {
   ossComments: number
   releasesCount: number
   isWeekendBuilder: boolean
+  detectedStack: string[]
   closedIssues: number
   totalStarsReceived: number
   activeReposCount: number
@@ -261,6 +267,43 @@ export async function fetchUserSnapshot(
   }).length
   const isWeekendBuilder = pushDates.length >= 6 && weekendPushes / pushDates.length >= 0.6
 
+  // Lightweight config-file detector across top 5 recently active own repos (no guessing from commits)
+  const stackSet = new Set<string>()
+  const configPool = activeOwnRepos.slice(0, 5)
+  await Promise.all(
+    configPool.map(async (repo) => {
+      try {
+        const res = await octokit.rest.repos.getContent?.({ owner: username, repo: repo.name, path: '' })
+        if (!res || !Array.isArray(res.data)) return
+        const names = new Set(res.data.map((entry) => entry.name.toLowerCase()))
+        if (names.has('agents.md') || names.has('claude.md') || names.has('.claude') || names.has('.cursor')) {
+          stackSet.add('AI-AGENT')
+        }
+        if (names.has('dockerfile') || names.has('docker-compose.yml') || names.has('docker-compose.yaml') || names.has('compose.yml')) {
+          stackSet.add('DEVOPS')
+        }
+        if (names.has('pubspec.yaml')) {
+          stackSet.add('FLUTTER')
+        }
+        if (
+          names.has('playwright.config.ts') ||
+          names.has('playwright.config.js') ||
+          names.has('vitest.config.ts') ||
+          names.has('jest.config.js') ||
+          names.has('pytest.ini')
+        ) {
+          stackSet.add('TESTED')
+        }
+        if (names.has('security.md')) {
+          stackSet.add('SECURE')
+        }
+      } catch {
+        // optional
+      }
+    }),
+  )
+  const detectedStack = Array.from(stackSet)
+
   let accountAgeYears = 0
   try {
     const profile = await octokit.rest.users?.getByUsername({ username })
@@ -320,6 +363,7 @@ export async function fetchUserSnapshot(
     ossComments,
     releasesCount,
     isWeekendBuilder,
+    detectedStack,
     closedIssues,
     totalStarsReceived,
     activeReposCount,

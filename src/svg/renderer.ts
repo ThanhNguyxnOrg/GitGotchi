@@ -28,6 +28,7 @@ export type BadgeProps = {
   weather?: Weather
   festival?: FestivalId | 'none'
   variant?: PetVariant
+  title?: string
   layout?: Layout
   level?: number
   xp?: number
@@ -670,7 +671,9 @@ export function renderCardBadge(p: BadgeProps): string {
   const lvText = `LV ${level}`
   const chipW = 4 + 7 + 4 + textWidth(mood.label) + 5
   const minis = (p.minis ?? []).slice(0, special ? 2 : 3)
-  const sub = `${sp.lang} · ${p.stage}`
+  const baseSub = `${sp.lang} · ${p.stage}`
+  const candidateSub = p.title ? `${baseSub} · ${p.title}` : baseSub
+  const sub = textWidth(candidateSub) <= 206 ? candidateSub : baseSub
   const label = `${sp.name} GitGotchi, ${mood.label}, level ${level}`
 
   let mx = X

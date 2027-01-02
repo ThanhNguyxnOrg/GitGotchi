@@ -17,6 +17,8 @@ export type PetState = {
   peakLevel: number
   lifetimeXp: number
   activeLineage: Lineage
+  activeTitle: string
+  detectedStack: string[]
   unlockedSpecies: SpeciesId[]
   activeAchievements: string[]
   memories: PetMemory[]
@@ -62,6 +64,17 @@ export function resolveLineage(ctx: SpeciesUnlockContext): Lineage {
   return 'BUILDER'
 }
 
+export function resolveTitle(lineage: Lineage, activeAchievements: string[]): string {
+  if (activeAchievements.includes('OBLIVION')) return 'VOID SOVEREIGN'
+  if (activeAchievements.includes('AEGIS')) return 'SECURITY WARDEN'
+  if (lineage === 'GUARDIAN') return 'OSS GUARDIAN'
+  if (lineage === 'ARCHITECT') return 'SYSTEM ARCHITECT'
+  if (lineage === 'SCHOLAR') return 'POLYGLOT'
+  if (lineage === 'EXPLORER') return 'OSS EXPLORER'
+  if (lineage === 'PHANTOM') return 'NIGHT OWL'
+  return 'BUILDER'
+}
+
 export function loadPetState(statePath: string): PetState | null {
   try {
     if (!fs.existsSync(statePath)) return null
@@ -74,6 +87,8 @@ export function loadPetState(statePath: string): PetState | null {
       peakLevel: Math.max(0, Number(raw.peakLevel ?? 0)),
       lifetimeXp: Math.max(0, Number(raw.lifetimeXp ?? 0)),
       activeLineage: (raw.activeLineage as Lineage) ?? 'BUILDER',
+      activeTitle: typeof raw.activeTitle === 'string' ? raw.activeTitle : 'BUILDER',
+      detectedStack: Array.isArray(raw.detectedStack) ? raw.detectedStack : [],
       unlockedSpecies: Array.isArray(raw.unlockedSpecies) ? raw.unlockedSpecies : [],
       activeAchievements: Array.isArray(raw.activeAchievements) ? raw.activeAchievements : [],
       memories: Array.isArray(raw.memories) ? raw.memories.slice(-30) : [],
@@ -94,6 +109,8 @@ export function updatePetState(
     streak: number
     stage: Stage
     lineage: Lineage
+    activeTitle?: string
+    detectedStack?: string[]
     activeAchievements: string[]
     now: Date
   },
@@ -129,6 +146,8 @@ export function updatePetState(
     peakLevel,
     lifetimeXp,
     activeLineage: input.lineage,
+    activeTitle: input.activeTitle ?? resolveTitle(input.lineage, input.activeAchievements),
+    detectedStack: input.detectedStack ?? prev?.detectedStack ?? [],
     unlockedSpecies: Array.from(unlockedSet),
     activeAchievements: input.activeAchievements,
     memories: memories.slice(-30),
