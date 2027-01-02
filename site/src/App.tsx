@@ -15,6 +15,14 @@ import {
 } from 'lucide-react'
 import { Toaster, toast } from 'sonner'
 import {
+  ACTION_INPUTS,
+  EVOLUTION_STAGES,
+  MINI_BADGE_RULES,
+  MOOD_PRIORITY_RULES,
+  SEASONAL_CATALOG,
+  UNLOCK_RULES,
+} from '@gitgotchi/domain/metadata'
+import {
   ACCESSORIES,
   MOODS,
   SPECIES,
@@ -48,58 +56,11 @@ const RARITY_FILTERS: Array<'all' | Rarity> = ['all', 'common', 'rare', 'epic', 
 type SetupTab = 'workflow' | 'markdown' | 'picture'
 type DocsTab = 'unlocks' | 'evolution' | 'moods' | 'seasonal' | 'inputs'
 
-const UNLOCK_TIERS: Array<{
-  rank: number
-  species: SpeciesId
-  tier: string
-  badgeClass: string
-  rule: string
-}> = [
-  { rank: 1, species: 'dragon', tier: 'Mythical', badgeClass: 'badge-legendary', rule: '2,000+ total commits' },
-  { rank: 2, species: 'celestial', tier: 'Mythical', badgeClass: 'badge-legendary', rule: '50+ stars received on own repos' },
-  { rank: 3, species: 'kitsune', tier: 'Mythical', badgeClass: 'badge-legendary', rule: '10+ active non-fork repositories' },
-  { rank: 4, species: 'mecha_rex', tier: 'Legendary', badgeClass: 'badge-epic', rule: '1,000+ total commits' },
-  { rank: 5, species: 'hydra', tier: 'Legendary', badgeClass: 'badge-epic', rule: '5+ programming languages detected' },
-  { rank: 6, species: 'cyber_golem', tier: 'Legendary', badgeClass: 'badge-epic', rule: '50+ closed issues' },
-  { rank: 7, species: 'unicorn', tier: 'Easter Egg', badgeClass: 'badge-epic', rule: 'Star or fork ThanhNguyxnOrg/GitGotchi' },
-  { rank: 8, species: 'void_spirit', tier: 'Legendary', badgeClass: 'badge-epic', rule: 'Latest commit between 00:00 and 04:59 local time' },
-]
-
-const SEASONAL_GUIDE = [
-  { event: 'New Year', window: 'Dec 31 – Jan 2', accessory: 'Winter hat', weather: 'Stars' },
-  { event: 'Lunar New Year (Tet)', window: 'Verified lookup ±2 days', accessory: 'Flower crown', weather: 'Fireflies' },
-  { event: "Valentine's Day", window: 'Feb 13 – Feb 15', accessory: 'Flower crown', weather: 'Stars' },
-  { event: 'Pi Day', window: 'Mar 14', accessory: 'Flower crown', weather: 'Clear' },
-  { event: 'Easter', window: 'Anonymous Gregorian ±1 day', accessory: 'Flower crown', weather: 'Clear' },
-  { event: 'Star Wars Day', window: 'May 4', accessory: 'None', weather: 'Stars' },
-  { event: "Programmer's Day", window: '256th day (Sep 12 / 13)', accessory: 'Straw hat', weather: 'Fireflies' },
-  { event: 'Mid-Autumn Festival', window: 'Verified lookup ±1 day', accessory: 'Witch hat', weather: 'Stars' },
-  { event: 'Halloween', window: 'Oct 25 – Oct 31', accessory: 'Witch hat', weather: 'Fireflies' },
-  { event: 'Christmas', window: 'Dec 20 – Dec 26', accessory: 'Winter hat', weather: 'Snow' },
-]
-
-const INPUT_DOCS = [
-  { name: 'github_token', required: 'Yes', def: '—', desc: 'GitHub token for reading activity (use secrets.GITHUB_TOKEN).' },
-  { name: 'username', required: 'Yes', def: '—', desc: 'GitHub username to track.' },
-  { name: 'timezone', required: 'No', def: 'UTC', desc: 'IANA timezone for mood & seasonal date checks.' },
-  { name: 'background_theme', required: 'No', def: 'minimal-light', desc: 'minimal-light, minimal-dark, cyberpunk, nature, synthwave, or lcd-retro.' },
-  { name: 'layout', required: 'No', def: 'card', desc: 'card (360×140) or compact (220×40).' },
-  { name: 'pet', required: 'No', def: '""', desc: 'Optional species override (highest priority over unlocks & language).' },
-  { name: 'show_level', required: 'No', def: 'true', desc: 'Show level, XP bar, and streak stats on card layout.' },
-  { name: 'seasonal', required: 'No', def: 'true', desc: 'Enable automatic pixel holiday accessories and weather.' },
-  { name: 'static', required: 'No', def: 'false', desc: 'Disable discrete SVG animations.' },
-  { name: 'output_path', required: 'No', def: 'dist/pet.svg', desc: 'Destination path for the rendered SVG.' },
-]
-
-const MINI_BADGE_RULES = [
-  { label: 'FIRST', rule: '1+ total commits' },
-  { label: '100+', rule: '100+ total commits' },
-  { label: '500+', rule: '500+ total commits' },
-  { label: '1K+', rule: '1,000+ total commits' },
-  { label: '7D', rule: '7-day active streak' },
-  { label: '30D', rule: '30-day active streak' },
-  { label: 'POLY', rule: '5+ languages detected' },
-]
+function tierBadgeClass(tier: string): string {
+  if (tier === 'Mythical') return 'badge-legendary'
+  if (tier === 'Legendary' || tier === 'Easter Egg') return 'badge-epic'
+  return ''
+}
 
 export function App() {
   const [darkUi, setDarkUi] = useState(true)
@@ -261,8 +222,7 @@ jobs:
           github_token: \${{ secrets.GITHUB_TOKEN }}
           username: \${{ github.repository_owner }}
           background_theme: '${theme}'
-          layout: '${layout}'
-          pet: '${species}'${isStatic ? "\n          static: 'true'" : ''}
+          layout: '${layout}'${isStatic ? "\n          static: 'true'" : ''}
       - run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
@@ -544,7 +504,7 @@ jobs:
 
               <div className="panel controls-panel">
                 <div className="control-group">
-                  <span className="control-label">Species ({SPECIES_LIST.length})</span>
+                  <span className="control-label">Preview species (auto-detected)</span>
                   <select
                     className="select-input"
                     value={species}
@@ -836,7 +796,7 @@ jobs:
                       </tr>
                     </thead>
                     <tbody>
-                      {UNLOCK_TIERS.map((u) => {
+                      {UNLOCK_RULES.map((u) => {
                         const sp = SPECIES[u.species]
                         const thumb = renderBadge({
                           theme: 'minimal-dark',
@@ -863,13 +823,13 @@ jobs:
                                 <div>
                                   <strong style={{ color: 'var(--ink)' }}>{sp.name}</strong>
                                   <div className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
-                                    pet: '{u.species}'
+                                    {u.species}
                                   </div>
                                 </div>
                               </div>
                             </td>
                             <td>
-                              <span className={`badge-tag ${u.badgeClass}`}>{u.tier}</span>
+                              <span className={`badge-tag ${tierBadgeClass(u.tier)}`}>{u.tier}</span>
                             </td>
                             <td>{u.rule}</td>
                             <td>
@@ -909,36 +869,29 @@ jobs:
               {docsTab === 'evolution' && (
                 <div>
                   <div className="evo-grid">
-                    {(
-                      [
-                        ['egg', 'Egg', 'LV 0–2', '0 – 1,199 XP'],
-                        ['baby', 'Baby', 'LV 3–9', '1,200 – 3,999 XP'],
-                        ['teen', 'Teen', 'LV 10–24', '4,000 – 9,999 XP'],
-                        ['adult', 'Adult', 'LV 25+', '10,000+ XP'],
-                      ] as const
-                    ).map(([st, label, lv, xpRange]) => {
+                    {EVOLUTION_STAGES.map((ev) => {
                       const svg = renderBadge({
                         theme,
                         layout: 'card',
                         species,
-                        stage: st,
+                        stage: ev.id,
                         mood: 'happy',
-                        level: st === 'egg' ? 1 : st === 'baby' ? 5 : st === 'teen' ? 15 : 30,
+                        level: ev.sampleLevel,
                         xp: 220,
                         xpMax: 400,
                         streak: 7,
                         animate: false,
-                        clipId: `doc-evo-${st}`,
+                        clipId: `doc-evo-${ev.id}`,
                       })
                       return (
-                        <div key={st} className="evo-card">
+                        <div key={ev.id} className="evo-card">
                           <div dangerouslySetInnerHTML={{ __html: svg }} />
                           <div className="evo-card-foot">
-                            <strong>{label}</strong>
-                            <span className="mono" style={{ color: 'var(--accent)' }}>{lv}</span>
+                            <strong>{ev.label}</strong>
+                            <span className="mono" style={{ color: 'var(--accent)' }}>{ev.lv}</span>
                           </div>
                           <div className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)', marginTop: 2 }}>
-                            {xpRange}
+                            {ev.xpRange}
                           </div>
                         </div>
                       )
@@ -974,22 +927,15 @@ jobs:
                       </tr>
                     </thead>
                     <tbody>
-                      {[
-                        ['1', 'GHOST', 'No public activity for 7+ days (or empty event history). Automatically inverts LCD Retro palette.'],
-                        ['2', 'SLEEPING', 'No events today in your configured timezone, and last event was 24+ hours ago.'],
-                        ['3', 'HYPER', '10 or more push events within the last 24 hours.'],
-                        ['4', 'NIGHT OWL', 'Most recent event occurred between 00:00 and 04:59 local time.'],
-                        ['5', 'CHILL', 'Saturday or Sunday with fewer than 3 push events in the last 24 hours.'],
-                        ['6', 'HAPPY', 'Default active state whenever you pushed code today.'],
-                      ].map(([p, name, desc]) => (
-                        <tr key={name}>
+                      {MOOD_PRIORITY_RULES.map((m) => (
+                        <tr key={m.name}>
                           <td>
-                            <span className="priority-num mono">{p}</span>
+                            <span className="priority-num mono">{m.priority}</span>
                           </td>
                           <td>
-                            <strong className="mono" style={{ color: 'var(--ink)' }}>{name}</strong>
+                            <strong className="mono" style={{ color: 'var(--ink)' }}>{m.name}</strong>
                           </td>
-                          <td>{desc}</td>
+                          <td>{m.desc}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1009,7 +955,7 @@ jobs:
                       </tr>
                     </thead>
                     <tbody>
-                      {SEASONAL_GUIDE.map((s) => (
+                      {SEASONAL_CATALOG.map((s) => (
                         <tr key={s.event}>
                           <td>
                             <strong style={{ color: 'var(--ink)' }}>{s.event}</strong>
@@ -1036,14 +982,14 @@ jobs:
                       </tr>
                     </thead>
                     <tbody>
-                      {INPUT_DOCS.map((inp) => (
+                      {ACTION_INPUTS.map((inp) => (
                         <tr key={inp.name}>
                           <td>
                             <code className="mono" style={{ color: 'var(--ink)', fontWeight: 600 }}>
                               {inp.name}
                             </code>
                           </td>
-                          <td>{inp.required}</td>
+                          <td>{inp.required ? 'Yes' : 'No'}</td>
                           <td className="mono">{inp.def}</td>
                           <td>{inp.desc}</td>
                         </tr>
