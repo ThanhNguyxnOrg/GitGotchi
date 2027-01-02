@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Generate GitGotchi
-        uses: ThanhNguyxnOrg/GitGotchi@main
+        uses: ThanhNguyxnOrg/GitGotchi@v2 # Floating major tag — auto-receives v2.x updates (or use @main for latest)
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           username: ${{ github.repository_owner }}
