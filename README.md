@@ -1,6 +1,7 @@
 ﻿# 👾 GitGotchi
 
 [![GitHub Action](https://img.shields.io/badge/GitHub-Action-blue?logo=github&style=for-the-badge)](https://github.com/features/actions)
+[![Live Studio](https://img.shields.io/badge/Live_Studio-Web_App-1F5EFF?logo=githubpages&logoColor=white&style=for-the-badge)](https://thanhnguyxnorg.github.io/GitGotchi/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Version](https://img.shields.io/github/v/release/ThanhNguyxnOrg/GitGotchi?style=for-the-badge&color=green)](https://github.com/ThanhNguyxnOrg/GitGotchi/releases/latest)
 
@@ -12,6 +13,27 @@
   <a href="https://thanhnguyxnorg.github.io/GitGotchi/"><strong>Live Studio &amp; Docs</strong></a> ·
   <a href="GALLERY.md"><strong>104-Species Gallery</strong></a> ·
   <a href="docs/GUIDE.md"><strong>Reference Guide</strong></a>
+</div>
+
+---
+
+## 🎮 Live Demo
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="gallery/theme_minimal-dark.svg" />
+    <img alt="GitGotchi Card Demo" src="gallery/theme_minimal-light.svg" width="360" />
+  </picture>
+  &nbsp;&nbsp;
+  <img alt="GitGotchi Cyberpunk Demo" src="gallery/theme_cyberpunk.svg" width="360" />
+  <br /><br />
+  <img alt="Compact Cyberpunk" src="gallery/compact_cyberpunk.svg" />
+  &nbsp;
+  <img alt="Compact LCD Retro" src="gallery/compact_lcd-retro.svg" />
+  &nbsp;
+  <img alt="Compact Sakura" src="gallery/compact_sakura.svg" />
+  <br /><br />
+  <sub><em>Auto-switches between light &amp; dark card themes on GitHub.</em> · <a href="https://thanhnguyxnorg.github.io/GitGotchi/"><strong>Try all 104 species &amp; 12 themes in Live Studio →</strong></a></sub>
 </div>
 
 ---
