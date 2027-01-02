@@ -113,6 +113,7 @@ export type SpeciesUnlockContext = {
 
 export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   // 1. Mythical unlocks (highest priority — rolling 12-month prestigious milestones)
+  if (ctx.totalCommits >= 7500 && (ctx.streak ?? 0) >= 30 && ctx.isNightCoder) return 'oblivion'
   if (ctx.totalCommits >= 5000) return 'dragon'
   if ((ctx.securityContributions ?? 0) >= 5) return 'aegis'
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1000) return 'chronos'

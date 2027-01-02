@@ -116,6 +116,7 @@ export type SpeciesId =
   | 'technidra'
   | 'astral_leviathan'
   | 'worldroot'
+  | 'oblivion'
 
 export type Feature =
   | 'cat'
@@ -904,6 +905,14 @@ export const SPECIES: Record<SpeciesId, Species> = {
     rarity: 'mythical',
     features: ['wings', 'horn', 'tail'],
     pal: { ...base, o: '#451A03', d: '#78350F', b: '#A16207', l: '#DCFCE7', a: '#22C55E', A: '#F9A8D4' },
+  },
+  oblivion: {
+    id: 'oblivion',
+    name: 'OBLIVION',
+    lang: 'Mythical',
+    rarity: 'mythical',
+    features: ['wings', 'horn', 'tail'],
+    pal: { ...base, o: '#09090B', d: '#1E1B4B', b: '#3B0764', l: '#E879F9', a: '#A855F7', A: '#7E22CE' },
   },
 }
 

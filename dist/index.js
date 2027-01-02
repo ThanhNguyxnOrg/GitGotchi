@@ -24929,6 +24929,7 @@ var LANGUAGE_TO_SPECIES = {
   VB: "vbnettle"
 };
 function resolveSpecies(ctx) {
+  if (ctx.totalCommits >= 7500 && (ctx.streak ?? 0) >= 30 && ctx.isNightCoder) return "oblivion";
   if (ctx.totalCommits >= 5e3) return "dragon";
   if ((ctx.securityContributions ?? 0) >= 5) return "aegis";
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1e3) return "chronos";
@@ -24966,6 +24967,7 @@ var import_node_fs = __toESM(require("node:fs"));
 var import_node_path = __toESM(require("node:path"));
 function resolveActiveAchievements(ctx) {
   const earned = [];
+  if (ctx.totalCommits >= 7500 && (ctx.streak ?? 0) >= 30 && ctx.isNightCoder) earned.push("OBLIVION");
   if (ctx.totalCommits >= 5e3) earned.push("DRAGON");
   else if (ctx.totalCommits >= 2500) earned.push("MECHA");
   if ((ctx.securityContributions ?? 0) >= 5) earned.push("AEGIS");
@@ -29448,6 +29450,43 @@ var WAVE12_SPRITES_32 = {
       "........lll..iqm..llll..........",
       "................................"
     ]
+  },
+  oblivion: {
+    palette: { a: "#c3adc9", b: "#1a1627", c: "#3a274c", d: "#1b1828", e: "#4c3660", f: "#1c1228", g: "#2a1d38", h: "#14101e", i: "#241631", j: "#15111e", k: "#181422", l: "#362248", m: "#120d1b", n: "#4b2d62", o: "#29233a", p: "#2d273b", q: "#272238", r: "#7f4796" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      ".......ab......cd...............",
+      "........c.......ec..............",
+      ".......fg.......eh..............",
+      "......iij.ha.khcgg......ejjk....",
+      ".clc.clihmlkeenffm....kehkgi....",
+      "..alcgeflopqlffij..lmehgllc.....",
+      "....lfpgqoooqif..a.oihgirri.....",
+      "...lmeooookiqhjmej.cphofcc......",
+      "....fkoqiaagooggp..emflghdk.....",
+      "...hheooharpqbjh...cjhclccq.....",
+      "...eofoooodjkdglc.poicklpaaj.r..",
+      "...cpoqphorngqhh.mqhgcok........",
+      "...a..ceraaeobcdmoilccj......e..",
+      "......brrfhpbjdobjgf..k....nn...",
+      ".....rnnnioigdoooqkpp....ccna.e.",
+      ".....meepbggegbpqoddk......rlae.",
+      "......mjmkfeeeipojoodjk...pcn...",
+      ".........bheelmoqgbobbh.h..p.a..",
+      ".......aqdjcepoodkoodbfpmkod....",
+      ".......fed.qgcgigjcqokbdoobd....",
+      ".......ak..qbghhgmeobggfifj.....",
+      "............obdhmjbbdmjjj.......",
+      "..............bd...kbm..........",
+      "..............kl...kpe..........",
+      "...............a....ek..........",
+      "................................"
+    ]
   }
 };
 
@@ -30211,6 +30250,14 @@ var SPECIES = {
     rarity: "mythical",
     features: ["wings", "horn", "tail"],
     pal: { ...base, o: "#451A03", d: "#78350F", b: "#A16207", l: "#DCFCE7", a: "#22C55E", A: "#F9A8D4" }
+  },
+  oblivion: {
+    id: "oblivion",
+    name: "OBLIVION",
+    lang: "Mythical",
+    rarity: "mythical",
+    features: ["wings", "horn", "tail"],
+    pal: { ...base, o: "#09090B", d: "#1E1B4B", b: "#3B0764", l: "#E879F9", a: "#A855F7", A: "#7E22CE" }
   }
 };
 var SPECIES_LIST = Object.values(SPECIES);
@@ -30841,7 +30888,8 @@ var FLYERS = /* @__PURE__ */ new Set([
   "crystal_griffin",
   "adabird",
   "prologic",
-  "worldroot"
+  "worldroot",
+  "oblivion"
 ]);
 var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus", "astral_leviathan"]);
 function renderPetArt(species, stage, mood, accessory, theme, x, y, s, animate) {

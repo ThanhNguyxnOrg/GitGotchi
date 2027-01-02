@@ -25,6 +25,7 @@ export type PetState = {
 
 export function resolveActiveAchievements(ctx: SpeciesUnlockContext): string[] {
   const earned: string[] = []
+  if (ctx.totalCommits >= 7500 && (ctx.streak ?? 0) >= 30 && ctx.isNightCoder) earned.push('OBLIVION')
   if (ctx.totalCommits >= 5000) earned.push('DRAGON')
   else if (ctx.totalCommits >= 2500) earned.push('MECHA')
   if ((ctx.securityContributions ?? 0) >= 5) earned.push('AEGIS')
