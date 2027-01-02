@@ -8,6 +8,7 @@ import { WAVE4_SPRITES_32 } from './wave4-exact'
 import { WAVE5_SPRITES_32 } from './wave5-exact'
 import { WAVE6_SPRITES_32 } from './wave6-exact'
 import { WAVE7_SPRITES_32 } from './wave7-exact'
+import { WAVE8_SPRITES_32 } from './wave8-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -80,6 +81,9 @@ export type SpeciesId =
   | 'kitsune'
   | 'leviathan'
   | 'celestial'
+  | 'chronos'
+  | 'valkyrie'
+  | 'mimic'
 
 export type Feature =
   | 'cat'
@@ -619,6 +623,30 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['halo', 'horn', 'wings'],
     pal: { ...base, o: '#2C1466', d: '#5E35B1', b: '#7C4DFF', l: '#F3E5F5', a: '#FFD740', A: '#64FFDA' },
   },
+  chronos: {
+    id: 'chronos',
+    name: 'CHRONOS',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['wings', 'horn', 'tail'],
+    pal: { ...base, o: '#3B2508', d: '#92600F', b: '#C9963B', l: '#FDE68A', a: '#22D3EE', A: '#0284C7' },
+  },
+  valkyrie: {
+    id: 'valkyrie',
+    name: 'VALKYRIE',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['wings', 'horn'],
+    pal: { ...base, o: '#1E293B', d: '#64748B', b: '#CBD5E1', l: '#F8FAFC', a: '#FACC15', A: '#38BDF8' },
+  },
+  mimic: {
+    id: 'mimic',
+    name: 'MIMIC',
+    lang: 'Easter egg',
+    rarity: 'epic',
+    features: ['round'],
+    pal: { ...base, o: '#3B1D0A', d: '#78350F', b: '#B45309', l: '#FACC15', a: '#EF4444', A: '#FEF3C7' },
+  },
 }
 
 export const SPECIES_LIST = Object.values(SPECIES)
@@ -768,6 +796,7 @@ function scaleGridForStage(src: Grid, stage: Exclude<Stage, 'egg'>): Grid {
 const HEAD_ANCHORS: Partial<Record<SpeciesId, { topY: number; crownCx: number }>> = {
   unicorn: { topY: 4, crownCx: 9 },
   kitsune: { topY: 8, crownCx: 6 },
+  chronos: { topY: 4, crownCx: 10 },
 }
 
 function getStageBounds(src: Grid): { minX: number; maxX: number; maxY: number } | null {
@@ -866,7 +895,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE4_SPRITES_32[species] ??
     WAVE5_SPRITES_32[species] ??
     WAVE6_SPRITES_32[species] ??
-    WAVE7_SPRITES_32[species]
+    WAVE7_SPRITES_32[species] ??
+    WAVE8_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]

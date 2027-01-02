@@ -105,7 +105,7 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
 
 ## 🦁 Pet Roster, Themes & Moods
 
-👉 **[View the full 62-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxnorg.github.io/GitGotchi/)**
+👉 **[View the full 65-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxnorg.github.io/GitGotchi/)**
 
 ---
 

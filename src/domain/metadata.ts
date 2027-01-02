@@ -10,15 +10,18 @@ export type UnlockRule = {
 /** Ordered waterfall matching `resolveSpecies()` in `src/domain/species.ts`. */
 export const UNLOCK_RULES: UnlockRule[] = [
   { rank: 1, species: 'dragon', tier: 'Mythical', rule: '5,000+ commits in the last 12 months' },
-  { rank: 2, species: 'thunderbird', tier: 'Mythical', rule: '250+ merged PRs in the last 12 months' },
-  { rank: 3, species: 'leviathan', tier: 'Mythical', rule: '100+ day active streak (lost if streak breaks)' },
-  { rank: 4, species: 'celestial', tier: 'Mythical', rule: '500+ stars across repos active in the last 12 months' },
-  { rank: 5, species: 'kitsune', tier: 'Mythical', rule: '30+ non-fork repos pushed in the last 12 months' },
-  { rank: 6, species: 'mecha_rex', tier: 'Legendary', rule: '2,500+ commits in the last 12 months' },
-  { rank: 7, species: 'hydra', tier: 'Legendary', rule: '10+ languages across repos active in the last 12 months' },
-  { rank: 8, species: 'cyber_golem', tier: 'Legendary', rule: '150+ closed issues in the last 12 months' },
-  { rank: 9, species: 'unicorn', tier: 'Easter Egg', rule: 'Star or fork ThanhNguyxnOrg/GitGotchi' },
-  { rank: 10, species: 'void_spirit', tier: 'Legendary', rule: 'Latest commit 00:00–04:59 local time with 7+ day streak' },
+  { rank: 2, species: 'chronos', tier: 'Mythical', rule: 'Account 5+ years old AND 1,000+ commits in the last 12 months' },
+  { rank: 3, species: 'thunderbird', tier: 'Mythical', rule: '250+ merged PRs in the last 12 months' },
+  { rank: 4, species: 'leviathan', tier: 'Mythical', rule: '100+ day active streak (lost if streak breaks)' },
+  { rank: 5, species: 'celestial', tier: 'Mythical', rule: '500+ stars across repos active in the last 12 months' },
+  { rank: 6, species: 'kitsune', tier: 'Mythical', rule: '30+ non-fork repos pushed in the last 12 months' },
+  { rank: 7, species: 'mecha_rex', tier: 'Legendary', rule: '2,500+ commits in the last 12 months' },
+  { rank: 8, species: 'valkyrie', tier: 'Legendary', rule: '100+ merged PRs in other users repos (last 12 months)' },
+  { rank: 9, species: 'hydra', tier: 'Legendary', rule: '10+ languages across repos active in the last 12 months' },
+  { rank: 10, species: 'cyber_golem', tier: 'Legendary', rule: '150+ closed issues in the last 12 months' },
+  { rank: 11, species: 'mimic', tier: 'Easter Egg', rule: 'Committed on a global festival day in the last 30 days' },
+  { rank: 12, species: 'unicorn', tier: 'Easter Egg', rule: 'Star or fork ThanhNguyxnOrg/GitGotchi' },
+  { rank: 13, species: 'void_spirit', tier: 'Legendary', rule: 'Latest commit 00:00–04:59 local time with 7+ day streak' },
 ]
 
 export const EVOLUTION_STAGES: Array<{ id: Stage; label: string; lv: string; xpRange: string; sampleLevel: number }> = [

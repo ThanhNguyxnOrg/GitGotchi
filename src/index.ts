@@ -26,7 +26,7 @@ async function run(): Promise<void> {
     const octokit = github.getOctokit(token) as unknown as OctokitLike
     const now = new Date()
 
-    const snapshot = await fetchUserSnapshot(octokit, username)
+    const snapshot = await fetchUserSnapshot(octokit, username, timezone)
     const moodResult = evaluateMood(snapshot.events, timezone, now)
     const streak = calculateStreak(snapshot.events, timezone, now)
     const isDead = moodResult.mood === 'ghost'
@@ -41,7 +41,10 @@ async function run(): Promise<void> {
       topLanguage: snapshot.topLanguage,
       totalCommits: snapshot.totalCommits,
       mergedPrs: snapshot.mergedPrs,
+      externalMergedPrs: snapshot.externalMergedPrs,
       streak,
+      accountAgeYears: snapshot.accountAgeYears,
+      committedOnFestival: snapshot.committedOnFestival,
       languagesCount: snapshot.languagesCount,
       closedIssues: snapshot.closedIssues,
       isNightCoder: moodResult.mood === 'nightowl',

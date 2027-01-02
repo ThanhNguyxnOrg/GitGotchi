@@ -1,4 +1,5 @@
 import type { ActivityEvent } from '../domain/mood'
+import { getSeasonalEvent } from '../domain/seasonal'
 
 export const ACTION_REPO_OWNER = 'ThanhNguyxnOrg'
 export const ACTION_REPO_NAME = 'GitGotchi'
@@ -39,6 +40,9 @@ export type OctokitLike = {
       commits: (args: { q: string; per_page: number }) => Promise<{ data: { total_count: number } }>
       issuesAndPullRequests: (args: { q: string; per_page: number }) => Promise<{ data: { total_count: number } }>
     }
+    users?: {
+      getByUsername: (args: { username: string }) => Promise<{ data: { created_at?: string } }>
+    }
   }
 }
 
@@ -49,9 +53,12 @@ export type GitHubUserSnapshot = {
   languageBytes: Record<string, number>
   totalCommits: number
   mergedPrs: number
+  externalMergedPrs: number
   closedIssues: number
   totalStarsReceived: number
   activeReposCount: number
+  accountAgeYears: number
+  committedOnFestival: boolean
   isStarredOrForked: boolean
 }
 
@@ -67,7 +74,11 @@ export function pickTopLanguage(languageBytes: Record<string, number>): string {
   return bestLang
 }
 
-export async function fetchUserSnapshot(octokit: OctokitLike, username: string): Promise<GitHubUserSnapshot> {
+export async function fetchUserSnapshot(
+  octokit: OctokitLike,
+  username: string,
+  timezone = 'UTC',
+): Promise<GitHubUserSnapshot> {
   // Rolling 365-day window — unlocks are earned AND maintained, never permanent trophies
   const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000)
   const sinceDate = since.toISOString().slice(0, 10)
@@ -151,6 +162,39 @@ export async function fetchUserSnapshot(octokit: OctokitLike, username: string):
     // optional
   }
 
+  let externalMergedPrs = 0
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `author:${username} -user:${username} type:pr is:merged merged:>=${sinceDate}`,
+      per_page: 1,
+    })
+    externalMergedPrs = res.data.total_count ?? 0
+  } catch {
+    // optional
+  }
+
+  let accountAgeYears = 0
+  try {
+    const profile = await octokit.rest.users?.getByUsername({ username })
+    if (profile?.data?.created_at) {
+      const createdMs = Date.parse(profile.data.created_at)
+      if (Number.isFinite(createdMs)) {
+        accountAgeYears = (Date.now() - createdMs) / (365.25 * 24 * 60 * 60 * 1000)
+      }
+    }
+  } catch {
+    // optional
+  }
+
+  // Mimic Easter Egg: committed on a global festival day within the last 30 days
+  const thirtyDaysAgoMs = Date.now() - 30 * 24 * 60 * 60 * 1000
+  const committedOnFestival = events.some((ev) => {
+    if (ev.type !== 'PushEvent' || !ev.created_at) return false
+    const evDate = new Date(ev.created_at)
+    if (evDate.getTime() < thirtyDaysAgoMs) return false
+    return getSeasonalEvent(evDate, timezone) !== null
+  })
+
   // 4. Easter Egg check: did user star or fork ThanhNguyxnOrg/GitGotchi?
   let isStarredOrForked = false
   const lowerUser = username.toLowerCase()
@@ -181,9 +225,12 @@ export async function fetchUserSnapshot(octokit: OctokitLike, username: string):
     languageBytes,
     totalCommits,
     mergedPrs,
+    externalMergedPrs,
     closedIssues,
     totalStarsReceived,
     activeReposCount,
+    accountAgeYears,
+    committedOnFestival,
     isStarredOrForked,
   }
 }
