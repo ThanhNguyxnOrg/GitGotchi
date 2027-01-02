@@ -14,6 +14,7 @@ import {
   type Weather,
 } from '../sprites/core'
 import { LCD, RARITY, THEMES, type Rarity, type Theme, type ThemeId } from './tokens'
+import type { FestivalId } from '../domain/seasonal'
 
 export type Layout = 'card' | 'compact'
 
@@ -24,6 +25,7 @@ export type BadgeProps = {
   mood: Mood
   accessory?: Accessory
   weather?: Weather
+  festival?: FestivalId | 'none'
   layout?: Layout
   level?: number
   xp?: number
@@ -266,6 +268,112 @@ function renderScenery(theme: Theme, x: number, y: number, w: number, h: number,
   return `<g><rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}" opacity="0.55"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="${t.ground}"/></g>`
 }
 
+function renderFestivalOverlay(
+  festival: FestivalId | 'none' | undefined,
+  theme: Theme,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  floorY: number,
+): string {
+  if (!festival || festival === 'none') return ''
+  const mono = theme.lcd
+  const t = theme.tokens
+  const tint = (color: string, op: number) =>
+    mono ? '' : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" opacity="${op}"/>`
+  const px = (dx: number, dy: number, pw: number, ph: number, fill: string) =>
+    `<rect x="${x + dx}" y="${y + dy}" width="${pw}" height="${ph}" fill="${mono ? t.textMuted : fill}"/>`
+
+  switch (festival) {
+    case 'new_year':
+      return (
+        tint('#1E293B', 0.14) +
+        // Gold & cyan firework bursts
+        px(16, 12, 3, 3, '#FDE047') + px(12, 12, 2, 2, '#F59E0B') + px(21, 12, 2, 2, '#F59E0B') +
+        px(16, 8, 2, 2, '#FEF08A') + px(16, 17, 2, 2, '#FEF08A') +
+        px(94, 18, 3, 3, '#38BDF8') + px(90, 18, 2, 2, '#0EA5E9') + px(99, 18, 2, 2, '#0EA5E9') +
+        px(94, 14, 2, 2, '#BAE6FD') + px(94, 23, 2, 2, '#BAE6FD')
+      )
+    case 'lunar_new_year':
+      return (
+        tint('#DC2626', 0.12) +
+        // Twin hanging red & gold lanterns
+        px(10, 0, 2, 6, '#FACC15') + px(6, 6, 10, 12, '#DC2626') + px(7, 8, 8, 8, '#EF4444') +
+        px(8, 5, 6, 2, '#FACC15') + px(8, 18, 6, 2, '#FACC15') + px(10, 20, 2, 5, '#FACC15') +
+        px(104, 0, 2, 6, '#FACC15') + px(100, 6, 10, 12, '#DC2626') + px(101, 8, 8, 8, '#EF4444') +
+        px(102, 5, 6, 2, '#FACC15') + px(102, 18, 6, 2, '#FACC15') + px(104, 20, 2, 5, '#FACC15')
+      )
+    case 'valentine':
+      return (
+        tint('#EC4899', 0.11) +
+        // Floating pixel hearts
+        px(12, 12, 3, 3, '#FB7185') + px(18, 12, 3, 3, '#FB7185') + px(12, 15, 9, 3, '#F43F5E') + px(15, 18, 3, 3, '#E11D48') +
+        px(92, 22, 3, 3, '#F9A8D4') + px(98, 22, 3, 3, '#F9A8D4') + px(92, 25, 9, 3, '#EC4899') + px(95, 28, 3, 3, '#DB2777')
+      )
+    case 'pi_day':
+      return (
+        tint('#4F46E5', 0.1) +
+        // Clean pixel π glyph in top-right corner
+        px(88, 10, 18, 3, '#818CF8') +
+        px(91, 13, 3, 12, '#818CF8') +
+        px(100, 13, 3, 10, '#818CF8') + px(103, 22, 3, 3, '#A5B4FC')
+      )
+    case 'easter':
+      return (
+        tint('#10B981', 0.08) +
+        // Pastel spotted egg on floor
+        px(94, floorY - floorH_egg, 8, 3, '#F9A8D4') +
+        px(92, floorY - 12, 12, 3, '#FEF08A') +
+        px(92, floorY - 9, 12, 6, '#A7F3D0') +
+        px(94, floorY - 3, 8, 3, '#C4B5FD') +
+        px(95, floorY - 8, 2, 2, '#F472B6') + px(100, floorY - 6, 2, 2, '#60A5FA')
+      )
+    case 'star_wars':
+      return (
+        tint('#0F172A', 0.18) +
+        // Twin-star moon & tiny saber glow
+        px(92, 10, 14, 14, '#64748B') + px(94, 8, 10, 18, '#64748B') +
+        px(95, 13, 4, 4, '#334155') + px(90, 17, 18, 1, '#94A3B8') +
+        px(10, floorY - 22, 2, 16, '#22C55E') + px(10, floorY - 6, 2, 6, '#CBD5E1')
+      )
+    case 'programmer_day':
+      return (
+        tint('#16A34A', 0.1) +
+        // Subtle binary "01" sparks in upper corners
+        px(8, 10, 6, 9, '#22C55E') + px(10, 12, 2, 5, '#052E16') + px(18, 10, 2, 9, '#4ADE80') +
+        px(94, 14, 2, 9, '#4ADE80') + px(100, 14, 6, 9, '#22C55E') + px(102, 16, 2, 5, '#052E16')
+      )
+    case 'mid_autumn':
+      return (
+        tint('#F59E0B', 0.1) +
+        // Golden harvest moon + glowing lantern
+        px(84, 10, 20, 20, '#FDE047') + px(88, 6, 12, 28, '#FDE047') + px(80, 14, 28, 12, '#FACC15') +
+        px(12, 0, 2, 7, '#F59E0B') + px(8, 7, 10, 10, '#F97316') + px(10, 9, 6, 6, '#FEF08A')
+      )
+    case 'halloween':
+      return (
+        tint('#7C3AED', 0.12) +
+        // Glowing jack-o'-lantern pumpkin on the floor
+        px(98, floorY - 17, 3, 3, '#166534') +
+        px(92, floorY - 14, 14, 12, '#EA580C') + px(90, floorY - 12, 18, 8, '#F97316') +
+        px(94, floorY - 10, 3, 3, '#FDE047') + px(101, floorY - 10, 3, 3, '#FDE047') +
+        px(95, floorY - 5, 8, 2, '#FDE047')
+      )
+    case 'christmas':
+      return (
+        tint('#38BDF8', 0.09) +
+        // String of holiday fairy lights across top edge
+        `<rect x="${x}" y="${y + 4}" width="${w}" height="1" fill="${mono ? t.textMuted : '#166534'}"/>` +
+        px(10, 5, 4, 4, '#EF4444') + px(28, 5, 4, 4, '#FACC15') + px(46, 5, 4, 4, '#22C55E') +
+        px(64, 5, 4, 4, '#38BDF8') + px(82, 5, 4, 4, '#EF4444') + px(100, 5, 4, 4, '#FACC15')
+      )
+    default:
+      return ''
+  }
+}
+const floorH_egg = 15
+
 function renderXpBar(
   x: number,
   y: number,
@@ -372,6 +480,7 @@ export function renderCardBadge(p: BadgeProps): string {
     `<g clip-path="url(#${uid})">` +
     `<rect x="12" y="12" width="116" height="116" fill="${t.habitat}"/>` +
     renderScenery(theme, 12, 12, 116, 116, 118, 3) +
+    renderFestivalOverlay(p.festival, theme, 12, 12, 116, 116, 118) +
     renderWeather(p.weather ?? 'none', theme, 22, 28, 3, animate) +
     moon +
     renderPetArt(p.species, p.stage, p.mood, p.accessory ?? 'none', theme, 22, 28, 3, animate) +

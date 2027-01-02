@@ -64,6 +64,7 @@ async function run(): Promise<void> {
       mood: moodResult.mood,
       accessory,
       weather,
+      festival: seasonal?.id ?? 'none',
       level: stats.level,
       xp: stats.xp,
       xpMax: stats.xpMax,

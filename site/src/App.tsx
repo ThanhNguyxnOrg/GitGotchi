@@ -31,12 +31,27 @@ import {
 } from '@gitgotchi/sprites/core'
 import { renderBadge, type Layout } from '@gitgotchi/svg/renderer'
 import { PUBLIC_THEMES, THEMES, type Rarity, type ThemeId } from '@gitgotchi/svg/tokens'
+import type { FestivalId } from '@gitgotchi/domain/seasonal'
 
 const STAGES: { id: Stage; label: string }[] = [
   { id: 'egg', label: 'Egg' },
   { id: 'baby', label: 'Baby' },
   { id: 'teen', label: 'Teen' },
   { id: 'adult', label: 'Adult' },
+]
+
+const FESTIVALS: Array<{ id: FestivalId | 'none'; label: string }> = [
+  { id: 'none', label: 'None' },
+  { id: 'new_year', label: 'New Year' },
+  { id: 'lunar_new_year', label: 'Lunar New Year (Tet)' },
+  { id: 'valentine', label: "Valentine's Day" },
+  { id: 'pi_day', label: 'Pi Day' },
+  { id: 'easter', label: 'Easter' },
+  { id: 'star_wars', label: 'May 4th' },
+  { id: 'programmer_day', label: "Programmer's Day" },
+  { id: 'mid_autumn', label: 'Mid-Autumn' },
+  { id: 'halloween', label: 'Halloween' },
+  { id: 'christmas', label: 'Christmas' },
 ]
 
 const WEATHERS: { id: Weather; label: string }[] = [
@@ -208,6 +223,7 @@ export function App() {
   const [mood, setMood] = useState<Mood>('happy')
   const [stage, setStage] = useState<Stage>('adult')
   const [accessory, setAccessory] = useState<Accessory>('none')
+  const [festival, setFestival] = useState<FestivalId | 'none'>('none')
   const [weather, setWeather] = useState<Weather>('stars')
   const [level, setLevel] = useState(18)
   const [streak, setStreak] = useState(14)
@@ -399,6 +415,7 @@ export function App() {
         mood,
         accessory,
         weather,
+        festival,
         level: mood === 'ghost' ? 0 : level,
         xp: mood === 'ghost' ? 0 : 280,
         xpMax: 400,
@@ -408,7 +425,7 @@ export function App() {
         animate: !isStatic,
         clipId: 'live-stage-clip',
       }),
-    [theme, layout, species, stage, mood, accessory, weather, level, streak, isStatic],
+    [theme, layout, species, stage, mood, accessory, weather, festival, level, streak, isStatic],
   )
 
   const yamlSnippet = useMemo(
@@ -1018,6 +1035,21 @@ jobs:
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  <div className="control-group">
+                    <span className="control-label">Festival scene</span>
+                    <select
+                      className="select-input"
+                      value={festival}
+                      onChange={(e) => setFestival(e.target.value as FestivalId | 'none')}
+                    >
+                      {FESTIVALS.map((f) => (
+                        <option key={f.id} value={f.id}>
+                          {f.label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div className="control-group">

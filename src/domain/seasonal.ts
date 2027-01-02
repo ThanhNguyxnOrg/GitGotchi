@@ -1,17 +1,19 @@
 import type { Accessory, Weather } from '../sprites/core'
 
+export type FestivalId =
+  | 'new_year'
+  | 'lunar_new_year'
+  | 'valentine'
+  | 'pi_day'
+  | 'easter'
+  | 'star_wars'
+  | 'programmer_day'
+  | 'mid_autumn'
+  | 'halloween'
+  | 'christmas'
+
 export type SeasonalEvent = {
-  id:
-    | 'new_year'
-    | 'lunar_new_year'
-    | 'valentine'
-    | 'pi_day'
-    | 'easter'
-    | 'star_wars'
-    | 'programmer_day'
-    | 'mid_autumn'
-    | 'halloween'
-    | 'christmas'
+  id: FestivalId
   label: string
   accessory: Accessory
   weather: Weather
