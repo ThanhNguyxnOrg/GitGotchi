@@ -101,9 +101,11 @@ const FLYERS = new Set<SpeciesId>([
   'prologic',
   'worldroot',
   'oblivion',
+  'gpu_phoenix',
+  'orchestrator_owl',
 ])
 
-const SWIMMERS = new Set<SpeciesId>(['whale', 'powershell', 'leviathan', 'octopus', 'astral_leviathan'])
+const SWIMMERS = new Set<SpeciesId>(['whale', 'powershell', 'leviathan', 'octopus', 'astral_leviathan', 'rag_jellyfish'])
 
 function renderPetArt(
   species: SpeciesId,

@@ -24926,7 +24926,11 @@ var LANGUAGE_TO_SPECIES = {
   Ada: "adabird",
   Prolog: "prologic",
   "Visual Basic .NET": "vbnettle",
-  VB: "vbnettle"
+  VB: "vbnettle",
+  // Wave 13 — AI & Agent Pack (100/100 milestone)
+  CUDA: "gpu_phoenix",
+  Triton: "gpu_phoenix",
+  MCP: "mcp_mantis"
 };
 function resolveSpecies(ctx) {
   if (ctx.totalCommits >= 7500 && (ctx.streak ?? 0) >= 30 && ctx.isNightCoder) return "oblivion";
@@ -29592,6 +29596,232 @@ var WAVE12_SPRITES_32 = {
   }
 };
 
+// src/sprites/wave13-exact.ts
+var WAVE13_SPRITES_32 = {
+  agent_fox: {
+    palette: { a: "#3d2127", b: "#442326", c: "#aeb7a8", d: "#5c2d28", e: "#f6e5cd", f: "#dd642c", g: "#e0642b", h: "#c24c27", i: "#de6229", j: "#f6e9d2", k: "#b5eee2", l: "#4a4e5d", m: "#20273a", n: "#2d374a", o: "#202434", p: "#1a2233", q: "#be6e46" },
+    rows: [
+      "................................",
+      ".....ab...........bac...........",
+      "....addb.........bddb...........",
+      "....adcdda......adbeb...........",
+      "....adcfghc....afbceb...........",
+      "....afeaghbabbbffcced...........",
+      "....bfeaggfgggfibceed...........",
+      "....bfjffiigfffgfcegd...........",
+      ".....abfggiigiiggbjgc...........",
+      ".....afefiidbdddggbbc...........",
+      ".....afaigbkklllmmlnm...........",
+      ".....aijiibklkklmmlnm...........",
+      "....bgfaaamkllkloolnm...........",
+      "...aeefffgimkklmihohha..........",
+      "....jeeabgeemmmeemecd...........",
+      "....ajebjejeeeelljccb.....aa....",
+      "......beedeeeeejehm....cjeeb....",
+      ".......meeeeejmmomm....deee.....",
+      ".......nmpqccplnlp....aeeej.....",
+      "...ppcpomn.pllpmnnp..afeeee.....",
+      "..pjjljmlnomnllnnnp..bfgegeb....",
+      "..mllllpmnmnopmnnnnm.bfgggfa....",
+      "...ncllmpbapmmnnnnnm.bfffgfb....",
+      "...bfackmfgmnmnllnnncbfffihb....",
+      "...biallkogmnonnpnnnmhfgihhb....",
+      "....alllcpoonmomnnnnmhffhhh.....",
+      ".......pnnmmnnnnlloodhhhhhb.....",
+      ".......pophmnlnlmmhhdhhhba......",
+      "........ahhbmoobfgihdaaa........",
+      ".......afahb.bbighhb............",
+      ".......aaaa..aaaaaa.............",
+      "................................"
+    ]
+  },
+  mcp_mantis: {
+    palette: { a: "#254544", b: "#154142", c: "#10323b", d: "#80c488", e: "#adeca1", f: "#1a3943", g: "#66da5e", h: "#0e3a3c", i: "#0a443e", j: "#1b323f", k: "#32df95", l: "#41d53f", m: "#28b697", n: "#3bd156", o: "#2d9763", p: "#44bc5c", q: "#1f5f54", r: "#2c806c" },
+    rows: [
+      "................................",
+      "......a.........b...............",
+      ".....c.c.......def..............",
+      "......fgf.....hif...............",
+      "........g.....g.................",
+      "........ai...ij.................",
+      ".........ha.ji..................",
+      ".........bbdfhf.................",
+      ".......kfgllllkm................",
+      "......eeknnopkekc...............",
+      "......ekmlllbkkmi...............",
+      ".......cblllhmmq................",
+      "........lrlolooo................",
+      "........fplpobrpg...............",
+      ".........hecqmmhpf..............",
+      ".....ff....ammiaig..............",
+      "....fhmh...rkmhghlf.............",
+      "....enhlc.eocmmlhoe.............",
+      "...flmeoldoiqjmdhrlf............",
+      "...emcehmlfmlghdorapej..........",
+      "..afm..jhhqorllaorrirlgj........",
+      "..ekhj....gicmnlirmbllllec......",
+      "..k.e....bnd..qqfrnbrqlidlgd....",
+      ".kkkk....fp.aojabrlcdrjrpirlg...",
+      "..ee....kkkaofofhroplfohbihlpb..",
+      "........kkdpb.cofcbrlrcriprrr...",
+      "........ee.o...qh..dlbbrrife....",
+      "..........ei...r....p....jg.....",
+      ".........fbe..hi....p.....nj....",
+      "........aja.........o.....jjr...",
+      "....................ei..........",
+      "................................"
+    ]
+  },
+  rag_jellyfish: {
+    palette: { a: "#443b73", b: "#c8d2ee", c: "#d2f9fc", d: "#82e7f2", e: "#bbf3fa", f: "#88c8eb", g: "#a4c7ef", h: "#c5a8f5", i: "#a9f3f8", j: "#a7e0f5", k: "#b7d6f3", l: "#c0c4ef", m: "#a0ace5", n: "#ca8bf1", o: "#8aa7d7", p: "#7161ab", q: "#8397c8", r: "#7a85be" },
+    rows: [
+      "................................",
+      "..............aaaa.b............",
+      "..........acddddddddea..........",
+      ".........aeddcffggghfia.........",
+      "........bedcddfccgghhgic........",
+      "........edcdjkekkelhhbmi........",
+      ".......adcfgklieeihehnhga.......",
+      ".......edggglljccjhlhnngj.......",
+      "......adgjmmhkkjjkkbnnhnfa......",
+      "......adlehnnhjlljhnnnbnga......",
+      "......afmennnennnnennnhnfa......",
+      ".......ajgghhmnnnhmhhlhga.......",
+      "........aaoaamaiiamaaoaa........",
+      "..........o.gmmmommm.o..........",
+      ".......c..g.gmjmmpqp.g..........",
+      ".....c...j..imimmpqp.pp.........",
+      ".....e...p..orrgmilk..j.........",
+      ".......fd.eekpormgpfi..r........",
+      "......rq..ifp.gmgkcrf..qq.......",
+      "......e..rjk.rmkckl.mr.oq.......",
+      ".....qq..ckp.kgrrgb.ro..e.......",
+      ".....qq.bk..qerqcdi.fi..e.......",
+      ".....qq.bj..kq.odec.kq.qq.......",
+      "......e.kirqq..ckc..k..qq.......",
+      "......bb.qrqb.ekqmqlb..q........",
+      ".........rro.ccrqmo...q.........",
+      ".........e..rlp.rlq...q.........",
+      ".......oeb..cr..ll..............",
+      "............er..lq..c...........",
+      "............pj..oo..............",
+      ".............k...l..............",
+      "................................"
+    ]
+  },
+  vector_slime: {
+    palette: { a: "#41e2f8", b: "#d0bcf6", c: "#372563", d: "#311f5e", e: "#362265", f: "#ae5ce3", g: "#9b59e0", h: "#989ced", i: "#b074e7", j: "#8251d8", k: "#8956dc", l: "#6e59d5", m: "#5d3bba", n: "#7850d8", o: "#7450d8", p: "#7d89e1", q: "#372165", r: "#5e47be" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "........................a.......",
+      ".......................bba......",
+      ".............cccdccc....a.......",
+      ".....a.....ddbbbbbbbcd..........",
+      "....a.a..cebbfffggfghhec........",
+      ".....a..ebbfffbijjjggghhh.......",
+      ".......dbffbbfffkkjjllgkm...a...",
+      "......bbffbbbfffkkkjlalnie...a..",
+      "......dfgbbbfgffgkklaalokhd...a.",
+      ".....dbfgffffgffgkalknnlpkhd....",
+      ".....cbbffqqfffggkkkjqqonghc....",
+      "....ebfffqbecggggkkkdbeeooghc...",
+      "....cbgkkeeeegggkkknqeeeroghd...",
+      "....cbkkkgeeggqkkjqjneenomnhe...",
+      ".a..dbgkiiikkkjqqqjnnniigmnhe...",
+      "....dbgapkkkkjjrfqjnooooomnhe...",
+      "...dbgnaakjjjjjmqnonooollrnghe..",
+      "...cbnnlallannnnoonoaoolalgnhd..",
+      "..ebglnrapaonooonoopookprrfnkhe.",
+      "..ehnlnraarllrmmmmmrrrarrginnhd.",
+      "..ehnnjnrraaaarmmmmraarrgafnnhe.",
+      "...ehnnrmrrrarmmmmmraprmginnhc..",
+      "...chhnnnnmrrmmmmmmrrrmfgnnhhe..",
+      "....eehhnnnnoonooooongkgihhee...",
+      "......eehhhhhhhhhhhhhhhhmec.....",
+      "........cqeqqeeqqqeqqeeep.......",
+      "................................"
+    ]
+  },
+  gpu_phoenix: {
+    palette: { a: "#996754", b: "#9d331c", c: "#f35a26", d: "#7c3020", e: "#d14724", f: "#f38f36", g: "#262a2e", h: "#f9d68c", i: "#f8c485", j: "#f5692b", k: "#abc6b0", l: "#545f61", m: "#222328", n: "#7f8d8e", o: "#201d20", p: "#5b4847", q: "#203c38", r: "#3a3b40" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "..a.........................b...",
+      "..b........................cd...",
+      "...c...........e..e......bfc....",
+      ".d.ccd........ee.fe....gdfch.b..",
+      ".eb.fig.....hfehej....klfjibc...",
+      "..cjbflkg...gldij.e..mlifcijb...",
+      "...cinollm.nlklpmf..nlmllib..d..",
+      ".dccbdglkn.qnlnmke.mqlmnnffcc...",
+      "..bjionrlg.mgkqmp...mgppofjb....",
+      ".f...brnrn.krrggo..kgrlnfcbbb...",
+      "...cjffllln.omrgrmnkrrlccfcb....",
+      "..h..bbdqrgrnlqnllronqofbh......",
+      "....bccbmkoorlklpgrpaobejbhj....",
+      ".......jcfmmnnnomambfhcb........",
+      "......kkhccpnnrlrmccej.k..h.....",
+      "........d.bkrormommd............",
+      "............mrrmknm.........ii..",
+      "............grmrpgmog...........",
+      ".............mr.rrrdonkdp.h.e...",
+      "..........ogr...mmgbbjb...cee...",
+      "..........ll..krlgebebcifiif.ff.",
+      "................ggeacfjheech....",
+      "..................bj.jffe.......",
+      "...................ji.jfijje....",
+      "....................ab..e.......",
+      ".......................fh.......",
+      "................................"
+    ]
+  },
+  orchestrator_owl: {
+    palette: { a: "#a4d5c6", b: "#3f6475", c: "#1d2433", d: "#e6cf9b", e: "#c2b288", f: "#212c3d", g: "#464c52", h: "#c5a268", i: "#7b5740", j: "#2e313c", k: "#be9255", l: "#8f6646", m: "#b48d56", n: "#28262d", o: "#8c846f", p: "#eee6cd", q: "#ebdeba", r: "#7f624c" },
+    rows: [
+      "................................",
+      "................................",
+      "........................ab......",
+      "............cdededfg....bb......",
+      "..........ahgfffffgi......b.....",
+      "........d.bj.......ab.ff...bb...",
+      "........kef.ffillhfjjbef...ba...",
+      "........llhdiimkkkhmndmf...b....",
+      "....bb..fllkkkeikkhmkkl..bb...c.",
+      "....bo..bnicngghikkennc..ab..jn.",
+      "...p...ngfkeqpeehkkiepnc.....o..",
+      ".ba...fhgbmqiiiidloggidbf...go..",
+      ".ab...fkjbmpmcfmpqqffmpbf...d...",
+      "......cljgoqaffaqlnffapjf..cn...",
+      "..jj.p.njflqpffpqkdpf.hf...ec...",
+      "..nnhf..figlqqpqqnhdpql...crna..",
+      "..h.ch...ilccgbqdqdddm..nhnnka..",
+      "..hkhn..immiimlhqqqdrnmkmgnmc...",
+      "...jp..lkmhkmhqqqbb.qerklncmm...",
+      "......cklhmknqhg.baa.efrrmmmn...",
+      "......ikiihmnqq...b...bornlh....",
+      ".....fiikikleqaa.baabaaorif.....",
+      ".....fkkhiijqqbb.bb..bbonp..ba..",
+      ".....kkhmkirhhqqqobqqg......bb..",
+      "....fkkkmilhhdqqebaah...necp....",
+      "....cmmffllhheedqeeea..pefm.....",
+      "......nmirimehlherej...jh.jj....",
+      ".....jkiliiomccffcf.....hhij....",
+      ".....ffllf.nkn..nmhen....f......",
+      "..........jjdme.ccnec...........",
+      "..........a.j.a....a............",
+      "................................"
+    ]
+  }
+};
+
 // src/sprites/core.ts
 var MOODS = [
   { id: "happy", label: "HAPPY", rule: "Commits in the last 24h" },
@@ -30360,6 +30590,55 @@ var SPECIES = {
     rarity: "mythical",
     features: ["wings", "horn", "tail"],
     pal: { ...base, o: "#09090B", d: "#1E1B4B", b: "#3B0764", l: "#E879F9", a: "#A855F7", A: "#7E22CE" }
+  },
+  // --- Wave 13: AI & Agent Pack (100/100 milestone!) ---
+  agent_fox: {
+    id: "agent_fox",
+    name: "AGENTFOX",
+    lang: "AGENTS.md / Claude / Copilot",
+    rarity: "rare",
+    features: ["cat", "tail"],
+    pal: { ...base, o: "#27272A", d: "#1E293B", b: "#EA580C", l: "#FEF3C7", a: "#22D3EE", A: "#0284C7" }
+  },
+  mcp_mantis: {
+    id: "mcp_mantis",
+    name: "MCPMANTIS",
+    lang: "MCP Server / SDK",
+    rarity: "epic",
+    features: ["antenna"],
+    pal: { ...base, o: "#052E16", d: "#15803D", b: "#22C55E", l: "#DCFCE7", a: "#2DD4BF", A: "#14B8A6" }
+  },
+  rag_jellyfish: {
+    id: "rag_jellyfish",
+    name: "RAGJELLY",
+    lang: "LangChain / LlamaIndex",
+    rarity: "epic",
+    features: ["round"],
+    pal: { ...base, o: "#312E81", d: "#7C3AED", b: "#38BDF8", l: "#E0F2FE", a: "#E879F9", A: "#A855F7" }
+  },
+  vector_slime: {
+    id: "vector_slime",
+    name: "VECSLIME",
+    lang: "Qdrant / Chroma / pgvector",
+    rarity: "rare",
+    features: ["round"],
+    pal: { ...base, o: "#2E1065", d: "#6D28D9", b: "#A855F7", l: "#F3E8FF", a: "#22D3EE", A: "#38BDF8" }
+  },
+  gpu_phoenix: {
+    id: "gpu_phoenix",
+    name: "GPUPHOENIX",
+    lang: "PyTorch / CUDA / JAX",
+    rarity: "legendary",
+    features: ["wings", "tail"],
+    pal: { ...base, o: "#0F172A", d: "#334155", b: "#F97316", l: "#FEF08A", a: "#10B981", A: "#EF4444" }
+  },
+  orchestrator_owl: {
+    id: "orchestrator_owl",
+    name: "ORCHOWL",
+    lang: "LangGraph / CrewAI / AutoGen",
+    rarity: "epic",
+    features: ["wings"],
+    pal: { ...base, o: "#27272A", d: "#92400E", b: "#D97706", l: "#FEF3C7", a: "#22D3EE", A: "#FACC15" }
   }
 };
 var SPECIES_LIST = Object.values(SPECIES);
@@ -30625,7 +30904,7 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
     else stamp(g, ["e..e", "e..e"], 14, 18);
     return { grid: g, topY: 11 };
   }
-  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species] ?? WAVE10_SPRITES_32[species] ?? WAVE11_SPRITES_32[species] ?? WAVE12_SPRITES_32[species];
+  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species] ?? WAVE10_SPRITES_32[species] ?? WAVE11_SPRITES_32[species] ?? WAVE12_SPRITES_32[species] ?? WAVE13_SPRITES_32[species];
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y];
@@ -30991,9 +31270,11 @@ var FLYERS = /* @__PURE__ */ new Set([
   "adabird",
   "prologic",
   "worldroot",
-  "oblivion"
+  "oblivion",
+  "gpu_phoenix",
+  "orchestrator_owl"
 ]);
-var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus", "astral_leviathan"]);
+var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus", "astral_leviathan", "rag_jellyfish"]);
 function renderPetArt(species, stage, mood, accessory, theme, x, y, s, animate) {
   const { grid } = buildGrid({ species, stage, mood, accessory });
   const paths = gridToPaths(grid, (r) => resolveColor(r, species, accessory, theme, mood), x, y, s);

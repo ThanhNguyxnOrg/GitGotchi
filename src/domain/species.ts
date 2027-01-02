@@ -87,6 +87,10 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   Prolog: 'prologic',
   'Visual Basic .NET': 'vbnettle',
   VB: 'vbnettle',
+  // Wave 13 — AI & Agent Pack (100/100 milestone)
+  CUDA: 'gpu_phoenix',
+  Triton: 'gpu_phoenix',
+  MCP: 'mcp_mantis',
 }
 
 export type SpeciesUnlockContext = {

@@ -10,7 +10,7 @@
   <img src="docs/social-preview.png" alt="GitGotchi" width="640" />
   <br /><br />
   <a href="https://thanhnguyxnorg.github.io/GitGotchi/"><strong>Live Studio &amp; Docs</strong></a> ·
-  <a href="GALLERY.md"><strong>94-Species Gallery</strong></a> ·
+  <a href="GALLERY.md"><strong>100-Species Gallery</strong></a> ·
   <a href="docs/GUIDE.md"><strong>Reference Guide</strong></a>
 </div>
 
@@ -18,7 +18,7 @@
 
 ## ✨ What's New in v3.0.0
 
-- **94 distinct full-color `32×32` pixel pets**: language mascots (including `Blood`, `Mojo`, `Gleam`, `Zig`, `Nix`, `Vue`, `Svelte`, `SQL`, `Solidity`, `GraphQL`, `Terraform`, `PowerShell`, `Jupyter`, `Astro`, `OCaml`, `Erlang`, `GDScript`) plus 30 Mythical/Legendary/Easter Egg unlocks.
+- **100 distinct full-color `32×32` pixel pets**: language mascots (including `Blood`, `Mojo`, `Gleam`, `Zig`, `Nix`, `Vue`, `Svelte`, `SQL`, `Solidity`, `GraphQL`, `Terraform`, `PowerShell`, `Jupyter`, `Astro`, `OCaml`, `Erlang`, `GDScript`) plus 30 Mythical/Legendary/Easter Egg unlocks.
 - **100% auto-detected**: no manual `pet:` override — GitGotchi reads your repos (skipping forks/archived), byte-weighted languages, commits, PRs, issues, stars, and streak automatically.
 - **Lightweight Camo-safe SVGs**: horizontal run-length `<path>` encoding, built-in `5×7` bitmap font (zero external fonts, zero `<script>`), and stepped CSS/SMIL animations (`static: 'true'` supported).
 - **Two layouts**: `card` (`360×140`) for hero profile sections and `compact` (`220×40`) to sit cleanly next to `shields.io` badges.
@@ -109,7 +109,7 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
 
 ## 🦁 Pet Roster, Themes & Moods
 
-👉 **[View the full 94-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxnorg.github.io/GitGotchi/)**
+👉 **[View the full 100-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxnorg.github.io/GitGotchi/)**
 
 ---
 

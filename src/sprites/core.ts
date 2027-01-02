@@ -13,6 +13,7 @@ import { WAVE9_SPRITES_32 } from './wave9-exact'
 import { WAVE10_SPRITES_32 } from './wave10-exact'
 import { WAVE11_SPRITES_32 } from './wave11-exact'
 import { WAVE12_SPRITES_32 } from './wave12-exact'
+import { WAVE13_SPRITES_32 } from './wave13-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -117,6 +118,12 @@ export type SpeciesId =
   | 'astral_leviathan'
   | 'worldroot'
   | 'oblivion'
+  | 'agent_fox'
+  | 'mcp_mantis'
+  | 'rag_jellyfish'
+  | 'vector_slime'
+  | 'gpu_phoenix'
+  | 'orchestrator_owl'
 
 export type Feature =
   | 'cat'
@@ -914,6 +921,55 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['wings', 'horn', 'tail'],
     pal: { ...base, o: '#09090B', d: '#1E1B4B', b: '#3B0764', l: '#E879F9', a: '#A855F7', A: '#7E22CE' },
   },
+  // --- Wave 13: AI & Agent Pack (100/100 milestone!) ---
+  agent_fox: {
+    id: 'agent_fox',
+    name: 'AGENTFOX',
+    lang: 'AGENTS.md / Claude / Copilot',
+    rarity: 'rare',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#27272A', d: '#1E293B', b: '#EA580C', l: '#FEF3C7', a: '#22D3EE', A: '#0284C7' },
+  },
+  mcp_mantis: {
+    id: 'mcp_mantis',
+    name: 'MCPMANTIS',
+    lang: 'MCP Server / SDK',
+    rarity: 'epic',
+    features: ['antenna'],
+    pal: { ...base, o: '#052E16', d: '#15803D', b: '#22C55E', l: '#DCFCE7', a: '#2DD4BF', A: '#14B8A6' },
+  },
+  rag_jellyfish: {
+    id: 'rag_jellyfish',
+    name: 'RAGJELLY',
+    lang: 'LangChain / LlamaIndex',
+    rarity: 'epic',
+    features: ['round'],
+    pal: { ...base, o: '#312E81', d: '#7C3AED', b: '#38BDF8', l: '#E0F2FE', a: '#E879F9', A: '#A855F7' },
+  },
+  vector_slime: {
+    id: 'vector_slime',
+    name: 'VECSLIME',
+    lang: 'Qdrant / Chroma / pgvector',
+    rarity: 'rare',
+    features: ['round'],
+    pal: { ...base, o: '#2E1065', d: '#6D28D9', b: '#A855F7', l: '#F3E8FF', a: '#22D3EE', A: '#38BDF8' },
+  },
+  gpu_phoenix: {
+    id: 'gpu_phoenix',
+    name: 'GPUPHOENIX',
+    lang: 'PyTorch / CUDA / JAX',
+    rarity: 'legendary',
+    features: ['wings', 'tail'],
+    pal: { ...base, o: '#0F172A', d: '#334155', b: '#F97316', l: '#FEF08A', a: '#10B981', A: '#EF4444' },
+  },
+  orchestrator_owl: {
+    id: 'orchestrator_owl',
+    name: 'ORCHOWL',
+    lang: 'LangGraph / CrewAI / AutoGen',
+    rarity: 'epic',
+    features: ['wings'],
+    pal: { ...base, o: '#27272A', d: '#92400E', b: '#D97706', l: '#FEF3C7', a: '#22D3EE', A: '#FACC15' },
+  },
 }
 
 export const SPECIES_LIST = Object.values(SPECIES)
@@ -1224,7 +1280,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE9_SPRITES_32[species] ??
     WAVE10_SPRITES_32[species] ??
     WAVE11_SPRITES_32[species] ??
-    WAVE12_SPRITES_32[species]
+    WAVE12_SPRITES_32[species] ??
+    WAVE13_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]
