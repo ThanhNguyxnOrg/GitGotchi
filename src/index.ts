@@ -93,6 +93,13 @@ async function run(): Promise<void> {
     ].filter((x): x is string => Boolean(x))
     const minis = Array.from(new Set(baseMinis)).slice(0, 3)
 
+    const variant =
+      stats.level >= 50 || streak >= 60
+        ? 'awakened'
+        : activeAchievements.length >= 3
+          ? 'shiny'
+          : 'normal'
+
     const svg = renderBadge({
       theme,
       layout,
@@ -102,6 +109,7 @@ async function run(): Promise<void> {
       accessory,
       weather,
       festival: seasonal?.id ?? 'none',
+      variant,
       level: Math.max(stats.level, nextState.peakLevel),
       xp: stats.xp,
       xpMax: stats.xpMax,

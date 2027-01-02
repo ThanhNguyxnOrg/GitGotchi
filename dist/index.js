@@ -29678,7 +29678,7 @@ var SPECIES = {
   robot: {
     id: "robot",
     name: "BOT",
-    lang: "C++ / C#",
+    lang: "C++",
     rarity: "common",
     features: ["antenna"],
     pal: { ...base, o: "#2C3440", d: "#788496", b: "#ABB2BF", l: "#E5EAF0", a: "#61AFEF", A: "#2C3440" }
@@ -30187,7 +30187,7 @@ var SPECIES = {
   axolotl: {
     id: "axolotl",
     name: "AXOLOTL",
-    lang: "Groovy / Racket / Scheme",
+    lang: "Racket / Scheme",
     rarity: "common",
     features: ["round", "tail"],
     pal: { ...base, o: "#500724", d: "#F472B6", b: "#FBCFE8", l: "#FFF1F2", a: "#EC4899", A: "#BE185D" }
@@ -30195,7 +30195,7 @@ var SPECIES = {
   chroma: {
     id: "chroma",
     name: "CHROMA",
-    lang: "ReScript / PureScript / Elm",
+    lang: "ReScript / PureScript",
     rarity: "rare",
     features: ["tail", "horn"],
     pal: { ...base, o: "#1E1B4B", d: "#06B6D4", b: "#A855F7", l: "#FDE047", a: "#F43F5E", A: "#22C55E" }
@@ -31325,10 +31325,12 @@ function renderCardBadge(p2) {
   const moon = p2.mood === "nightowl" && !theme.lcd ? `<path d="M108 20h6v3h3v9h-3v3h-6v-3h3v-3h3v-3h-3v-3h-3z" fill="${isDark(t.habitat) ? "#FFE9A8" : "#C9B26B"}"/>` : "";
   const statsSection = showLevel ? `${renderText(lvText, RIGHT - textWidth(lvText, 2), 14, ghost ? t.textMuted : t.textPrimary, 2)}${renderText("XP", X, 71, t.textMuted)}${renderText(`${xp}/${xpMax}`, RIGHT - textWidth(`${xp}/${xpMax}`), 71, t.textPrimary)}` + renderXpBar(X, 81, 206, 10, 2, 6, 1, ghost ? 0 : xp / xpMax, t, ghost) + `<path d="${iconPath("flame", X, 100)}" fill="${ghost ? t.textMuted : t.accent}"/>${renderText(ghost ? "STREAK LOST" : `${streak} DAY STREAK`, X + 11, 100, t.textPrimary)}${renderText(`BEST ${best}`, RIGHT - textWidth(`BEST ${best}`), 100, t.textMuted)}` : `${renderText(status, X, 78, t.textMuted)}`;
   const festSkin = p2.festival && p2.festival !== "none" ? FESTIVAL_SKINS[p2.festival] : null;
-  const outerBorder = !theme.lcd && festSkin ? festSkin.border : special ? rc : t.border;
+  const variant = p2.variant ?? "normal";
+  const outerBorder = !theme.lcd && variant === "shiny" ? "#FACC15" : !theme.lcd && variant === "awakened" ? "#22D3EE" : !theme.lcd && festSkin ? festSkin.border : special ? rc : t.border;
+  const variantOverlay = variant === "shiny" ? `<g opacity="${animate ? "0.95" : "0.85"}"><rect x="16" y="18" width="4" height="4" fill="#FEF08A"/><rect x="14" y="20" width="8" height="2" fill="#FACC15"/><rect x="114" y="26" width="4" height="4" fill="#FEF08A"/><rect x="112" y="28" width="8" height="2" fill="#FACC15"/><rect x="108" y="96" width="3" height="3" fill="#FDE047"/><rect x="20" y="102" width="3" height="3" fill="#FDE047"/>` + (animate ? `<animate attributeName="opacity" values="0.95;0.45;0.95" dur="1.4s" calcMode="discrete" repeatCount="indefinite"/>` : "") + `</g>` : variant === "awakened" ? `<g><rect x="18" y="16" width="104" height="104" fill="none" stroke="${theme.lcd ? t.border : "#22D3EE"}" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/><rect x="14" y="14" width="6" height="6" fill="${theme.lcd ? t.accent : "#A855F7"}" opacity="0.8"/><rect x="120" y="14" width="6" height="6" fill="${theme.lcd ? t.accent : "#22D3EE"}" opacity="0.8"/><rect x="14" y="120" width="6" height="6" fill="${theme.lcd ? t.accent : "#22D3EE"}" opacity="0.8"/><rect x="120" y="120" width="6" height="6" fill="${theme.lcd ? t.accent : "#A855F7"}" opacity="0.8"/>` + (animate ? `<animate attributeName="opacity" values="1;0.45;1" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/>` : "") + `</g>` : "";
   const viewportSky = !theme.lcd && festSkin ? festSkin.sky : t.habitat;
   const viewportFloor = festSkin ? `<rect x="12" y="118" width="116" height="10" fill="${theme.lcd ? t.ground : festSkin.ground}"/><rect x="12" y="118" width="116" height="2" fill="${theme.lcd ? t.ground : festSkin.groundTop}"/>` : renderScenery(theme, 12, 12, 116, 116, 118, 3);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-label="${escapeXml(label)}"><title>${escapeXml(`${sp.name} \xB7 ${mood.label} \xB7 LV ${level}`)}</title><path d="${notched(0, 0, W, H, 2)}" fill="${outerBorder}"/><path d="${notched(2, 2, W - 4, H - 4, 2)}" fill="${t.surface}"/>` + (special ? `<path d="${notched(4.5, 4.5, W - 9, H - 9, 2)}" fill="none" stroke="${rg}" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>` : "") + `<path d="${notched(10, 10, 120, 120, 2)}" fill="${outerBorder}"/><clipPath id="${uid}"><path d="${notched(12, 12, 116, 116, 1)}"/></clipPath><g clip-path="url(#${uid})"><rect x="12" y="12" width="116" height="116" fill="${viewportSky}"/>` + viewportFloor + renderFestivalOverlay(p2.festival, theme, 12, 12, 116, 116, 118) + renderWeather(p2.weather ?? "none", theme, 22, 28, 3, animate) + moon + renderPetArt(p2.species, p2.stage, p2.mood, p2.accessory ?? "none", theme, 22, 28, 3, animate) + `</g>` + sparkles + renderText(sp.name, X, 14, t.textPrimary, 2) + renderText(sub, X, 34, t.textMuted) + `<rect x="${X}" y="46" width="${chipW}" height="15" fill="${chipFill}"/><path d="${iconPath(p2.mood, X + 4, 50)}" fill="${chipText}"/>` + renderText(mood.label, X + 15, 50, chipText) + (showLevel ? renderText(status, X + chipW + 6, 50, t.textMuted) : "") + statsSection + `<rect x="${X}" y="111" width="206" height="1" fill="${t.border}" opacity="0.8"/>` + pills + `</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-label="${escapeXml(label)}"><title>${escapeXml(`${sp.name} \xB7 ${mood.label} \xB7 LV ${level}`)}</title><path d="${notched(0, 0, W, H, 2)}" fill="${outerBorder}"/><path d="${notched(2, 2, W - 4, H - 4, 2)}" fill="${t.surface}"/>` + (special ? `<path d="${notched(4.5, 4.5, W - 9, H - 9, 2)}" fill="none" stroke="${rg}" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>` : "") + `<path d="${notched(10, 10, 120, 120, 2)}" fill="${outerBorder}"/><clipPath id="${uid}"><path d="${notched(12, 12, 116, 116, 1)}"/></clipPath><g clip-path="url(#${uid})"><rect x="12" y="12" width="116" height="116" fill="${viewportSky}"/>` + viewportFloor + renderFestivalOverlay(p2.festival, theme, 12, 12, 116, 116, 118) + renderWeather(p2.weather ?? "none", theme, 22, 28, 3, animate) + variantOverlay + moon + renderPetArt(p2.species, p2.stage, p2.mood, p2.accessory ?? "none", theme, 22, 28, 3, animate) + `</g>` + sparkles + renderText(sp.name, X, 14, t.textPrimary, 2) + renderText(sub, X, 34, t.textMuted) + `<rect x="${X}" y="46" width="${chipW}" height="15" fill="${chipFill}"/><path d="${iconPath(p2.mood, X + 4, 50)}" fill="${chipText}"/>` + renderText(mood.label, X + 15, 50, chipText) + (showLevel ? renderText(status, X + chipW + 6, 50, t.textMuted) : "") + statsSection + `<rect x="${X}" y="111" width="206" height="1" fill="${t.border}" opacity="0.8"/>` + pills + `</svg>`;
 }
 function renderCompactBadge(p2) {
   const uid = p2.clipId ?? "gg-compact-clip";
@@ -31431,6 +31433,7 @@ async function run() {
       ...stats.minis
     ].filter((x) => Boolean(x));
     const minis = Array.from(new Set(baseMinis)).slice(0, 3);
+    const variant = stats.level >= 50 || streak >= 60 ? "awakened" : activeAchievements.length >= 3 ? "shiny" : "normal";
     const svg = renderBadge({
       theme,
       layout,
@@ -31440,6 +31443,7 @@ async function run() {
       accessory,
       weather,
       festival: seasonal?.id ?? "none",
+      variant,
       level: Math.max(stats.level, nextState.peakLevel),
       xp: stats.xp,
       xpMax: stats.xpMax,

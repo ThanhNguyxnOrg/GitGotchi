@@ -17,6 +17,7 @@ import { LCD, RARITY, THEMES, type Rarity, type Theme, type ThemeId } from './to
 import type { FestivalId } from '../domain/seasonal'
 
 export type Layout = 'card' | 'compact'
+export type PetVariant = 'normal' | 'shiny' | 'awakened'
 
 export type BadgeProps = {
   theme: ThemeId
@@ -26,6 +27,7 @@ export type BadgeProps = {
   accessory?: Accessory
   weather?: Weather
   festival?: FestivalId | 'none'
+  variant?: PetVariant
   layout?: Layout
   level?: number
   xp?: number
@@ -707,7 +709,42 @@ export function renderCardBadge(p: BadgeProps): string {
     : `${renderText(status, X, 78, t.textMuted)}`
 
   const festSkin = p.festival && p.festival !== 'none' ? FESTIVAL_SKINS[p.festival] : null
-  const outerBorder = !theme.lcd && festSkin ? festSkin.border : special ? rc : t.border
+  const variant = p.variant ?? 'normal'
+  const outerBorder =
+    !theme.lcd && variant === 'shiny'
+      ? '#FACC15'
+      : !theme.lcd && variant === 'awakened'
+        ? '#22D3EE'
+        : !theme.lcd && festSkin
+          ? festSkin.border
+          : special
+            ? rc
+            : t.border
+  const variantOverlay =
+    variant === 'shiny'
+      ? `<g opacity="${animate ? '0.95' : '0.85'}">` +
+        `<rect x="16" y="18" width="4" height="4" fill="#FEF08A"/>` +
+        `<rect x="14" y="20" width="8" height="2" fill="#FACC15"/>` +
+        `<rect x="114" y="26" width="4" height="4" fill="#FEF08A"/>` +
+        `<rect x="112" y="28" width="8" height="2" fill="#FACC15"/>` +
+        `<rect x="108" y="96" width="3" height="3" fill="#FDE047"/>` +
+        `<rect x="20" y="102" width="3" height="3" fill="#FDE047"/>` +
+        (animate
+          ? `<animate attributeName="opacity" values="0.95;0.45;0.95" dur="1.4s" calcMode="discrete" repeatCount="indefinite"/>`
+          : '') +
+        `</g>`
+      : variant === 'awakened'
+        ? `<g>` +
+          `<rect x="18" y="16" width="104" height="104" fill="none" stroke="${theme.lcd ? t.border : '#22D3EE'}" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>` +
+          `<rect x="14" y="14" width="6" height="6" fill="${theme.lcd ? t.accent : '#A855F7'}" opacity="0.8"/>` +
+          `<rect x="120" y="14" width="6" height="6" fill="${theme.lcd ? t.accent : '#22D3EE'}" opacity="0.8"/>` +
+          `<rect x="14" y="120" width="6" height="6" fill="${theme.lcd ? t.accent : '#22D3EE'}" opacity="0.8"/>` +
+          `<rect x="120" y="120" width="6" height="6" fill="${theme.lcd ? t.accent : '#A855F7'}" opacity="0.8"/>` +
+          (animate
+            ? `<animate attributeName="opacity" values="1;0.45;1" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/>`
+            : '') +
+          `</g>`
+        : ''
   const viewportSky = !theme.lcd && festSkin ? festSkin.sky : t.habitat
   const viewportFloor = festSkin
     ? `<rect x="12" y="118" width="116" height="10" fill="${theme.lcd ? t.ground : festSkin.ground}"/>` +
@@ -727,6 +764,7 @@ export function renderCardBadge(p: BadgeProps): string {
     viewportFloor +
     renderFestivalOverlay(p.festival, theme, 12, 12, 116, 116, 118) +
     renderWeather(p.weather ?? 'none', theme, 22, 28, 3, animate) +
+    variantOverlay +
     moon +
     renderPetArt(p.species, p.stage, p.mood, p.accessory ?? 'none', theme, 22, 28, 3, animate) +
     `</g>` +

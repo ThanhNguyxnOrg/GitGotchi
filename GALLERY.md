@@ -144,7 +144,7 @@ All previews below are generated directly from `src/svg/renderer.ts` via `npm ru
 | CAPTAIN (`captain`) | NOMAD (`nomad`) | CHROMA (`chroma`) |
 | :---: | :---: | :---: |
 | ![CAPTAIN](gallery/species_captain.svg) | ![NOMAD](gallery/species_nomad.svg) | ![CHROMA](gallery/species_chroma.svg) |
-| Legendary | Easter egg | ReScript / PureScript / Elm |
+| Legendary | Easter egg | ReScript / PureScript |
 
 | PRIME (`sentinel_prime`) | VOIDMOTH (`void_butterfly`) | SOLARIS (`solar_phoenix`) |
 | :---: | :---: | :---: |
@@ -188,7 +188,7 @@ All previews below are generated directly from `src/svg/renderer.ts` via `npm ru
 | SWIFTIE (`bird`) | BOT (`robot`) | WHALE (`whale`) | RUBY (`gem`) |
 | :---: | :---: | :---: | :---: |
 | ![SWIFTIE](gallery/species_bird.svg) | ![BOT](gallery/species_robot.svg) | ![WHALE](gallery/species_whale.svg) | ![RUBY](gallery/species_gem.svg) |
-| Swift | C++ / C# | Dockerfile | Ruby |
+| Swift | C++ | Dockerfile | Ruby |
 
 | TUX (`tux`) | ELEPHANT (`elephant`) | BEAN (`coffee`) | CHAMELEON (`chameleon`) |
 | :---: | :---: | :---: | :---: |
@@ -213,7 +213,7 @@ All previews below are generated directly from `src/svg/renderer.ts` via `npm ru
 | AXOLOTL (`axolotl`) | OBJECPANDA (`objecpanda`) | GROOVYFROG (`groovyfrog`) | VBNETTLE (`vbnettle`) |
 | :---: | :---: | :---: | :---: |
 | ![AXOLOTL](gallery/species_axolotl.svg) | ![OBJECPANDA](gallery/species_objecpanda.svg) | ![GROOVYFROG](gallery/species_groovyfrog.svg) | ![VBNETTLE](gallery/species_vbnettle.svg) |
-| Groovy / Racket / Scheme | Objective-C | Groovy | Visual Basic .NET |
+| Racket / Scheme | Objective-C | Groovy | Visual Basic .NET |
 
 | DOTNETCAT (`dotnetfox`) | PGELEPH (`pgdragon`) |
 | :---: | :---: |

@@ -29,7 +29,7 @@ import {
   type Stage,
   type Weather,
 } from '@gitgotchi/sprites/core'
-import { renderBadge, type Layout } from '@gitgotchi/svg/renderer'
+import { renderBadge, type Layout, type PetVariant } from '@gitgotchi/svg/renderer'
 import { PUBLIC_THEMES, THEMES, type Rarity, type ThemeId } from '@gitgotchi/svg/tokens'
 import type { FestivalId } from '@gitgotchi/domain/seasonal'
 
@@ -145,13 +145,14 @@ const RARITY_FILTERS: Array<'all' | Rarity> = ['all', 'common', 'rare', 'epic', 
 
 type SetupTab = 'workflow' | 'markdown' | 'picture'
 type DocsTab = 'unlocks' | 'evolution' | 'moods' | 'seasonal' | 'inputs'
-type PageRoute = 'home' | 'playground' | 'themes' | 'roster' | 'docs'
+type PageRoute = 'home' | 'playground' | 'themes' | 'roster' | 'journal' | 'docs'
 
 const ROUTES: Array<{ id: PageRoute; label: string; hash: string }> = [
   { id: 'home', label: 'Overview', hash: '#/' },
   { id: 'playground', label: 'Playground', hash: '#/playground' },
   { id: 'themes', label: 'Themes', hash: '#/themes' },
   { id: 'roster', label: 'Roster', hash: '#/roster' },
+  { id: 'journal', label: 'Journal', hash: '#/journal' },
   { id: 'docs', label: 'Docs', hash: '#/docs' },
 ]
 
@@ -160,6 +161,7 @@ function parseRoute(hash: string): PageRoute {
   if (clean === 'playground') return 'playground'
   if (clean === 'themes') return 'themes'
   if (clean === 'roster') return 'roster'
+  if (clean === 'journal') return 'journal'
   if (clean === 'docs' || clean === 'setup') return 'docs'
   return 'home'
 }
@@ -225,6 +227,7 @@ export function App() {
   const [stage, setStage] = useState<Stage>('adult')
   const [accessory, setAccessory] = useState<Accessory>('none')
   const [festival, setFestival] = useState<FestivalId | 'none'>('none')
+  const [variant, setVariant] = useState<PetVariant>('normal')
   const [weather, setWeather] = useState<Weather>('stars')
   const [level, setLevel] = useState(18)
   const [streak, setStreak] = useState(14)
@@ -237,6 +240,55 @@ export function App() {
   const [docsTab, setDocsTab] = useState<DocsTab>('unlocks')
   const [setupTab, setSetupTab] = useState<SetupTab>('workflow')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
+  const [journalState, setJournalState] = useState<{
+    username: string
+    bestStreak: number
+    peakLevel: number
+    activeLineage: string
+    unlockedSpecies: SpeciesId[]
+    activeAchievements: string[]
+    memories: Array<{ date: string; event: string }>
+  }>({
+    username: 'demo-dev',
+    bestStreak: 42,
+    peakLevel: 28,
+    activeLineage: 'GUARDIAN',
+    unlockedSpecies: ['pysnek', 'rustling', 'typepup', 'unicorn', 'aegis', 'dragon', 'astro', 'dotnetfox'],
+    activeAchievements: ['DRAGON', 'AEGIS', 'ARBITER', 'UNICORN'],
+    memories: [
+      { date: '2026-10-12', event: 'Unlocked pysnek (adult).' },
+      { date: '2026-11-04', event: 'Earned ARBITER achievement.' },
+      { date: '2026-12-25', event: 'Unlocked aegis (adult).' },
+      { date: '2027-01-01', event: 'Reached a new best streak: 42 days.' },
+    ],
+  })
+
+  function handleStateUpload(file: File | undefined) {
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result))
+        if (!parsed || typeof parsed.username !== 'string' || !Array.isArray(parsed.unlockedSpecies)) {
+          toast.error('Invalid state.json format')
+          return
+        }
+        setJournalState({
+          username: parsed.username,
+          bestStreak: Number(parsed.bestStreak ?? 0),
+          peakLevel: Number(parsed.peakLevel ?? 0),
+          activeLineage: String(parsed.activeLineage ?? 'BUILDER'),
+          unlockedSpecies: parsed.unlockedSpecies,
+          activeAchievements: Array.isArray(parsed.activeAchievements) ? parsed.activeAchievements : [],
+          memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+        })
+        toast.success(`Loaded journal for ${parsed.username}`)
+      } catch {
+        toast.error('Could not parse JSON file')
+      }
+    }
+    reader.readAsText(file)
+  }
 
   // Scroll-craft state (Home route only)
   const heroRef = useRef<HTMLElement | null>(null)
@@ -417,6 +469,7 @@ export function App() {
         accessory,
         weather,
         festival,
+        variant,
         level: mood === 'ghost' ? 0 : level,
         xp: mood === 'ghost' ? 0 : 280,
         xpMax: 400,
@@ -426,7 +479,7 @@ export function App() {
         animate: !isStatic,
         clipId: 'live-stage-clip',
       }),
-    [theme, layout, species, stage, mood, accessory, weather, festival, level, streak, isStatic],
+    [theme, layout, species, stage, mood, accessory, weather, festival, variant, level, streak, isStatic],
   )
 
   const yamlSnippet = useMemo(
@@ -1062,6 +1115,23 @@ jobs:
                   </div>
 
                   <div className="control-group">
+                    <span className="control-label">Evolution form / aura</span>
+                    <div className="segmented segmented-3">
+                      {(['normal', 'shiny', 'awakened'] as PetVariant[]).map((v) => (
+                        <button
+                          key={v}
+                          type="button"
+                          className="chip"
+                          data-active={variant === v}
+                          onClick={() => setVariant(v)}
+                        >
+                          {v}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="control-group">
                     <span className="control-label">Weather</span>
                     <div className="segmented">
                       {WEATHERS.map((w) => (
@@ -1197,6 +1267,118 @@ jobs:
                   </button>
                 )
               })}
+            </div>
+          </div>
+        </section>
+        )}
+
+        {/* JOURNAL / COLLECTION BOOK */}
+        {route === 'journal' && (
+        <section id="journal" className="section">
+          <div className="container">
+            <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
+              <div>
+                <h2>Collection book</h2>
+                <p>
+                  Showing sample data for <code className="mono">{journalState.username}</code>. Upload your{' '}
+                  <code className="mono">dist/state.json</code> to view your personal unlocked species, lineage, and memories.
+                </p>
+              </div>
+              <label className="btn btn-primary" style={{ cursor: 'pointer' }}>
+                <span>Load state.json</span>
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  style={{ display: 'none' }}
+                  onChange={(e) => handleStateUpload(e.target.files?.[0])}
+                />
+              </label>
+            </div>
+
+            <div className="journal-summary">
+              <div className="journal-stat">
+                <span>Lineage</span>
+                <strong className="mono">{journalState.activeLineage}</strong>
+              </div>
+              <div className="journal-stat">
+                <span>Unlocked</span>
+                <strong>{journalState.unlockedSpecies.length} / {SPECIES_LIST.length}</strong>
+              </div>
+              <div className="journal-stat">
+                <span>Best streak</span>
+                <strong>{journalState.bestStreak} days</strong>
+              </div>
+              <div className="journal-stat">
+                <span>Peak level</span>
+                <strong>LV {journalState.peakLevel}</strong>
+              </div>
+            </div>
+
+            <div className="journal-tiers">
+              {(['common', 'rare', 'epic', 'legendary', 'mythical'] as Rarity[]).map((r) => {
+                const total = SPECIES_LIST.filter((s) => s.rarity === r).length
+                const unlocked = SPECIES_LIST.filter(
+                  (s) => s.rarity === r && journalState.unlockedSpecies.includes(s.id),
+                ).length
+                const pct = total > 0 ? Math.round((unlocked / total) * 100) : 0
+                return (
+                  <div key={r} className="journal-tier-row">
+                    <span className={`badge badge-${r}`}>{r.toUpperCase()}</span>
+                    <div className="journal-bar">
+                      <div className="journal-bar-fill" style={{ width: `${pct}%` }} />
+                    </div>
+                    <span className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+                      {unlocked}/{total}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="journal-grid">
+              {SPECIES_LIST.map((sp) => {
+                const owned = journalState.unlockedSpecies.includes(sp.id)
+                const svg = renderBadge({
+                  theme: darkUi ? 'minimal-dark' : 'minimal-light',
+                  layout: 'compact',
+                  species: sp.id,
+                  stage: 'adult',
+                  mood: 'happy',
+                  level: owned ? 18 : 0,
+                  xp: owned ? 260 : 0,
+                  xpMax: 400,
+                  streak: owned ? 7 : 0,
+                  animate: false,
+                  clipId: `jrn-${sp.id}`,
+                })
+                return (
+                  <button
+                    key={sp.id}
+                    type="button"
+                    className={`journal-tile ${owned ? '' : 'journal-locked'}`}
+                    onClick={() => jumpToPlayground(sp.id)}
+                    title={owned ? `${sp.name} — Unlocked` : `${sp.name} — Locked (${sp.lang})`}
+                  >
+                    <div dangerouslySetInnerHTML={{ __html: svg }} />
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="journal-memories">
+              <h3>Milestone memories</h3>
+              <ul>
+                {journalState.memories.length === 0 ? (
+                  <li style={{ color: 'var(--ink-muted)' }}>No memories recorded yet.</li>
+                ) : (
+                  journalState.memories.slice().reverse().map((m, i) => (
+                    <li key={`${m.date}-${i}`}>
+                      <span className="mono">{m.date}</span>
+                      <span>{m.event}</span>
+                    </li>
+                  ))
+                )}
+              </ul>
             </div>
           </div>
         </section>

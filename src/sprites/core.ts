@@ -231,7 +231,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
   robot: {
     id: 'robot',
     name: 'BOT',
-    lang: 'C++ / C#',
+    lang: 'C++',
     rarity: 'common',
     features: ['antenna'],
     pal: { ...base, o: '#2C3440', d: '#788496', b: '#ABB2BF', l: '#E5EAF0', a: '#61AFEF', A: '#2C3440' },
@@ -740,7 +740,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
   axolotl: {
     id: 'axolotl',
     name: 'AXOLOTL',
-    lang: 'Groovy / Racket / Scheme',
+    lang: 'Racket / Scheme',
     rarity: 'common',
     features: ['round', 'tail'],
     pal: { ...base, o: '#500724', d: '#F472B6', b: '#FBCFE8', l: '#FFF1F2', a: '#EC4899', A: '#BE185D' },
@@ -748,7 +748,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
   chroma: {
     id: 'chroma',
     name: 'CHROMA',
-    lang: 'ReScript / PureScript / Elm',
+    lang: 'ReScript / PureScript',
     rarity: 'rare',
     features: ['tail', 'horn'],
     pal: { ...base, o: '#1E1B4B', d: '#06B6D4', b: '#A855F7', l: '#FDE047', a: '#F43F5E', A: '#22C55E' },
