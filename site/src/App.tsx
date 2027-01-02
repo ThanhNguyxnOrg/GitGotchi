@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
   Check,
@@ -55,6 +55,24 @@ const RARITY_FILTERS: Array<'all' | Rarity> = ['all', 'common', 'rare', 'epic', 
 
 type SetupTab = 'workflow' | 'markdown' | 'picture'
 type DocsTab = 'unlocks' | 'evolution' | 'moods' | 'seasonal' | 'inputs'
+type PageRoute = 'home' | 'playground' | 'themes' | 'roster' | 'docs'
+
+const ROUTES: Array<{ id: PageRoute; label: string; hash: string }> = [
+  { id: 'home', label: 'Overview', hash: '#/' },
+  { id: 'playground', label: 'Playground', hash: '#/playground' },
+  { id: 'themes', label: 'Themes', hash: '#/themes' },
+  { id: 'roster', label: 'Roster', hash: '#/roster' },
+  { id: 'docs', label: 'Docs', hash: '#/docs' },
+]
+
+function parseRoute(hash: string): PageRoute {
+  const clean = hash.replace(/^#\/?/, '').split('?')[0].toLowerCase()
+  if (clean === 'playground') return 'playground'
+  if (clean === 'themes') return 'themes'
+  if (clean === 'roster') return 'roster'
+  if (clean === 'docs' || clean === 'setup') return 'docs'
+  return 'home'
+}
 
 function tierBadgeClass(tier: string): string {
   if (tier === 'Mythical') return 'badge-legendary'
@@ -63,7 +81,25 @@ function tierBadgeClass(tier: string): string {
 }
 
 export function App() {
+  const [route, setRoute] = useState<PageRoute>(() =>
+    typeof window !== 'undefined' ? parseRoute(window.location.hash) : 'home',
+  )
   const [darkUi, setDarkUi] = useState(true)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setRoute(parseRoute(window.location.hash))
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  function navigate(next: PageRoute) {
+    window.location.hash = next === 'home' ? '#/' : `#/${next}`
+    setRoute(next)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
   const [species, setSpecies] = useState<SpeciesId>('unicorn')
   const [theme, setTheme] = useState<ThemeId>('cyberpunk')
   const [layout, setLayout] = useState<Layout>('card')
@@ -277,7 +313,7 @@ jobs:
     if (nextSpecies) setSpecies(nextSpecies)
     if (nextTheme) setTheme(nextTheme)
     if (nextMood) setMood(nextMood)
-    document.getElementById('playground')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    navigate('playground')
     const label = nextSpecies ? SPECIES[nextSpecies].name : nextTheme ?? nextMood ?? 'Updated'
     toast(`Loaded ${label} in Playground`)
   }
@@ -288,19 +324,27 @@ jobs:
 
       <header className="navbar">
         <div className="navbar-inner">
-          <a href="#top" className="brand">
+          <a href="#/" className="brand" onClick={(e) => { e.preventDefault(); navigate('home') }}>
             <img src="./logo.png" alt="GitGotchi logo" className="brand-icon" style={{ border: 'none', objectFit: 'contain' }} />
             <span className="brand-name">GitGotchi</span>
             <span className="brand-pill mono">v3.0</span>
           </a>
 
           <nav className="nav-links" aria-label="Primary">
-            <a href="#overview">Overview</a>
-            <a href="#playground">Playground</a>
-            <a href="#themes">Themes</a>
-            <a href="#docs">Docs</a>
-            <a href="#roster">Roster</a>
-            <a href="#setup">Setup</a>
+            {ROUTES.map((r) => (
+              <a
+                key={r.id}
+                href={r.hash}
+                data-active={route === r.id}
+                aria-current={route === r.id ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigate(r.id)
+                }}
+              >
+                {r.label}
+              </a>
+            ))}
           </nav>
 
           <div className="nav-actions">
@@ -325,68 +369,77 @@ jobs:
         </div>
       </header>
 
-      <main id="top">
-        {/* HERO */}
-        <section className="hero">
-          <div className="container hero-grid">
-            <div>
-              <div className="eyebrow">
-                <span className="eyebrow-dot" />
-                <span className="mono">Zero-config GitHub Action · MIT License</span>
-              </div>
-              <h1>
-                Your GitHub activity, alive in <span>32×32 pixels.</span>
-              </h1>
-              <p className="hero-copy">
-                GitGotchi turns your daily commits, coding language, and streaks into a crisp virtual
-                pet SVG that lives directly inside your GitHub Profile README — no server, no database,
-                just one workflow file.
-              </p>
-              <div className="hero-ctas">
-                <a href="#playground" className="btn btn-primary btn-lg">
-                  <span>Open Playground</span>
-                  <ArrowRight size={16} />
-                </a>
-                <a href="#roster" className="btn btn-lg">
-                  <span>Browse {SPECIES_LIST.length} Species</span>
-                </a>
-              </div>
-              <div className="hero-stats">
-                <div className="stat-item">
-                  <span className="stat-val">{SPECIES_LIST.length}</span>
-                  <span className="stat-lbl">Pixel species</span>
+      <main id="top" key={route} className="page-view">
+        {/* HOME / OVERVIEW */}
+        {route === 'home' && (
+          <>
+            <section className="hero">
+              <div className="container hero-grid">
+                <div>
+                  <div className="eyebrow">
+                    <span className="eyebrow-dot" />
+                    <span className="mono">Zero-config GitHub Action · MIT License</span>
+                  </div>
+                  <h1>
+                    Your GitHub activity, alive in <span>32×32 pixels.</span>
+                  </h1>
+                  <p className="hero-copy">
+                    GitGotchi turns your daily commits, coding language, and streaks into a crisp virtual
+                    pet SVG that lives directly inside your GitHub Profile README — no server, no database,
+                    just one workflow file.
+                  </p>
+                  <div className="hero-ctas">
+                    <a
+                      href="#/playground"
+                      className="btn btn-primary btn-lg"
+                      onClick={(e) => { e.preventDefault(); navigate('playground') }}
+                    >
+                      <span>Open Playground</span>
+                      <ArrowRight size={16} />
+                    </a>
+                    <a
+                      href="#/roster"
+                      className="btn btn-lg"
+                      onClick={(e) => { e.preventDefault(); navigate('roster') }}
+                    >
+                      <span>Browse {SPECIES_LIST.length} Species</span>
+                    </a>
+                  </div>
+                  <div className="hero-stats">
+                    <div className="stat-item">
+                      <span className="stat-val">{SPECIES_LIST.length}</span>
+                      <span className="stat-lbl">Pixel species</span>
+                    </div>
+                    <div className="stat-item">
+                      <span className="stat-val">{PUBLIC_THEMES.length}</span>
+                      <span className="stat-lbl">Themes + LCD</span>
+                    </div>
+                    <div className="stat-item">
+                      <span className="stat-val">{MOODS.length}</span>
+                      <span className="stat-lbl">Live moods</span>
+                    </div>
+                    <div className="stat-item">
+                      <span className="stat-val">32×32</span>
+                      <span className="stat-lbl">Crisp grid</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="stat-item">
-                  <span className="stat-val">6</span>
-                  <span className="stat-lbl">Themes + LCD</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-val">6</span>
-                  <span className="stat-lbl">Live moods</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-val">32×32</span>
-                  <span className="stat-lbl">Crisp grid</span>
-                </div>
-              </div>
-            </div>
 
-            <div className="hero-deck">
-              <div className="deck-main" dangerouslySetInnerHTML={{ __html: heroMainSvg }} />
-              <div className="deck-subrow">
-                <div className="deck-mini" dangerouslySetInnerHTML={{ __html: heroLeftSvg }} />
-                <div className="deck-mini" dangerouslySetInnerHTML={{ __html: heroRightSvg }} />
+                <div className="hero-deck">
+                  <div className="deck-main" dangerouslySetInnerHTML={{ __html: heroMainSvg }} />
+                  <div className="deck-subrow">
+                    <div className="deck-mini" dangerouslySetInnerHTML={{ __html: heroLeftSvg }} />
+                    <div className="deck-mini" dangerouslySetInnerHTML={{ __html: heroRightSvg }} />
+                  </div>
+                  <div className="deck-compact-row">
+                    <div dangerouslySetInnerHTML={{ __html: heroCompactA }} />
+                    <div dangerouslySetInnerHTML={{ __html: heroCompactB }} />
+                  </div>
+                </div>
               </div>
-              <div className="deck-compact-row">
-                <div dangerouslySetInnerHTML={{ __html: heroCompactA }} />
-                <div dangerouslySetInnerHTML={{ __html: heroCompactB }} />
-              </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        {/* OVERVIEW / FEATURES */}
-        <section id="overview" className="section">
+            <section id="overview" className="section">
           <div className="container">
             <div className="section-header">
               <div>
@@ -449,8 +502,11 @@ jobs:
             </div>
           </div>
         </section>
+          </>
+        )}
 
         {/* PLAYGROUND */}
+        {route === 'playground' && (
         <section id="playground" className="section">
           <div className="container">
             <div className="section-header">
@@ -658,8 +714,10 @@ jobs:
             </div>
           </div>
         </section>
+        )}
 
         {/* THEMES & MOODS */}
+        {route === 'themes' && (
         <section id="themes" className="section">
           <div className="container">
             <div className="section-header">
@@ -743,8 +801,10 @@ jobs:
             </div>
           </div>
         </section>
+        )}
 
         {/* DOCS & PROGRESSION GUIDE */}
+        {route === 'docs' && (
         <section id="docs" className="section">
           <div className="container">
             <div className="section-header">
@@ -1001,8 +1061,10 @@ jobs:
             </div>
           </div>
         </section>
+        )}
 
         {/* FULL ROSTER */}
+        {route === 'roster' && (
         <section id="roster" className="section">
           <div className="container">
             <div className="section-header">
@@ -1077,8 +1139,10 @@ jobs:
             )}
           </div>
         </section>
+        )}
 
-        {/* SETUP */}
+        {/* SETUP (shown inside Docs page) */}
+        {route === 'docs' && (
         <section id="setup" className="section">
           <div className="container">
             <div className="section-header">
@@ -1122,6 +1186,7 @@ jobs:
             </div>
           </div>
         </section>
+        )}
       </main>
 
       <footer className="container footer">
