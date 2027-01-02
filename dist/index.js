@@ -27441,6 +27441,68 @@ function shade(g, cx, cy, rx, ry, mask) {
     }
   }
 }
+function scaleGridForStage(src, stage) {
+  if (stage === "adult") return src;
+  const factor = stage === "baby" ? 0.72 : 0.86;
+  let minY = GRID_SIZE;
+  let maxY = -1;
+  let minX = GRID_SIZE;
+  let maxX = -1;
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (src[y][x]) {
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+      }
+    }
+  }
+  if (maxY < 0) return src;
+  const anchorX = (minX + maxX) / 2;
+  const anchorY = maxY;
+  const out = empty();
+  for (let y = 0; y < GRID_SIZE; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      const sy = Math.round(anchorY - (anchorY - y) / factor);
+      const sx = Math.round(anchorX + (x - anchorX) / factor);
+      if (sx >= 0 && sx < GRID_SIZE && sy >= 0 && sy < GRID_SIZE) {
+        out[y][x] = src[sy][sx];
+      }
+    }
+  }
+  return out;
+}
+function findCrownAnchor(g) {
+  let topY = -1;
+  for (let y = 0; y < GRID_SIZE; y++) {
+    if (g[y].some(Boolean)) {
+      topY = y;
+      break;
+    }
+  }
+  if (topY < 0) return { topY: 4, crownCx: 16 };
+  let sumX = 0;
+  let count = 0;
+  const endY = Math.min(GRID_SIZE - 1, topY + 4);
+  for (let y = topY; y <= endY; y++) {
+    for (let x = 0; x < GRID_SIZE; x++) {
+      if (g[y][x]) {
+        sumX += x;
+        count++;
+      }
+    }
+  }
+  const crownCx = count > 0 ? Math.round(sumX / count) : 16;
+  return { topY, crownCx };
+}
+function stampAccessoryOnCrown(g, accessory, topY, crownCx) {
+  const a = ACCESSORIES[accessory];
+  const w = a.rows[0]?.length ?? 0;
+  const x0 = Math.max(0, Math.min(GRID_SIZE - w, Math.round(crownCx - w / 2)));
+  const y0 = Math.max(0, topY + a.dy + 1);
+  stamp(g, a.rows, x0, y0);
+}
 function buildGrid({ species, stage, mood, accessory = "none" }) {
   const sp = SPECIES[species];
   const g = empty();
@@ -27478,14 +27540,13 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
         }
       }
     }
-    const exactTopY = exact.rows.findIndex((row) => /[^.]/.test(row));
-    const topY2 = exactTopY >= 0 ? exactTopY : 2;
+    const scaled = scaleGridForStage(g, stage);
+    const { topY: topY2, crownCx } = findCrownAnchor(scaled);
     if (accessory !== "none") {
-      const a = ACCESSORIES[accessory];
-      stamp(g, a.rows, a.dx, Math.max(0, topY2 + a.dy));
+      stampAccessoryOnCrown(scaled, accessory, topY2, crownCx);
     }
-    applyCustomMoodOverlay(g, mood);
-    return { grid: g, topY: topY2 };
+    applyCustomMoodOverlay(scaled, mood);
+    return { grid: scaled, topY: topY2 };
   }
   const custom = CUSTOM_SPRITES_32[species];
   if (custom && custom.length === GRID_SIZE) {
@@ -27496,14 +27557,13 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
         if (ch && ch !== ".") g[y][x] = ch;
       }
     }
-    const customTopY = custom.findIndex((row) => /[^.]/.test(row));
-    const topY2 = customTopY >= 0 ? customTopY : 4;
+    const scaled = scaleGridForStage(g, stage);
+    const { topY: topY2, crownCx } = findCrownAnchor(scaled);
     if (accessory !== "none") {
-      const a = ACCESSORIES[accessory];
-      stamp(g, a.rows, a.dx, Math.max(0, topY2 + a.dy));
+      stampAccessoryOnCrown(scaled, accessory, topY2, crownCx);
     }
-    applyCustomMoodOverlay(g, mood);
-    return { grid: g, topY: topY2 };
+    applyCustomMoodOverlay(scaled, mood);
+    return { grid: scaled, topY: topY2 };
   }
   const { rx, ry, cy: cy0 } = DIMS[stage];
   const cy = ghost ? cy0 - 1 : cy0;
