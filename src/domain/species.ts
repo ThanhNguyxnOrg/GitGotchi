@@ -50,6 +50,27 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   Astro: 'astro',
   OCaml: 'ocaml',
   Erlang: 'erlang',
+  // Wave 7 — docs, config, build, scientific & functional
+  Markdown: 'bookworm',
+  MDX: 'bookworm',
+  TeX: 'bookworm',
+  YAML: 'jay',
+  JSON: 'jay',
+  TOML: 'jay',
+  Makefile: 'anvil',
+  CMake: 'anvil',
+  Ninja: 'anvil',
+  MATLAB: 'lynx',
+  Octave: 'lynx',
+  Scala: 'scala',
+  'F#': 'scala',
+  SCSS: 'peacock',
+  Sass: 'peacock',
+  Less: 'peacock',
+  Prisma: 'prism',
+  'Protocol Buffer': 'prism',
+  Crystal: 'crystal',
+  Odin: 'crystal',
 }
 
 export type SpeciesUnlockContext = {

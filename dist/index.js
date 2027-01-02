@@ -24889,7 +24889,28 @@ var LANGUAGE_TO_SPECIES = {
   "Jupyter Notebook": "jupyter",
   Astro: "astro",
   OCaml: "ocaml",
-  Erlang: "erlang"
+  Erlang: "erlang",
+  // Wave 7 — docs, config, build, scientific & functional
+  Markdown: "bookworm",
+  MDX: "bookworm",
+  TeX: "bookworm",
+  YAML: "jay",
+  JSON: "jay",
+  TOML: "jay",
+  Makefile: "anvil",
+  CMake: "anvil",
+  Ninja: "anvil",
+  MATLAB: "lynx",
+  Octave: "lynx",
+  Scala: "scala",
+  "F#": "scala",
+  SCSS: "peacock",
+  Sass: "peacock",
+  Less: "peacock",
+  Prisma: "prism",
+  "Protocol Buffer": "prism",
+  Crystal: "crystal",
+  Odin: "crystal"
 };
 function resolveSpecies(ctx) {
   if (ctx.totalCommits >= 5e3) return "dragon";
@@ -27715,6 +27736,306 @@ var WAVE6_SPRITES_32 = {
   }
 };
 
+// src/sprites/wave7-exact.ts
+var WAVE7_SPRITES_32 = {
+  bookworm: {
+    palette: { a: "#3d3e21", b: "#3e4c25", c: "#c5d185", d: "#acc361", e: "#a8c35e", f: "#acc562", g: "#79a848", h: "#a7c65e", i: "#a6c35d", j: "#f0e2bb", k: "#a2c05e", l: "#d7bc91", m: "#6c9343", n: "#b59865", o: "#5d4d30", p: "#92634a", q: "#cab364", r: "#ead592" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "........abaaa...................",
+      "......acdedffga.................",
+      ".....chcdeeihefb................",
+      "....aeeieeheiffg................",
+      "....aaieehhaahehb...............",
+      "....jeaeekljffhema..............",
+      "..anfoeaabcahfaag...............",
+      "..a.fahkeaoapfaig...............",
+      "...oqkgheeadlaehg...............",
+      "...bqfdefbffqqhgg...............",
+      "....keefffihhihgb...............",
+      ".....gheehihiggo................",
+      ".pnjnjmgnnggggmg................",
+      ".prnjpnjppppqkgg................",
+      "..jjpnjpjjjprhfm................",
+      ".jbjjjnjjjrpbikg.jbbbo..........",
+      ".bkajppjjjkdifgbbkccfkga........",
+      "..bljpjjjlgggagbgdkiedmcb..a....",
+      "...llpjlllllgggbgheheikhhbfeb...",
+      "....pllplllleegmgiemiikkemhea...",
+      ".....plpppqqregemiemkkgkemegb...",
+      ".....rqqrrrrreiemiimqqmghmgg....",
+      ".....brrrrrrqrhemigpqqqqggqapj..",
+      "......rnnnnrrrrggkqbboqqqppjjjp.",
+      "......aqrrrrrrqqqqa..jpjjjppllp.",
+      ".......bqqqqqqqqqb...ppjjloop...",
+      "..........aaaaab.....ppllp.pp...",
+      "......................pp........",
+      "................................"
+    ]
+  },
+  jay: {
+    palette: { a: "#b5c0c8", b: "#303c4d", c: "#212a3b", d: "#222e40", e: "#4a5d72", f: "#1f222c", g: "#888b8b", h: "#37485d", i: "#3d5167", j: "#3d4e64", k: "#3a4f66", l: "#3b4f67", m: "#283040", n: "#c9c8bd", o: "#ecf3f4", p: "#ebf0f1", q: "#ebf1f2", r: "#e9eceb" },
+    rows: [
+      "................................",
+      ".............a..................",
+      ".............bc.................",
+      "............dec.................",
+      "........fffghdfa................",
+      ".......cgggibiia................",
+      ".....ehejklkibmn................",
+      "....cekklkklkllc................",
+      "....bjkkkkieilldn...............",
+      "...fopkkk.qqoailc...............",
+      "...aaajilraf.qllbg..............",
+      "...adcnfjqcdcriibg..............",
+      "...oinnnbpgmaqqjlm..............",
+      "..cpqcggmopqpppekm......c.cf....",
+      "..moppmmppqqporkbbc....chdgf....",
+      "...fqpqqpqpqqilkliib..dgekmgc...",
+      "...bh.ppqqpgihklilkjd.edkjiic...",
+      "..copqqpqppprmlklhlibdijdibf....",
+      "..coqpppppqqqdllllbjacbdjbm.....",
+      "..cop.appappqdilbiieiicb........",
+      "..dappappppqpabiignackmf........",
+      "...jpppoqppqqoambbijcicc........",
+      "...cbpqqqppqqqahdbiiiddm........",
+      ".....garaqqqqaaaggagdcdc........",
+      ".....hgaaaaaaaaaaggd............",
+      "......ncbaaaaaaabbn.............",
+      "........cfdcmdmdd...............",
+      "......ffgfr..rfmr...............",
+      ".....gdnccc.dnnggg..............",
+      ".....ccf...gnmnfcg..............",
+      ".............a..................",
+      "................................"
+    ]
+  },
+  anvil: {
+    palette: { a: "#2e353f", b: "#b3bfc6", c: "#7f8991", d: "#606c78", e: "#282c35", f: "#24303a", g: "#616d79", h: "#5d6770", i: "#606f7a", j: "#5e6c79", k: "#5d6b78", l: "#4e5a65", m: "#202933", n: "#5f6d7a", o: "#464f5c", p: "#394b55", q: "#6cabb7", r: "#5f6d78" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "..........abbbccccccda..........",
+      "........eacccccccccccccefffffea.",
+      ".dbcccccbbghidhhhhhhjkacgcbbbhl.",
+      ".mnkbbbcbcbicgjkjjnnjofiokcdika.",
+      "..oijjjoicnknjkkjjjknnanlknio...",
+      "...oknkoicjiphnkkkkfhnfiojooa...",
+      "....ooooickqbqknjjqqqjfiooa.....",
+      "......oolcnmqmnrnimqmifob.......",
+      "........ohijnnjffjijikfa..eb....",
+      ".........ognnnnnnnnjnna...ac....",
+      ".........aefeeeeeemfee.....ccm..",
+      ".........iaooooooooooaa.m.cemc..",
+      "......aio.bllnkkkkiiobboace.....",
+      "......bef..cjjnjkikki...eai.....",
+      "......fe.oejdmlkkkmnjfa.he......",
+      ".........ccccoknjjobcca.........",
+      "........flrbhoeeeeocbdlf........",
+      "........ehhhh......chhha........",
+      "................................"
+    ]
+  },
+  lynx: {
+    palette: { a: "#3b2824", b: "#34221f", c: "#6c452b", d: "#3a231c", e: "#805538", f: "#d9b58b", g: "#f6e2c3", h: "#a27b5e", i: "#d1a677", j: "#f2dbba", k: "#d89f62", l: "#a16e46", m: "#f5debf", n: "#d09c5c", o: "#d39c5a", p: "#d49e5b", q: "#be8550", r: "#d69c59" },
+    rows: [
+      "................................",
+      "....a...........................",
+      "..................aa............",
+      "....ab...........bb.............",
+      "....bcb.........def.............",
+      "....ghcci.....aiciha............",
+      "....jfjkchhhhhlcffha............",
+      "....jlmclnklkcogghhb............",
+      "....ahlopcqpcooighm.............",
+      "....aeooeoeoooookhp.............",
+      ".....poiqcppcloooob.............",
+      "....aomgkpoojmfookl.............",
+      "....ici.ioom.adccpp.............",
+      "...aipiairogaajlcnpd............",
+      "....cepglkklmmrkoeqa............",
+      "...ajcofhfefkkpeejcq............",
+      "....fpmcmemmjmmmimi.............",
+      "....aiimjmmgmjmfgdaa............",
+      ".....ablhmjjildgfllkqb..........",
+      ".......fieeeiilgdlrerd..........",
+      "......aigfiiimolllneocd.........",
+      "......aommfmgkplopeoeolb........",
+      ".......pfimmfonokqppeneh........",
+      ".......bljimmppoocrrplnkb.......",
+      ".......aklifcooccccpnkocb.b.....",
+      ".......alllhaqopqicpqlkqbcca....",
+      ".......apklabopqhicopokqbqca....",
+      ".......aopl.arrodfflpllqdlf.....",
+      "......affnp.rrodlaffoklhbb......",
+      "......aehibdhqfd.deefaba........",
+      "............bbb.................",
+      "................................"
+    ]
+  },
+  scala: {
+    palette: { a: "#3d5a92", b: "#23214f", c: "#4a5c99", d: "#252856", e: "#2a2556", f: "#3f357e", g: "#2f2d5f", h: "#649ac3", i: "#385e93", j: "#303673", k: "#5b89b8", l: "#393d81", m: "#3c4b89", n: "#506aa4", o: "#585ea5", p: "#9cc6dd", q: "#38598f", r: "#402f78" },
+    rows: [
+      "................................",
+      "........a......b................",
+      "........c......d................",
+      "......efeg..ehi.................",
+      "......fgjk.higf.................",
+      ".....edglmnjfb.e................",
+      ".....dejmaijebhb................",
+      "....bkaakiilaoh.................",
+      "....bikkbbiaghpd.pa.............",
+      "....bqidgpaijoh.ckc.............",
+      "....hiijoliifhhokkc..dnjg.......",
+      "...bidiiiqilkbfngkkhlnh.........",
+      "...aiaibialefdmnjkplnhp.........",
+      "....baqd.cccjjfekbmknmq...p.....",
+      ".........clcjaokknjkhpa..p......",
+      "........ekklijedejkhi..pphp.....",
+      ".......bhhhajmfdalhpp.phlic.....",
+      "......ehccjiqqlohmp....ig..e....",
+      ".....ghhhjacfjoccpa...dl.epb....",
+      ".....hccoailf.........ba...p....",
+      "....dphhjiafcpm.pp...ppkb.......",
+      "....chhnqlfpeelllmg...haa.......",
+      "...ehakmqqfgdjjaqqme...bqe......",
+      "...ehhhjambjjjjffiijb..jif......",
+      "...enhhlqifgjgomeikje..naf......",
+      "...gnhhkqalgem..biqlfekmmc......",
+      "....mkhorjfljedmiqiljjmlrb......",
+      ".....llooliqiqiiqqlmjjjff.......",
+      ".....eooooqqaaqqllfdgjlb........",
+      ".......coooorfrffoeeee..........",
+      "........bbooooobe...............",
+      "................................"
+    ]
+  },
+  peacock: {
+    palette: { a: "#29295c", b: "#2d295c", c: "#18abba", d: "#5cbc75", e: "#262959", f: "#ebcd74", g: "#139693", h: "#0d519a", i: "#182f5b", j: "#11a9b9", k: "#263665", l: "#0a60ac", m: "#158990", n: "#a0ac67", o: "#0769a3", p: "#127ba7", q: "#369988", r: "#7d567a" },
+    rows: [
+      "................................",
+      "................................",
+      "...............aa...............",
+      "..........ba..cddc..aa..........",
+      ".........ecdcedffdecdce.........",
+      ".........ccfgedhhdigfcc.........",
+      "......cjkcdlfgmccggfldcajc......",
+      ".....adfdimldmlmmjmdlmidfda.....",
+      ".....edffildilecjagmnliffde.....",
+      "...eeednjgogcepcaaojjomjfdeae...",
+      "..bjddipgcoaecjhlaclklcgpiddjb..",
+      "..adnfqimcohiiillbrhiocmiqfnda..",
+      "..edflfgalmcjjjilffrlclagnlfde..",
+      "...emfqjlilejcbceddbfhklcqfme...",
+      "..mmmkoorrkfocpcadedlkrrooimmm..",
+      ".bgfflhlrneffcjiidqdddfrlhoffgb.",
+      ".adhldolkhdqppceabqqqhhalodlhda.",
+      "..lmmglrfiqmpjpdqdqedeefrlgmml..",
+      "..aelllrhqikcjpqddddqqdhnlllea..",
+      "..gffliabqqjjjjiebdmaqqqeklffg..",
+      ".adhldmrliijjjjcjjjabbifnodlhda.",
+      ".rmnnghhncejjjjcjjccaddrrlgnnmr.",
+      "...eaeallpejjjjcjccppaaaababa...",
+      "...mdldmopajcjceccpcrllmlmfme...",
+      "...igqoiffbppppppirrreiloqfmg...",
+      "....eee....appppppbab..bamgge...",
+      "............ppabpp..............",
+      "............en..eb..............",
+      "............bfffba..............",
+      "...........ffaafff..............",
+      "................a...............",
+      "................................"
+    ]
+  },
+  prism: {
+    palette: { a: "#341e62", b: "#552068", c: "#d4edfa", d: "#4a3274", e: "#d1a9e5", f: "#82e9f8", g: "#895aca", h: "#cb81d9", i: "#0bd3fb", j: "#5b88de", k: "#a13ab8", l: "#dd2bab", m: "#c55bc1", n: "#1fc8f4", o: "#7c4ac4", p: "#0ed3fc", q: "#5358af", r: "#4ee3fb" },
+    rows: [
+      "................................",
+      "...............a................",
+      "..............bcd...............",
+      ".............befgd..............",
+      "............bhcfcgb.e...........",
+      "...........bhefffggbc...........",
+      "..........bheefffcggc...........",
+      ".........bhehcffffggeb..........",
+      "........bhhheffffijklma.........",
+      "........blehcfffnnfmhoa.........",
+      "........bllmcffiiijgood....d....",
+      "...ed...bllmffipppiqooa.ahcfa...",
+      "..acggd.bllmririipiqooaehhffh...",
+      "..hcfggjbllkppiipiiqogagmffghc..",
+      ".cehffgobllbapiipicaggaofffgga..",
+      ".dhmfffobllaaiiipiaaggdjprccea..",
+      ".aeccrpoblmmnpdpapnhhgbjppflm...",
+      ".ellfppjbllmppnjniimmgajpiklb...",
+      "..bllipjbllmpppppijgggbjiflm....",
+      "..emlfijbllgppppijjggkbjpglb....",
+      "...bllpjblmgippijjhgkkbjfkh.....",
+      "...chlfjbmkgpppjjhhgklbjqoo.....",
+      "....agkjbmmffijjhhccmlbrooa.....",
+      "...echgfdfqojfffcchoohahog......",
+      "...e.agjoajjjoooklkooahoea......",
+      ".....cgghoajjfookhooagooa.......",
+      "......caghoajjoklkodooac........",
+      "........cad.ajelhoa.cc..........",
+      ".............djkod..............",
+      "..............aha...............",
+      "...............a................",
+      "................................"
+    ]
+  },
+  crystal: {
+    palette: { a: "#f7fdfe", b: "#40516e", c: "#4f758c", d: "#e5fcf9", e: "#bff2e9", f: "#d8f0f4", g: "#a6e2e0", h: "#92c7da", i: "#86a2c5", j: "#3a3c5d", k: "#8bb0cd", l: "#b5ebe2", m: "#aae8df", n: "#b0d5e3", o: "#b2e2e7", p: "#d8faf5", q: "#b7bfde", r: "#d9f8f3" },
+    rows: [
+      "................................",
+      "....ab...........cd.............",
+      "....ef..........cgh.............",
+      "...cibej.......agkib............",
+      "...chklh......aecihb............",
+      "...bhdlhkcbbbamcihhb............",
+      "...bhnciaeogcmmnphhb............",
+      "...bina.algellknpioj............",
+      "....ib.aaeelllmhnio.............",
+      "....clmlepglmmlmgmq.............",
+      "....pmmpooolmmmmmkj......ccaao..",
+      "....kjjgoombjjhmnkj....cearpc...",
+      "...clobgmmmfjhgmmhq...craapn....",
+      "..codpcheegiicdrmmmg..fadp.n....",
+      "...iarneeerrrdadrhi..cfappfn.d..",
+      "...bprpjrrrrrrrrpqq..andppeq....",
+      "....brrcffprrrpnnj...rgerge.b...",
+      "......brrrrrnnicj....onfmon.qb..",
+      "......jnkknnkkkkq....beqggpkqb..",
+      ".....chrnnnrpookq.j...eemgokqh..",
+      "......arrnrprrrmhkoj..gpmordko..",
+      "......rdraarrfgmmondf.igmohkkf..",
+      "......bdrddprimlmloonbiigokqkj..",
+      "......jrrrrngmghmhrrgqkhekqq....",
+      ".......jnfnkolmcgrdllkikkkqqj...",
+      ".......jibnbrmlbhpmgfkiihkq.....",
+      "........kkjbpmoknlggokiiiqj.....",
+      "........ghjbgoqkkkhhkq..........",
+      "........hn.jhhjcbbikkj..........",
+      ".......piq.aeqjjjeihkj..........",
+      ".......jjj.ccj...jjj............",
+      "................................"
+    ]
+  }
+};
+
 // src/sprites/core.ts
 var MOODS = [
   { id: "happy", label: "HAPPY", rule: "Commits in the last 24h" },
@@ -28080,6 +28401,71 @@ var SPECIES = {
     features: ["round", "tail"],
     pal: { ...base, o: "#4A0016", d: "#800426", b: "#A90533", l: "#FF99B3", a: "#D62857", A: "#4A0016" }
   },
+  // --- Wave 7: docs, config, build, scientific & functional ---
+  bookworm: {
+    id: "bookworm",
+    name: "BOOKWORM",
+    lang: "Markdown / MDX / TeX",
+    rarity: "common",
+    features: ["round"],
+    pal: { ...base, o: "#25381A", d: "#4D7C2E", b: "#7CB342", l: "#E6F4D7", a: "#D7B98E", A: "#795548" }
+  },
+  jay: {
+    id: "jay",
+    name: "JAYBIRD",
+    lang: "YAML / JSON / TOML",
+    rarity: "common",
+    features: ["wings", "tail"],
+    pal: { ...base, o: "#1E293B", d: "#334155", b: "#475569", l: "#F1F5F9", a: "#F59E0B", A: "#B45309" }
+  },
+  anvil: {
+    id: "anvil",
+    name: "ANVIL",
+    lang: "Makefile / CMake",
+    rarity: "common",
+    features: ["antenna"],
+    pal: { ...base, o: "#1E293B", d: "#475569", b: "#64748B", l: "#CBD5E1", a: "#38BDF8", A: "#0284C7" }
+  },
+  lynx: {
+    id: "lynx",
+    name: "LYNX",
+    lang: "MATLAB / Octave",
+    rarity: "common",
+    features: ["cat", "tail"],
+    pal: { ...base, o: "#3E2723", d: "#A16207", b: "#D97706", l: "#FEF3C7", a: "#F59E0B", A: "#78350F" }
+  },
+  scala: {
+    id: "scala",
+    name: "WYRMLET",
+    lang: "Scala / F#",
+    rarity: "common",
+    features: ["wings", "tail"],
+    pal: { ...base, o: "#1E1B4B", d: "#312E81", b: "#3B82F6", l: "#BAE6FD", a: "#60A5FA", A: "#1D4ED8" }
+  },
+  peacock: {
+    id: "peacock",
+    name: "PEACOCK",
+    lang: "SCSS / Sass / Less",
+    rarity: "common",
+    features: ["wings", "tail"],
+    pal: { ...base, o: "#0F172A", d: "#0D9488", b: "#06B6D4", l: "#CCFBF1", a: "#FACC15", A: "#EC4899" }
+  },
+  prism: {
+    id: "prism",
+    name: "PRISM",
+    lang: "Prisma / Protobuf",
+    rarity: "common",
+    features: ["horn"],
+    pal: { ...base, o: "#2E1065", d: "#9333EA", b: "#22D3EE", l: "#F5D0FE", a: "#F472B6", A: "#6D28D9" }
+  },
+  crystal: {
+    id: "crystal",
+    name: "FROSTFOX",
+    lang: "Crystal / Odin",
+    rarity: "common",
+    features: ["cat", "tail"],
+    pal: { ...base, o: "#1E293B", d: "#38BDF8", b: "#99F6E4", l: "#F0FDFA", a: "#E0F2FE", A: "#818CF8" }
+  },
   // --- Special / Easter Egg / Legendary / Mythical ---
   unicorn: {
     id: "unicorn",
@@ -28367,7 +28753,7 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
     else stamp(g, ["e..e", "e..e"], 14, 18);
     return { grid: g, topY: 11 };
   }
-  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species];
+  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species];
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y];
@@ -28720,7 +29106,9 @@ var FLYERS = /* @__PURE__ */ new Set([
   "astro",
   "void_spirit",
   "celestial",
-  "gleam"
+  "gleam",
+  "jay",
+  "scala"
 ]);
 var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus"]);
 function renderPetArt(species, stage, mood, accessory, theme, x, y, s, animate) {

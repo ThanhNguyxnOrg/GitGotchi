@@ -7,6 +7,7 @@ import { WAVE3B_SPRITES_32 } from './wave3b-exact'
 import { WAVE4_SPRITES_32 } from './wave4-exact'
 import { WAVE5_SPRITES_32 } from './wave5-exact'
 import { WAVE6_SPRITES_32 } from './wave6-exact'
+import { WAVE7_SPRITES_32 } from './wave7-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -60,6 +61,14 @@ export type SpeciesId =
   | 'astro'
   | 'ocaml'
   | 'erlang'
+  | 'bookworm'
+  | 'jay'
+  | 'anvil'
+  | 'lynx'
+  | 'scala'
+  | 'peacock'
+  | 'prism'
+  | 'crystal'
   // Special / Easter Egg / Legendary / Mythical
   | 'unicorn'
   | 'dragon'
@@ -464,6 +473,71 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['round', 'tail'],
     pal: { ...base, o: '#4A0016', d: '#800426', b: '#A90533', l: '#FF99B3', a: '#D62857', A: '#4A0016' },
   },
+  // --- Wave 7: docs, config, build, scientific & functional ---
+  bookworm: {
+    id: 'bookworm',
+    name: 'BOOKWORM',
+    lang: 'Markdown / MDX / TeX',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#25381A', d: '#4D7C2E', b: '#7CB342', l: '#E6F4D7', a: '#D7B98E', A: '#795548' },
+  },
+  jay: {
+    id: 'jay',
+    name: 'JAYBIRD',
+    lang: 'YAML / JSON / TOML',
+    rarity: 'common',
+    features: ['wings', 'tail'],
+    pal: { ...base, o: '#1E293B', d: '#334155', b: '#475569', l: '#F1F5F9', a: '#F59E0B', A: '#B45309' },
+  },
+  anvil: {
+    id: 'anvil',
+    name: 'ANVIL',
+    lang: 'Makefile / CMake',
+    rarity: 'common',
+    features: ['antenna'],
+    pal: { ...base, o: '#1E293B', d: '#475569', b: '#64748B', l: '#CBD5E1', a: '#38BDF8', A: '#0284C7' },
+  },
+  lynx: {
+    id: 'lynx',
+    name: 'LYNX',
+    lang: 'MATLAB / Octave',
+    rarity: 'common',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#3E2723', d: '#A16207', b: '#D97706', l: '#FEF3C7', a: '#F59E0B', A: '#78350F' },
+  },
+  scala: {
+    id: 'scala',
+    name: 'WYRMLET',
+    lang: 'Scala / F#',
+    rarity: 'common',
+    features: ['wings', 'tail'],
+    pal: { ...base, o: '#1E1B4B', d: '#312E81', b: '#3B82F6', l: '#BAE6FD', a: '#60A5FA', A: '#1D4ED8' },
+  },
+  peacock: {
+    id: 'peacock',
+    name: 'PEACOCK',
+    lang: 'SCSS / Sass / Less',
+    rarity: 'common',
+    features: ['wings', 'tail'],
+    pal: { ...base, o: '#0F172A', d: '#0D9488', b: '#06B6D4', l: '#CCFBF1', a: '#FACC15', A: '#EC4899' },
+  },
+  prism: {
+    id: 'prism',
+    name: 'PRISM',
+    lang: 'Prisma / Protobuf',
+    rarity: 'common',
+    features: ['horn'],
+    pal: { ...base, o: '#2E1065', d: '#9333EA', b: '#22D3EE', l: '#F5D0FE', a: '#F472B6', A: '#6D28D9' },
+  },
+  crystal: {
+    id: 'crystal',
+    name: 'FROSTFOX',
+    lang: 'Crystal / Odin',
+    rarity: 'common',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#1E293B', d: '#38BDF8', b: '#99F6E4', l: '#F0FDFA', a: '#E0F2FE', A: '#818CF8' },
+  },
   // --- Special / Easter Egg / Legendary / Mythical ---
   unicorn: {
     id: 'unicorn',
@@ -791,7 +865,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE3B_SPRITES_32[species] ??
     WAVE4_SPRITES_32[species] ??
     WAVE5_SPRITES_32[species] ??
-    WAVE6_SPRITES_32[species]
+    WAVE6_SPRITES_32[species] ??
+    WAVE7_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]

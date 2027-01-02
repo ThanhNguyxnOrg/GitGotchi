@@ -5,7 +5,7 @@
 GitGotchi automatically detects your pet from your GitHub activity. There is no manual species override in the Action.
 
 - **Interactive site:** https://thanhnguyxnorg.github.io/GitGotchi/
-- **Visual gallery (54 species):** [../GALLERY.md](../GALLERY.md)
+- **Visual gallery (62 species):** [../GALLERY.md](../GALLERY.md)
 
 ---
 
