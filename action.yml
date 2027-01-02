@@ -3,7 +3,7 @@ description: "Generates a living 32x32 pixel-art virtual pet SVG based on your G
 author: "RealThanhNguyxn"
 inputs:
   github_token:
-    description: "GitHub Token to fetch user activity (use ${{ secrets.GITHUB_TOKEN }})"
+    description: "GitHub Token to fetch user activity (pass the GITHUB_TOKEN secret)"
     required: true
   username:
     description: "GitHub Username to track"
