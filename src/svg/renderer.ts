@@ -268,6 +268,225 @@ function renderScenery(theme: Theme, x: number, y: number, w: number, h: number,
   return `<g><rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}" opacity="0.55"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="${t.ground}"/></g>`
 }
 
+type FestivalSkin = {
+  sky: string
+  ground: string
+  groundTop: string
+  border: string
+  label: string
+  renderScene: (x: number, y: number, w: number, h: number, floorY: number, mono: boolean, muted: string) => string
+}
+
+const p = (x: number, y: number, dx: number, dy: number, pw: number, ph: number, fill: string, mono: boolean, muted: string) =>
+  `<rect x="${x + dx}" y="${y + dy}" width="${pw}" height="${ph}" fill="${mono ? muted : fill}"/>`
+
+const FESTIVAL_SKINS: Record<FestivalId, FestivalSkin> = {
+  christmas: {
+    sky: '#0E243C',
+    ground: '#E2E8F0',
+    groundTop: '#FFFFFF',
+    border: '#DC2626',
+    label: 'CHRISTMAS',
+    renderScene: (x, y, w, _h, floorY, m, mt) =>
+      // Top fairy light garland
+      `<rect x="${x}" y="${y + 3}" width="${w}" height="2" fill="${m ? mt : '#14532D'}"/>` +
+      [8, 26, 44, 62, 80, 98].map((lx, i) =>
+        p(x, y, lx, 5, 5, 5, ['#EF4444', '#FACC15', '#22C55E', '#38BDF8'][i % 4], m, mt) +
+        p(x, y, lx + 1, 6, 2, 2, '#FFFFFF', m, mt)
+      ).join('') +
+      // Snow drifts on floor
+      p(x, floorY, 0, -5, 28, 5, '#F8FAFC', m, mt) +
+      p(x, floorY, 6, -8, 16, 3, '#FFFFFF', m, mt) +
+      p(x, floorY, 82, -4, 34, 4, '#F1F5F9', m, mt) +
+      // Layered pine tree with star & ornaments on right
+      p(x, floorY, 96, -12, 6, 12, '#78350F', m, mt) +
+      p(x, floorY, 84, -22, 30, 12, '#14532D', m, mt) +
+      p(x, floorY, 87, -34, 24, 14, '#15803D', m, mt) +
+      p(x, floorY, 90, -44, 18, 12, '#16A34A', m, mt) +
+      p(x, floorY, 94, -52, 10, 10, '#22C55E', m, mt) +
+      p(x, floorY, 96, -58, 6, 6, '#FACC15', m, mt) +
+      p(x, floorY, 91, -28, 4, 4, '#EF4444', m, mt) +
+      p(x, floorY, 103, -20, 4, 4, '#38BDF8', m, mt) +
+      p(x, floorY, 98, -38, 4, 4, '#FDE047', m, mt) +
+      p(x, floorY, 93, -18, 4, 4, '#F472B6', m, mt),
+  },
+  lunar_new_year: {
+    sky: '#3B0A10',
+    ground: '#7F1D1D',
+    groundTop: '#FACC15',
+    border: '#F59E0B',
+    label: 'TET',
+    renderScene: (x, y, _w, _h, floorY, m, mt) =>
+      // Twin large hanging red & gold lanterns with tassels
+      p(x, y, 11, 0, 2, 8, '#FACC15', m, mt) +
+      p(x, y, 5, 8, 14, 16, '#DC2626', m, mt) +
+      p(x, y, 7, 10, 10, 12, '#EF4444', m, mt) +
+      p(x, y, 7, 7, 10, 3, '#FACC15', m, mt) +
+      p(x, y, 7, 24, 10, 3, '#FACC15', m, mt) +
+      p(x, y, 10, 27, 4, 7, '#F59E0B', m, mt) +
+      p(x, y, 101, 0, 2, 8, '#FACC15', m, mt) +
+      p(x, y, 95, 8, 14, 16, '#DC2626', m, mt) +
+      p(x, y, 97, 10, 10, 12, '#EF4444', m, mt) +
+      p(x, y, 97, 7, 10, 3, '#FACC15', m, mt) +
+      p(x, y, 97, 24, 10, 3, '#FACC15', m, mt) +
+      p(x, y, 100, 27, 4, 7, '#F59E0B', m, mt) +
+      // Gold coin sparkles & apricot blossoms
+      p(x, y, 36, 12, 4, 4, '#FDE047', m, mt) +
+      p(x, y, 78, 16, 4, 4, '#FDE047', m, mt) +
+      p(x, floorY, 92, -6, 6, 6, '#FACC15', m, mt) +
+      p(x, floorY, 94, -4, 2, 2, '#7F1D1D', m, mt) +
+      p(x, floorY, 100, -10, 6, 6, '#FDE047', m, mt) +
+      p(x, floorY, 102, -8, 2, 2, '#7F1D1D', m, mt),
+  },
+  halloween: {
+    sky: '#1E0F35',
+    ground: '#110B1F',
+    groundTop: '#EA580C',
+    border: '#F97316',
+    label: 'HALLOWEEN',
+    renderScene: (x, y, _w, _h, floorY, m, mt) =>
+      // Large pale moon + bat silhouettes
+      p(x, y, 80, 10, 22, 22, '#FEF08A', m, mt) +
+      p(x, y, 84, 6, 14, 30, '#FEF08A', m, mt) +
+      p(x, y, 76, 14, 30, 14, '#FDE047', m, mt) +
+      p(x, y, 12, 16, 14, 3, '#0F0A1A', m, mt) + p(x, y, 17, 13, 4, 6, '#0F0A1A', m, mt) +
+      p(x, y, 36, 26, 10, 2, '#0F0A1A', m, mt) + p(x, y, 40, 24, 2, 4, '#0F0A1A', m, mt) +
+      // Glowing jack-o'-lantern pumpkin on right
+      p(x, floorY, 95, -24, 4, 5, '#166534', m, mt) +
+      p(x, floorY, 85, -19, 24, 19, '#EA580C', m, mt) +
+      p(x, floorY, 82, -16, 30, 13, '#F97316', m, mt) +
+      p(x, floorY, 87, -14, 5, 5, '#FEF08A', m, mt) +
+      p(x, floorY, 101, -14, 5, 5, '#FEF08A', m, mt) +
+      p(x, floorY, 88, -6, 18, 3, '#FDE047', m, mt) +
+      p(x, floorY, 92, -6, 3, 2, '#EA580C', m, mt) +
+      p(x, floorY, 99, -6, 3, 2, '#EA580C', m, mt),
+  },
+  valentine: {
+    sky: '#3D0E26',
+    ground: '#5C1637',
+    groundTop: '#F472B6',
+    border: '#EC4899',
+    label: 'VALENTINE',
+    renderScene: (x, y, _w, _h, _floorY, m, mt) =>
+      // Large & small layered pixel hearts
+      p(x, y, 8, 12, 6, 6, '#FB7185', m, mt) + p(x, y, 18, 12, 6, 6, '#FB7185', m, mt) +
+      p(x, y, 6, 16, 20, 6, '#F43F5E', m, mt) + p(x, y, 9, 22, 14, 5, '#E11D48', m, mt) +
+      p(x, y, 13, 27, 6, 4, '#BE123C', m, mt) +
+      p(x, y, 88, 20, 5, 5, '#F9A8D4', m, mt) + p(x, y, 96, 20, 5, 5, '#F9A8D4', m, mt) +
+      p(x, y, 87, 23, 15, 5, '#EC4899', m, mt) + p(x, y, 90, 28, 9, 4, '#DB2777', m, mt) +
+      p(x, y, 93, 32, 3, 3, '#BE185D', m, mt) +
+      p(x, y, 52, 10, 4, 4, '#FBCFE8', m, mt) + p(x, y, 58, 10, 4, 4, '#FBCFE8', m, mt) +
+      p(x, y, 52, 13, 10, 4, '#F472B6', m, mt) + p(x, y, 55, 17, 4, 3, '#EC4899', m, mt),
+  },
+  mid_autumn: {
+    sky: '#0E1838',
+    ground: '#1E293B',
+    groundTop: '#F59E0B',
+    border: '#F59E0B',
+    label: 'MID AUTUMN',
+    renderScene: (x, y, _w, _h, _floorY, m, mt) =>
+      // Giant glowing harvest moon with craters
+      p(x, y, 76, 10, 28, 28, '#FDE047', m, mt) +
+      p(x, y, 82, 4, 16, 40, '#FDE047', m, mt) +
+      p(x, y, 70, 16, 40, 16, '#FACC15', m, mt) +
+      p(x, y, 82, 16, 6, 6, '#F59E0B', m, mt) +
+      p(x, y, 94, 24, 5, 5, '#F59E0B', m, mt) +
+      // Glowing paper lantern on left
+      p(x, y, 13, 0, 2, 10, '#FDE047', m, mt) +
+      p(x, y, 6, 10, 16, 18, '#EA580C', m, mt) +
+      p(x, y, 9, 13, 10, 12, '#FEF08A', m, mt) +
+      p(x, y, 11, 28, 6, 3, '#F59E0B', m, mt),
+  },
+  new_year: {
+    sky: '#091124',
+    ground: '#172554',
+    groundTop: '#FACC15',
+    border: '#FACC15',
+    label: 'NEW YEAR',
+    renderScene: (x, y, _w, _h, _floorY, m, mt) =>
+      // Big golden & cyan firework bursts
+      p(x, y, 18, 16, 4, 4, '#FFFFFF', m, mt) +
+      p(x, y, 10, 16, 4, 4, '#FDE047', m, mt) + p(x, y, 26, 16, 4, 4, '#FDE047', m, mt) +
+      p(x, y, 18, 8, 4, 4, '#FACC15', m, mt) + p(x, y, 18, 24, 4, 4, '#FACC15', m, mt) +
+      p(x, y, 11, 9, 3, 3, '#F59E0B', m, mt) + p(x, y, 26, 9, 3, 3, '#F59E0B', m, mt) +
+      p(x, y, 11, 24, 3, 3, '#F59E0B', m, mt) + p(x, y, 26, 24, 3, 3, '#F59E0B', m, mt) +
+      p(x, y, 92, 22, 4, 4, '#FFFFFF', m, mt) +
+      p(x, y, 84, 22, 4, 4, '#38BDF8', m, mt) + p(x, y, 100, 22, 4, 4, '#38BDF8', m, mt) +
+      p(x, y, 92, 14, 4, 4, '#EC4899', m, mt) + p(x, y, 92, 30, 4, 4, '#EC4899', m, mt) +
+      p(x, y, 85, 15, 3, 3, '#A855F7', m, mt) + p(x, y, 100, 15, 3, 3, '#A855F7', m, mt),
+  },
+  easter: {
+    sky: '#D8F3DC',
+    ground: '#52B788',
+    groundTop: '#74C69D',
+    border: '#40916C',
+    label: 'EASTER',
+    renderScene: (x, y, _w, _h, floorY, m, mt) =>
+      // Two painted pastel Easter eggs on the grass
+      p(x, floorY, 88, -22, 14, 6, '#F9A8D4', m, mt) +
+      p(x, floorY, 85, -16, 20, 8, '#FEF08A', m, mt) +
+      p(x, floorY, 85, -8, 20, 8, '#93C5FD', m, mt) +
+      p(x, floorY, 89, -13, 3, 3, '#EC4899', m, mt) +
+      p(x, floorY, 97, -11, 3, 3, '#A855F7', m, mt) +
+      p(x, floorY, 6, -15, 12, 4, '#C4B5FD', m, mt) +
+      p(x, floorY, 4, -11, 16, 6, '#FBCFE8', m, mt) +
+      p(x, floorY, 4, -5, 16, 5, '#6EE7B7', m, mt) +
+      p(x, y, 14, 12, 20, 6, '#FFFFFF', m, mt) + p(x, y, 18, 9, 12, 4, '#FFFFFF', m, mt),
+  },
+  star_wars: {
+    sky: '#05070E',
+    ground: '#1E293B',
+    groundTop: '#38BDF8',
+    border: '#22C55E',
+    label: 'MAY 4TH',
+    renderScene: (x, y, _w, _h, floorY, m, mt) =>
+      // Death Star sphere & glowing twin sabers
+      p(x, y, 80, 10, 26, 26, '#64748B', m, mt) +
+      p(x, y, 84, 6, 18, 34, '#64748B', m, mt) +
+      p(x, y, 76, 14, 34, 18, '#475569', m, mt) +
+      p(x, y, 76, 22, 34, 2, '#1E293B', m, mt) +
+      p(x, y, 84, 14, 8, 8, '#334155', m, mt) +
+      p(x, y, 86, 16, 4, 4, '#1E293B', m, mt) +
+      // Glowing green saber on left
+      p(x, floorY, 8, -42, 4, 32, '#22C55E', m, mt) +
+      p(x, floorY, 9, -40, 2, 28, '#BBF7D0', m, mt) +
+      p(x, floorY, 7, -10, 6, 10, '#CBD5E1', m, mt),
+  },
+  programmer_day: {
+    sky: '#051A0D',
+    ground: '#052E16',
+    groundTop: '#22C55E',
+    border: '#22C55E',
+    label: 'DEV DAY',
+    renderScene: (x, y, _w, _h, _floorY, m, mt) =>
+      // Crisp green matrix binary columns
+      [8, 22, 86, 100].map((cx, ci) =>
+        [0, 14, 28, 42].map((ry, ri) => {
+          const isOne = (cx + ry + ci + ri) % 2 === 0
+          return isOne
+            ? p(x, y, cx + 2, 6 + ry, 3, 10, ri === 3 ? '#BBF7D0' : '#22C55E', m, mt)
+            : p(x, y, cx, 6 + ry, 7, 10, ri === 2 ? '#4ADE80' : '#15803D', m, mt) +
+              p(x, y, cx + 2, 8 + ry, 3, 6, '#051A0D', m, mt)
+        }).join('')
+      ).join(''),
+  },
+  pi_day: {
+    sky: '#132238',
+    ground: '#1E293B',
+    groundTop: '#818CF8',
+    border: '#818CF8',
+    label: 'PI DAY',
+    renderScene: (x, y, _w, _h, _floorY, m, mt) =>
+      // Large chalk-white π glyph + subtle chalkboard lines
+      p(x, y, 76, 12, 30, 5, '#E0E7FF', m, mt) +
+      p(x, y, 81, 17, 6, 22, '#C7D2FE', m, mt) +
+      p(x, y, 95, 17, 6, 18, '#C7D2FE', m, mt) +
+      p(x, y, 100, 34, 6, 5, '#A5B4FC', m, mt) +
+      p(x, y, 10, 14, 18, 2, '#334155', m, mt) +
+      p(x, y, 10, 22, 12, 2, '#334155', m, mt),
+  },
+}
+
 function renderFestivalOverlay(
   festival: FestivalId | 'none' | undefined,
   theme: Theme,
@@ -278,101 +497,10 @@ function renderFestivalOverlay(
   floorY: number,
 ): string {
   if (!festival || festival === 'none') return ''
-  const mono = theme.lcd
-  const t = theme.tokens
-  const tint = (color: string, op: number) =>
-    mono ? '' : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" opacity="${op}"/>`
-  const px = (dx: number, dy: number, pw: number, ph: number, fill: string) =>
-    `<rect x="${x + dx}" y="${y + dy}" width="${pw}" height="${ph}" fill="${mono ? t.textMuted : fill}"/>`
-
-  switch (festival) {
-    case 'new_year':
-      return (
-        tint('#1E293B', 0.14) +
-        // Gold & cyan firework bursts
-        px(16, 12, 3, 3, '#FDE047') + px(12, 12, 2, 2, '#F59E0B') + px(21, 12, 2, 2, '#F59E0B') +
-        px(16, 8, 2, 2, '#FEF08A') + px(16, 17, 2, 2, '#FEF08A') +
-        px(94, 18, 3, 3, '#38BDF8') + px(90, 18, 2, 2, '#0EA5E9') + px(99, 18, 2, 2, '#0EA5E9') +
-        px(94, 14, 2, 2, '#BAE6FD') + px(94, 23, 2, 2, '#BAE6FD')
-      )
-    case 'lunar_new_year':
-      return (
-        tint('#DC2626', 0.12) +
-        // Twin hanging red & gold lanterns
-        px(10, 0, 2, 6, '#FACC15') + px(6, 6, 10, 12, '#DC2626') + px(7, 8, 8, 8, '#EF4444') +
-        px(8, 5, 6, 2, '#FACC15') + px(8, 18, 6, 2, '#FACC15') + px(10, 20, 2, 5, '#FACC15') +
-        px(104, 0, 2, 6, '#FACC15') + px(100, 6, 10, 12, '#DC2626') + px(101, 8, 8, 8, '#EF4444') +
-        px(102, 5, 6, 2, '#FACC15') + px(102, 18, 6, 2, '#FACC15') + px(104, 20, 2, 5, '#FACC15')
-      )
-    case 'valentine':
-      return (
-        tint('#EC4899', 0.11) +
-        // Floating pixel hearts
-        px(12, 12, 3, 3, '#FB7185') + px(18, 12, 3, 3, '#FB7185') + px(12, 15, 9, 3, '#F43F5E') + px(15, 18, 3, 3, '#E11D48') +
-        px(92, 22, 3, 3, '#F9A8D4') + px(98, 22, 3, 3, '#F9A8D4') + px(92, 25, 9, 3, '#EC4899') + px(95, 28, 3, 3, '#DB2777')
-      )
-    case 'pi_day':
-      return (
-        tint('#4F46E5', 0.1) +
-        // Clean pixel π glyph in top-right corner
-        px(88, 10, 18, 3, '#818CF8') +
-        px(91, 13, 3, 12, '#818CF8') +
-        px(100, 13, 3, 10, '#818CF8') + px(103, 22, 3, 3, '#A5B4FC')
-      )
-    case 'easter':
-      return (
-        tint('#10B981', 0.08) +
-        // Pastel spotted egg on floor
-        px(94, floorY - floorH_egg, 8, 3, '#F9A8D4') +
-        px(92, floorY - 12, 12, 3, '#FEF08A') +
-        px(92, floorY - 9, 12, 6, '#A7F3D0') +
-        px(94, floorY - 3, 8, 3, '#C4B5FD') +
-        px(95, floorY - 8, 2, 2, '#F472B6') + px(100, floorY - 6, 2, 2, '#60A5FA')
-      )
-    case 'star_wars':
-      return (
-        tint('#0F172A', 0.18) +
-        // Twin-star moon & tiny saber glow
-        px(92, 10, 14, 14, '#64748B') + px(94, 8, 10, 18, '#64748B') +
-        px(95, 13, 4, 4, '#334155') + px(90, 17, 18, 1, '#94A3B8') +
-        px(10, floorY - 22, 2, 16, '#22C55E') + px(10, floorY - 6, 2, 6, '#CBD5E1')
-      )
-    case 'programmer_day':
-      return (
-        tint('#16A34A', 0.1) +
-        // Subtle binary "01" sparks in upper corners
-        px(8, 10, 6, 9, '#22C55E') + px(10, 12, 2, 5, '#052E16') + px(18, 10, 2, 9, '#4ADE80') +
-        px(94, 14, 2, 9, '#4ADE80') + px(100, 14, 6, 9, '#22C55E') + px(102, 16, 2, 5, '#052E16')
-      )
-    case 'mid_autumn':
-      return (
-        tint('#F59E0B', 0.1) +
-        // Golden harvest moon + glowing lantern
-        px(84, 10, 20, 20, '#FDE047') + px(88, 6, 12, 28, '#FDE047') + px(80, 14, 28, 12, '#FACC15') +
-        px(12, 0, 2, 7, '#F59E0B') + px(8, 7, 10, 10, '#F97316') + px(10, 9, 6, 6, '#FEF08A')
-      )
-    case 'halloween':
-      return (
-        tint('#7C3AED', 0.12) +
-        // Glowing jack-o'-lantern pumpkin on the floor
-        px(98, floorY - 17, 3, 3, '#166534') +
-        px(92, floorY - 14, 14, 12, '#EA580C') + px(90, floorY - 12, 18, 8, '#F97316') +
-        px(94, floorY - 10, 3, 3, '#FDE047') + px(101, floorY - 10, 3, 3, '#FDE047') +
-        px(95, floorY - 5, 8, 2, '#FDE047')
-      )
-    case 'christmas':
-      return (
-        tint('#38BDF8', 0.09) +
-        // String of holiday fairy lights across top edge
-        `<rect x="${x}" y="${y + 4}" width="${w}" height="1" fill="${mono ? t.textMuted : '#166534'}"/>` +
-        px(10, 5, 4, 4, '#EF4444') + px(28, 5, 4, 4, '#FACC15') + px(46, 5, 4, 4, '#22C55E') +
-        px(64, 5, 4, 4, '#38BDF8') + px(82, 5, 4, 4, '#EF4444') + px(100, 5, 4, 4, '#FACC15')
-      )
-    default:
-      return ''
-  }
+  const skin = FESTIVAL_SKINS[festival]
+  if (!skin) return ''
+  return skin.renderScene(x, y, w, h, floorY, Boolean(theme.lcd), theme.tokens.textMuted)
 }
-const floorH_egg = 15
 
 function renderXpBar(
   x: number,
@@ -469,17 +597,25 @@ export function renderCardBadge(p: BadgeProps): string {
       `${renderText(`BEST ${best}`, RIGHT - textWidth(`BEST ${best}`), 100, t.textMuted)}`
     : `${renderText(status, X, 78, t.textMuted)}`
 
+  const festSkin = p.festival && p.festival !== 'none' ? FESTIVAL_SKINS[p.festival] : null
+  const outerBorder = !theme.lcd && festSkin ? festSkin.border : special ? rc : t.border
+  const viewportSky = !theme.lcd && festSkin ? festSkin.sky : t.habitat
+  const viewportFloor = festSkin
+    ? `<rect x="12" y="118" width="116" height="10" fill="${theme.lcd ? t.ground : festSkin.ground}"/>` +
+      `<rect x="12" y="118" width="116" height="2" fill="${theme.lcd ? t.ground : festSkin.groundTop}"/>`
+    : renderScenery(theme, 12, 12, 116, 116, 118, 3)
+
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-label="${escapeXml(label)}">` +
     `<title>${escapeXml(`${sp.name} · ${mood.label} · LV ${level}`)}</title>` +
-    `<path d="${notched(0, 0, W, H, 2)}" fill="${special ? rc : t.border}"/>` +
+    `<path d="${notched(0, 0, W, H, 2)}" fill="${outerBorder}"/>` +
     `<path d="${notched(2, 2, W - 4, H - 4, 2)}" fill="${t.surface}"/>` +
     (special ? `<path d="${notched(4.5, 4.5, W - 9, H - 9, 2)}" fill="none" stroke="${rg}" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>` : '') +
-    `<path d="${notched(10, 10, 120, 120, 2)}" fill="${special ? rc : t.border}"/>` +
+    `<path d="${notched(10, 10, 120, 120, 2)}" fill="${outerBorder}"/>` +
     `<clipPath id="${uid}"><path d="${notched(12, 12, 116, 116, 1)}"/></clipPath>` +
     `<g clip-path="url(#${uid})">` +
-    `<rect x="12" y="12" width="116" height="116" fill="${t.habitat}"/>` +
-    renderScenery(theme, 12, 12, 116, 116, 118, 3) +
+    `<rect x="12" y="12" width="116" height="116" fill="${viewportSky}"/>` +
+    viewportFloor +
     renderFestivalOverlay(p.festival, theme, 12, 12, 116, 116, 118) +
     renderWeather(p.weather ?? 'none', theme, 22, 28, 3, animate) +
     moon +

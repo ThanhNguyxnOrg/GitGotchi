@@ -40,18 +40,18 @@ const STAGES: { id: Stage; label: string }[] = [
   { id: 'adult', label: 'Adult' },
 ]
 
-const FESTIVALS: Array<{ id: FestivalId | 'none'; label: string }> = [
-  { id: 'none', label: 'None' },
-  { id: 'new_year', label: 'New Year' },
-  { id: 'lunar_new_year', label: 'Lunar New Year (Tet)' },
-  { id: 'valentine', label: "Valentine's Day" },
-  { id: 'pi_day', label: 'Pi Day' },
-  { id: 'easter', label: 'Easter' },
-  { id: 'star_wars', label: 'May 4th' },
-  { id: 'programmer_day', label: "Programmer's Day" },
-  { id: 'mid_autumn', label: 'Mid-Autumn' },
-  { id: 'halloween', label: 'Halloween' },
-  { id: 'christmas', label: 'Christmas' },
+const FESTIVALS: Array<{ id: FestivalId | 'none'; label: string; acc: Accessory; weather: Weather }> = [
+  { id: 'none', label: 'None', acc: 'none', weather: 'stars' },
+  { id: 'new_year', label: 'New Year', acc: 'winter', weather: 'stars' },
+  { id: 'lunar_new_year', label: 'Lunar New Year (Tet)', acc: 'spring', weather: 'fireflies' },
+  { id: 'valentine', label: "Valentine's Day", acc: 'spring', weather: 'stars' },
+  { id: 'pi_day', label: 'Pi Day', acc: 'spring', weather: 'none' },
+  { id: 'easter', label: 'Easter', acc: 'spring', weather: 'none' },
+  { id: 'star_wars', label: 'May 4th', acc: 'none', weather: 'stars' },
+  { id: 'programmer_day', label: "Programmer's Day", acc: 'summer', weather: 'fireflies' },
+  { id: 'mid_autumn', label: 'Mid-Autumn', acc: 'autumn', weather: 'stars' },
+  { id: 'halloween', label: 'Halloween', acc: 'autumn', weather: 'fireflies' },
+  { id: 'christmas', label: 'Christmas', acc: 'winter', weather: 'snow' },
 ]
 
 const WEATHERS: { id: Weather; label: string }[] = [
@@ -1042,7 +1042,15 @@ jobs:
                     <select
                       className="select-input"
                       value={festival}
-                      onChange={(e) => setFestival(e.target.value as FestivalId | 'none')}
+                      onChange={(e) => {
+                        const next = e.target.value as FestivalId | 'none'
+                        setFestival(next)
+                        const meta = FESTIVALS.find((f) => f.id === next)
+                        if (meta) {
+                          setAccessory(meta.acc)
+                          setWeather(meta.weather)
+                        }
+                      }}
                     >
                       {FESTIVALS.map((f) => (
                         <option key={f.id} value={f.id}>
