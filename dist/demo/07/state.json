@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "username": "ThanhNguyxn07",
+  "bestStreak": 5,
+  "peakLevel": 31,
+  "lifetimeXp": 12530,
+  "activeLineage": "GUARDIAN",
+  "activeTitle": "SECURITY WARDEN",
+  "unlockedTitles": [
+    "SECURITY WARDEN"
+  ],
+  "detectedStack": [],
+  "unlockedSpecies": [
+    "aegis"
+  ],
+  "activeAchievements": [
+    "AEGIS",
+    "WORLDROOT",
+    "VALKYRIE",
+    "ORACLE",
+    "MIMICKING",
+    "MIMIC"
+  ],
+  "memories": [
+    {
+      "date": "2027-01-02",
+      "event": "Unlocked aegis (adult)."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned AEGIS achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned WORLDROOT achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned VALKYRIE achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned ORACLE achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned MIMICKING achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned MIMIC achievement."
+    }
+  ],
+  "lastUpdated": "2027-01-02T12:54:36.323Z"
+}

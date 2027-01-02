@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "username": "RealThanhNguyxn",
+  "bestStreak": 3,
+  "peakLevel": 492,
+  "lifetimeXp": 196980,
+  "activeLineage": "GUARDIAN",
+  "activeTitle": "OSS GUARDIAN",
+  "unlockedTitles": [
+    "OSS GUARDIAN"
+  ],
+  "detectedStack": [],
+  "unlockedSpecies": [
+    "dragon"
+  ],
+  "activeAchievements": [
+    "DRAGON",
+    "MECHA",
+    "THUNDER",
+    "WORLDROOT",
+    "VALKYRIE",
+    "ARBITER",
+    "ORACLE",
+    "MIMICKING",
+    "MIMIC"
+  ],
+  "memories": [
+    {
+      "date": "2027-01-02",
+      "event": "Unlocked dragon (adult)."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned DRAGON achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned MECHA achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned THUNDER achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned WORLDROOT achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned VALKYRIE achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned ARBITER achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned ORACLE achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned MIMICKING achievement."
+    },
+    {
+      "date": "2027-01-02",
+      "event": "Earned MIMIC achievement."
+    }
+  ],
+  "lastUpdated": "2027-01-02T12:54:31.225Z"
+}
