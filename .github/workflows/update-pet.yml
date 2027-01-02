@@ -18,7 +18,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           username: "RealThanhNguyxn"
-          timezone: "Asia/Ho_Chi_Minh"
+          timezone: "America/New_York"
           background_theme: "minimal-dark"
           show_level: "true"
           output_path: "dist/demo/real/pet.svg"
@@ -28,7 +28,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           username: "ThanhNguyxn07"
-          timezone: "Asia/Ho_Chi_Minh"
+          timezone: "America/New_York"
           background_theme: "minimal-light"
           show_level: "true"
           output_path: "dist/demo/07/pet.svg"
