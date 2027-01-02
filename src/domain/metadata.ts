@@ -84,7 +84,7 @@ export const ACTION_INPUTS: Array<{ name: string; required: boolean; def: string
   { name: 'github_token', required: true, def: '—', desc: 'GitHub token for reading activity (use secrets.GITHUB_TOKEN).' },
   { name: 'username', required: true, def: '—', desc: 'GitHub username to track.' },
   { name: 'timezone', required: false, def: 'UTC', desc: 'IANA timezone for mood & seasonal date checks.' },
-  { name: 'background_theme', required: false, def: 'minimal-light', desc: 'minimal-light, minimal-dark, cyberpunk, nature, synthwave, or lcd-retro.' },
+  { name: 'background_theme', required: false, def: 'minimal-light', desc: 'minimal-light, minimal-dark, cyberpunk, nature, synthwave, lcd-retro, aquarium, sakura, nebula, cozy-workshop, enchanted-forest, or arcade.' },
   { name: 'layout', required: false, def: 'card', desc: 'card (360×140) or compact (220×40).' },
   { name: 'show_level', required: false, def: 'true', desc: 'Show level, XP bar, and streak stats on card layout.' },
   { name: 'seasonal', required: false, def: 'true', desc: 'Enable automatic pixel holiday accessories and weather.' },

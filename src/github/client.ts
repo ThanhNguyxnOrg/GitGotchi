@@ -279,18 +279,25 @@ export async function fetchUserSnapshot(
         if (names.has('agents.md') || names.has('claude.md') || names.has('.claude') || names.has('.cursor')) {
           stackSet.add('AI-AGENT')
         }
+        if (names.has('mcp.json') || names.has('.mcp.json')) {
+          stackSet.add('MCP')
+        }
         if (names.has('dockerfile') || names.has('docker-compose.yml') || names.has('docker-compose.yaml') || names.has('compose.yml')) {
           stackSet.add('DEVOPS')
         }
         if (names.has('pubspec.yaml')) {
           stackSet.add('FLUTTER')
         }
+        if (names.has('platformio.ini') || names.has('sdkconfig') || names.has('prj.conf')) {
+          stackSet.add('EMBEDDED')
+        }
         if (
           names.has('playwright.config.ts') ||
           names.has('playwright.config.js') ||
           names.has('vitest.config.ts') ||
           names.has('jest.config.js') ||
-          names.has('pytest.ini')
+          names.has('pytest.ini') ||
+          names.has('conftest.py')
         ) {
           stackSet.add('TESTED')
         }

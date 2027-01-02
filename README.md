@@ -22,7 +22,7 @@
 - **100% auto-detected**: no manual `pet:` override — GitGotchi reads your repos (skipping forks/archived), byte-weighted languages, commits, PRs, issues, stars, and streak automatically.
 - **Lightweight Camo-safe SVGs**: horizontal run-length `<path>` encoding, built-in `5×7` bitmap font (zero external fonts, zero `<script>`), and stepped CSS/SMIL animations (`static: 'true'` supported).
 - **Two layouts**: `card` (`360×140`) for hero profile sections and `compact` (`220×40`) to sit cleanly next to `shields.io` badges.
-- **6 public themes**: `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, and `lcd-retro` (4-shade monochrome GameBoy palette that automatically inverts when your pet turns into a Ghost).
+- **12 public themes**: `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, `lcd-retro` (4-shade monochrome GameBoy palette that automatically inverts when your pet turns into a Ghost), `aquarium`, `sakura`, `nebula`, `cozy-workshop`, `enchanted-forest`, and `arcade`.
 - **Byte-weighted language detection**: ignores forks & archived repos and weights languages by actual byte count.
 - **Verified seasonal calendar**: pixel-art seasonal hats & weather with automated Vitest coverage (Tet, Mid-Autumn, Easter, Programmer's Day, Christmas, Halloween, New Year, Valentine, Pi Day, May 4th).
 - **Modular TypeScript**: clean `src/{domain,sprites,svg,github}/` architecture bundled via `esbuild` into `dist/index.js` — no `node_modules/` committed to git.

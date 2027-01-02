@@ -111,7 +111,7 @@ Every commit awards **10 XP**. Levels advance every **400 XP** (capped at 999). 
 | `github_token` | Yes | `—` | GitHub token for reading activity (use secrets.GITHUB_TOKEN). |
 | `username` | Yes | `—` | GitHub username to track. |
 | `timezone` | No | `UTC` | IANA timezone for mood & seasonal date checks. |
-| `background_theme` | No | `minimal-light` | minimal-light, minimal-dark, cyberpunk, nature, synthwave, or lcd-retro. |
+| `background_theme` | No | `minimal-light` | minimal-light, minimal-dark, cyberpunk, nature, synthwave, lcd-retro, aquarium, sakura, nebula, cozy-workshop, enchanted-forest, or arcade. |
 | `layout` | No | `card` | card (360×140) or compact (220×40). |
 | `show_level` | No | `true` | Show level, XP bar, and streak stats on card layout. |
 | `seasonal` | No | `true` | Enable automatic pixel holiday accessories and weather. |

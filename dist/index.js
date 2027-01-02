@@ -24973,26 +24973,31 @@ function resolveActiveAchievements(ctx) {
   const earned = [];
   if (ctx.totalCommits >= 7500 && (ctx.streak ?? 0) >= 30 && ctx.isNightCoder) earned.push("OBLIVION");
   if (ctx.totalCommits >= 5e3) earned.push("DRAGON");
-  else if (ctx.totalCommits >= 2500) earned.push("MECHA");
+  if (ctx.totalCommits >= 2500) earned.push("MECHA");
   if ((ctx.securityContributions ?? 0) >= 5) earned.push("AEGIS");
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1e3) earned.push("CHRONOS");
   if ((ctx.streak ?? 0) >= 60 && ctx.languagesCount >= 8 && ctx.isNightCoder) earned.push("VOIDMOTH");
   if (ctx.totalCommits >= 3500 && (ctx.streak ?? 0) >= 60) earned.push("SOLARIS");
   if ((ctx.mergedPrs ?? 0) >= 250) earned.push("THUNDER");
   if ((ctx.streak ?? 0) >= 100) earned.push("LEVIATHAN");
+  if (ctx.totalStarsReceived >= 1e3) earned.push("ASTRAL");
+  if ((ctx.externalMergedPrs ?? 0) >= 150) earned.push("WORLDROOT");
   if (ctx.totalStarsReceived >= 500) earned.push("CELESTIAL");
   if (ctx.languagesCount >= 15) earned.push("POLYKING");
-  else if (ctx.languagesCount >= 10) earned.push("HYDRA");
+  if (ctx.languagesCount >= 12) earned.push("TECHNIDRA");
+  if (ctx.languagesCount >= 10) earned.push("HYDRA");
   if (ctx.activeReposCount >= 30) earned.push("KITSUNE");
   if ((ctx.maintainedMergedPrs ?? 0) >= 200 && (ctx.securityContributions ?? 0) >= 2) earned.push("PRIME");
-  else if ((ctx.maintainedMergedPrs ?? 0) >= 100) earned.push("SENTINEL");
+  if ((ctx.maintainedMergedPrs ?? 0) >= 100) earned.push("SENTINEL");
+  if ((ctx.maintainedMergedPrs ?? 0) >= 50 && ctx.totalStarsReceived >= 100) earned.push("HELIOS");
   if ((ctx.externalMergedPrs ?? 0) >= 100) earned.push("VALKYRIE");
   if ((ctx.reviewedPrs ?? 0) >= 100) earned.push("ARBITER");
   if ((ctx.ossComments ?? 0) >= 50) earned.push("ORACLE");
   if ((ctx.releasesCount ?? 0) >= 25) earned.push("CAPTAIN");
   if (ctx.closedIssues >= 150) earned.push("GOLEM");
+  if (ctx.totalStarsReceived >= 100 && ctx.activeReposCount >= 5) earned.push("GRIFFIN");
   if (ctx.committedOnFestival && ctx.totalCommits >= 500) earned.push("MIMICKING");
-  else if (ctx.committedOnFestival) earned.push("MIMIC");
+  if (ctx.committedOnFestival) earned.push("MIMIC");
   if (ctx.isWeekendBuilder) earned.push("NOMAD");
   if (ctx.isStarredOrForked) earned.push("UNICORN");
   if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) earned.push("VOID");
@@ -25029,6 +25034,7 @@ function loadPetState(statePath) {
       lifetimeXp: Math.max(0, Number(raw.lifetimeXp ?? 0)),
       activeLineage: raw.activeLineage ?? "BUILDER",
       activeTitle: typeof raw.activeTitle === "string" ? raw.activeTitle : "BUILDER",
+      unlockedTitles: Array.isArray(raw.unlockedTitles) ? raw.unlockedTitles : [],
       detectedStack: Array.isArray(raw.detectedStack) ? raw.detectedStack : [],
       unlockedSpecies: Array.isArray(raw.unlockedSpecies) ? raw.unlockedSpecies : [],
       activeAchievements: Array.isArray(raw.activeAchievements) ? raw.activeAchievements : [],
@@ -25059,6 +25065,9 @@ function updatePetState(prev, input) {
   if (prev && input.streak > prev.bestStreak && input.streak >= 7 && input.streak % 7 === 0) {
     memories.push({ date: dateStr, event: `Reached a new best streak: ${input.streak} days.` });
   }
+  const title = input.activeTitle ?? resolveTitle(input.lineage, input.activeAchievements);
+  const titlesSet = new Set(prev?.unlockedTitles ?? []);
+  titlesSet.add(title);
   return {
     version: 1,
     username: input.username,
@@ -25066,7 +25075,8 @@ function updatePetState(prev, input) {
     peakLevel,
     lifetimeXp,
     activeLineage: input.lineage,
-    activeTitle: input.activeTitle ?? resolveTitle(input.lineage, input.activeAchievements),
+    activeTitle: title,
+    unlockedTitles: Array.from(titlesSet),
     detectedStack: input.detectedStack ?? prev?.detectedStack ?? [],
     unlockedSpecies: Array.from(unlockedSet),
     activeAchievements: input.activeAchievements,
@@ -25280,13 +25290,19 @@ async function fetchUserSnapshot(octokit, username, timezone = "UTC") {
         if (names.has("agents.md") || names.has("claude.md") || names.has(".claude") || names.has(".cursor")) {
           stackSet.add("AI-AGENT");
         }
+        if (names.has("mcp.json") || names.has(".mcp.json")) {
+          stackSet.add("MCP");
+        }
         if (names.has("dockerfile") || names.has("docker-compose.yml") || names.has("docker-compose.yaml") || names.has("compose.yml")) {
           stackSet.add("DEVOPS");
         }
         if (names.has("pubspec.yaml")) {
           stackSet.add("FLUTTER");
         }
-        if (names.has("playwright.config.ts") || names.has("playwright.config.js") || names.has("vitest.config.ts") || names.has("jest.config.js") || names.has("pytest.ini")) {
+        if (names.has("platformio.ini") || names.has("sdkconfig") || names.has("prj.conf")) {
+          stackSet.add("EMBEDDED");
+        }
+        if (names.has("playwright.config.ts") || names.has("playwright.config.js") || names.has("vitest.config.ts") || names.has("jest.config.js") || names.has("pytest.ini") || names.has("conftest.py")) {
           stackSet.add("TESTED");
         }
         if (names.has("security.md")) {
