@@ -180,11 +180,12 @@ export const LCD = {
   lightest: '#9BBC0F',
 } as const
 
-export type Rarity = 'common' | 'rare' | 'epic' | 'legendary'
+export type Rarity = 'common' | 'rare' | 'epic' | 'legendary' | 'mythical'
 
 export const RARITY: Record<Rarity, { label: string; color: string; glow: string }> = {
   common: { label: 'COMMON', color: '#8D96A0', glow: '#D0D7DE' },
   rare: { label: 'RARE', color: '#3D8BFF', glow: '#A9CBFF' },
   epic: { label: 'EPIC', color: '#A855F7', glow: '#D9B8FF' },
   legendary: { label: 'LEGENDARY', color: '#F5B400', glow: '#FFE38A' },
+  mythical: { label: 'MYTHICAL', color: '#FF3D8E', glow: '#FFA3C7' },
 }

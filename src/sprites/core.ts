@@ -11,6 +11,7 @@ import { WAVE7_SPRITES_32 } from './wave7-exact'
 import { WAVE8_SPRITES_32 } from './wave8-exact'
 import { WAVE9_SPRITES_32 } from './wave9-exact'
 import { WAVE10_SPRITES_32 } from './wave10-exact'
+import { WAVE11_SPRITES_32 } from './wave11-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -93,6 +94,12 @@ export type SpeciesId =
   | 'oracle'
   | 'captain'
   | 'nomad'
+  | 'axolotl'
+  | 'chroma'
+  | 'sentinel_prime'
+  | 'void_butterfly'
+  | 'solar_phoenix'
+  | 'mimic_king'
 
 export type Feature =
   | 'cat'
@@ -264,7 +271,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'hummingbird',
     name: 'HUMMER',
     lang: 'Dart',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['wings'],
     pal: { ...base, o: '#004D5A', d: '#008BA3', b: '#00BCD4', l: '#B2EBF2', a: '#4DD0E1', A: '#004D5A' },
   },
@@ -280,7 +287,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'camel',
     name: 'CAMEL',
     lang: 'Perl',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['round', 'tail'],
     pal: { ...base, o: '#4A250A', d: '#A0522D', b: '#D2691E', l: '#F5CBA7', a: '#E59866', A: '#4A250A' },
   },
@@ -288,7 +295,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'capybara',
     name: 'CAPY',
     lang: 'Lua',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['round'],
     pal: { ...base, o: '#3E3122', d: '#6E5A43', b: '#8B7355', l: '#D9C6AE', a: '#A68A64', A: '#3E3122' },
   },
@@ -296,7 +303,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'alpaca',
     name: 'ALPACA',
     lang: 'Julia',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['floppy', 'mane'],
     pal: { ...base, o: '#5A4A66', d: '#D6D0B8', b: '#F5F5DC', l: '#FFFFFF', a: '#9558B2', A: '#389826' },
   },
@@ -312,7 +319,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'salamander',
     name: 'SALAMANDER',
     lang: 'Zig',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['tail', 'stripes'],
     pal: { ...base, o: '#5C3A00', d: '#CC8400', b: '#F7A41D', l: '#FFE6A8', a: '#FFF3D1', A: '#5C3A00' },
   },
@@ -320,7 +327,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'hedgehog',
     name: 'HEDGEHOG',
     lang: 'Haskell',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['stripes', 'round'],
     pal: { ...base, o: '#2A2340', d: '#453A66', b: '#5E5086', l: '#D1C8E6', a: '#8F4E8B', A: '#2A2340' },
   },
@@ -328,7 +335,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'octopus',
     name: 'OCTOPUS',
     lang: 'Clojure',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['round', 'claws'],
     pal: { ...base, o: '#1D3566', d: '#3D62B0', b: '#5881D8', l: '#BDD0F5', a: '#91DC47', A: '#1D3566' },
   },
@@ -336,7 +343,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'ant',
     name: 'ANT',
     lang: 'Assembly',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['antenna', 'claws'],
     pal: { ...base, o: '#1A1A1A', d: '#333333', b: '#4D4D4D', l: '#B0B0B0', a: '#757575', A: '#1A1A1A' },
   },
@@ -344,7 +351,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'dino',
     name: 'DINO',
     lang: 'COBOL',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['horns', 'tail'],
     pal: { ...base, o: '#1E2F42', d: '#364F6B', b: '#4B6C8C', l: '#B8CCE0', a: '#7FA3C4', A: '#1E2F42' },
   },
@@ -352,7 +359,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'lion',
     name: 'LION',
     lang: 'Nim',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['cat', 'mane'],
     pal: { ...base, o: '#5C4600', d: '#D4B400', b: '#FFE953', l: '#FFF9C4', a: '#F59E0B', A: '#5C4600' },
   },
@@ -385,7 +392,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'mojo',
     name: 'MOJODRAKE',
     lang: 'Mojo',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['wings', 'horns'],
     pal: { ...base, o: '#5C2200', d: '#CC5500', b: '#FF7A00', l: '#FFE08A', a: '#FFD166', A: '#5C2200' },
   },
@@ -393,7 +400,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'gleam',
     name: 'LUCY',
     lang: 'Gleam',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['halo'],
     pal: { ...base, o: '#6B245C', d: '#D67BC4', b: '#FFAFF3', l: '#FFE6FA', a: '#FFFFFF', A: '#6B245C' },
   },
@@ -409,7 +416,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'nix',
     name: 'NIXFOX',
     lang: 'Nix',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['cat', 'tail'],
     pal: { ...base, o: '#213B56', d: '#5282B0', b: '#7EBAE4', l: '#E3F2FD', a: '#FFFFFF', A: '#213B56' },
   },
@@ -417,7 +424,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'gdscript',
     name: 'GODOBOT',
     lang: 'GDScript',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['antenna'],
     pal: { ...base, o: '#1A2D42', d: '#2F5C86', b: '#478CBF', l: '#B0E0FF', a: '#6EE7FF', A: '#1A2D42' },
   },
@@ -426,7 +433,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'solidity',
     name: 'SOLRHINO',
     lang: 'Solidity',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['horns'],
     pal: { ...base, o: '#2C2342', d: '#5B4C82', b: '#8C7BB8', l: '#E3D7FF', a: '#627EEA', A: '#2C2342' },
   },
@@ -434,7 +441,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'graphql',
     name: 'GRAPHFLY',
     lang: 'GraphQL',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['wings'],
     pal: { ...base, o: '#6B0047', d: '#B5007A', b: '#E10098', l: '#FFC2EA', a: '#FF6BD6', A: '#6B0047' },
   },
@@ -442,7 +449,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'terraform',
     name: 'TERRABEAVER',
     lang: 'HCL',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['round'],
     pal: { ...base, o: '#3D2414', d: '#6E4226', b: '#A66A43', l: '#E6B89C', a: '#7B42BC', A: '#3D2414' },
   },
@@ -474,7 +481,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'ocaml',
     name: 'OCAMLPANDA',
     lang: 'OCaml',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['cat', 'tail'],
     pal: { ...base, o: '#3E1C0A', d: '#9E3E0B', b: '#EC6813', l: '#FFF3E0', a: '#FFFFFF', A: '#3E1C0A' },
   },
@@ -482,7 +489,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'erlang',
     name: 'ERLSEAL',
     lang: 'Erlang',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['round', 'tail'],
     pal: { ...base, o: '#4A0016', d: '#800426', b: '#A90533', l: '#FF99B3', a: '#D62857', A: '#4A0016' },
   },
@@ -523,7 +530,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'scala',
     name: 'WYRMLET',
     lang: 'Scala / F#',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['wings', 'tail'],
     pal: { ...base, o: '#1E1B4B', d: '#312E81', b: '#3B82F6', l: '#BAE6FD', a: '#60A5FA', A: '#1D4ED8' },
   },
@@ -539,7 +546,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'prism',
     name: 'PRISM',
     lang: 'Prisma / Protobuf',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['horn'],
     pal: { ...base, o: '#2E1065', d: '#9333EA', b: '#22D3EE', l: '#F5D0FE', a: '#F472B6', A: '#6D28D9' },
   },
@@ -547,7 +554,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'crystal',
     name: 'FROSTFOX',
     lang: 'Crystal / Odin',
-    rarity: 'common',
+    rarity: 'rare',
     features: ['cat', 'tail'],
     pal: { ...base, o: '#1E293B', d: '#38BDF8', b: '#99F6E4', l: '#F0FDFA', a: '#E0F2FE', A: '#818CF8' },
   },
@@ -564,7 +571,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'dragon',
     name: 'DRAGON',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['wings', 'horns'],
     pal: { ...base, o: '#1E3A1A', d: '#2F8A3E', b: '#44B455', l: '#F3E27A', a: '#E8543E', A: '#9B2A1F' },
   },
@@ -604,7 +611,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'thunderbird',
     name: 'THUNDERBIRD',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['wings', 'crown'],
     pal: { ...base, o: '#08264A', d: '#0D47A1', b: '#1565C0', l: '#90CAF9', a: '#FFD700', A: '#00E5FF' },
   },
@@ -612,7 +619,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'kitsune',
     name: 'KITSUNE',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['cat', 'tail', 'crown'],
     pal: { ...base, o: '#5C2400', d: '#E65100', b: '#FF6F00', l: '#FFF3E0', a: '#FFFFFF', A: '#FF3D00' },
   },
@@ -620,7 +627,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'leviathan',
     name: 'LEVIATHAN',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['horns', 'tail', 'wings'],
     pal: { ...base, o: '#00241D', d: '#003B31', b: '#004D40', l: '#80CBC4', a: '#26A69A', A: '#64FFDA' },
   },
@@ -628,7 +635,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'celestial',
     name: 'CELESTIAL',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['halo', 'horn', 'wings'],
     pal: { ...base, o: '#2C1466', d: '#5E35B1', b: '#7C4DFF', l: '#F3E5F5', a: '#FFD740', A: '#64FFDA' },
   },
@@ -636,7 +643,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'chronos',
     name: 'CHRONOS',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['wings', 'horn', 'tail'],
     pal: { ...base, o: '#3B2508', d: '#92600F', b: '#C9963B', l: '#FDE68A', a: '#22D3EE', A: '#0284C7' },
   },
@@ -660,7 +667,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'polyglot_king',
     name: 'POLYKING',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['wings', 'horn', 'tail'],
     pal: { ...base, o: '#3B0764', d: '#991B1B', b: '#DC2626', l: '#FDE68A', a: '#FACC15', A: '#38BDF8' },
   },
@@ -676,7 +683,7 @@ export const SPECIES: Record<SpeciesId, Species> = {
     id: 'aegis',
     name: 'AEGIS',
     lang: 'Mythical',
-    rarity: 'legendary',
+    rarity: 'mythical',
     features: ['wings', 'horn'],
     pal: { ...base, o: '#020617', d: '#0F172A', b: '#1E293B', l: '#6EE7B7', a: '#10B981', A: '#059669' },
   },
@@ -711,6 +718,55 @@ export const SPECIES: Record<SpeciesId, Species> = {
     rarity: 'epic',
     features: ['round', 'tail'],
     pal: { ...base, o: '#27272A', d: '#52525B', b: '#A1A1AA', l: '#E4E4E7', a: '#DC2626', A: '#A16207' },
+  },
+  // --- Wave 11: 5-tier expansion ---
+  axolotl: {
+    id: 'axolotl',
+    name: 'AXOLOTL',
+    lang: 'Groovy / Racket / Scheme',
+    rarity: 'common',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#500724', d: '#F472B6', b: '#FBCFE8', l: '#FFF1F2', a: '#EC4899', A: '#BE185D' },
+  },
+  chroma: {
+    id: 'chroma',
+    name: 'CHROMA',
+    lang: 'ReScript / PureScript / Elm',
+    rarity: 'rare',
+    features: ['tail', 'horn'],
+    pal: { ...base, o: '#1E1B4B', d: '#06B6D4', b: '#A855F7', l: '#FDE047', a: '#F43F5E', A: '#22C55E' },
+  },
+  sentinel_prime: {
+    id: 'sentinel_prime',
+    name: 'PRIME',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['wings', 'horn'],
+    pal: { ...base, o: '#1E293B', d: '#991B1B', b: '#FACC15', l: '#FEF3C7', a: '#22D3EE', A: '#38BDF8' },
+  },
+  void_butterfly: {
+    id: 'void_butterfly',
+    name: 'VOIDMOTH',
+    lang: 'Mythical',
+    rarity: 'mythical',
+    features: ['wings', 'antenna'],
+    pal: { ...base, o: '#1E1B4B', d: '#4C1D95', b: '#7C3AED', l: '#C4B5FD', a: '#22D3EE', A: '#EC4899' },
+  },
+  solar_phoenix: {
+    id: 'solar_phoenix',
+    name: 'SOLARIS',
+    lang: 'Mythical',
+    rarity: 'mythical',
+    features: ['wings', 'tail', 'horn'],
+    pal: { ...base, o: '#451A03', d: '#EA580C', b: '#F59E0B', l: '#FEF08A', a: '#FACC15', A: '#DC2626' },
+  },
+  mimic_king: {
+    id: 'mimic_king',
+    name: 'MIMICKING',
+    lang: 'Easter egg',
+    rarity: 'epic',
+    features: ['round', 'crown'],
+    pal: { ...base, o: '#3B1D0A', d: '#92400E', b: '#F59E0B', l: '#FEF08A', a: '#DC2626', A: '#78350F' },
   },
 }
 
@@ -1020,7 +1076,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE7_SPRITES_32[species] ??
     WAVE8_SPRITES_32[species] ??
     WAVE9_SPRITES_32[species] ??
-    WAVE10_SPRITES_32[species]
+    WAVE10_SPRITES_32[species] ??
+    WAVE11_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]

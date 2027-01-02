@@ -24910,18 +24910,28 @@ var LANGUAGE_TO_SPECIES = {
   Prisma: "prism",
   "Protocol Buffer": "prism",
   Crystal: "crystal",
-  Odin: "crystal"
+  Odin: "crystal",
+  // Wave 11 — versatile & polyglot mascots
+  Groovy: "axolotl",
+  Racket: "axolotl",
+  Scheme: "axolotl",
+  ReScript: "chroma",
+  PureScript: "chroma",
+  Elm: "chroma"
 };
 function resolveSpecies(ctx) {
   if (ctx.totalCommits >= 5e3) return "dragon";
   if ((ctx.securityContributions ?? 0) >= 5) return "aegis";
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1e3) return "chronos";
+  if ((ctx.streak ?? 0) >= 60 && ctx.languagesCount >= 8 && ctx.isNightCoder) return "void_butterfly";
+  if (ctx.totalCommits >= 3500 && (ctx.streak ?? 0) >= 60) return "solar_phoenix";
   if ((ctx.mergedPrs ?? 0) >= 250) return "thunderbird";
   if ((ctx.streak ?? 0) >= 100) return "leviathan";
   if (ctx.totalStarsReceived >= 500) return "celestial";
   if (ctx.languagesCount >= 15) return "polyglot_king";
   if (ctx.activeReposCount >= 30) return "kitsune";
   if (ctx.totalCommits >= 2500) return "mecha_rex";
+  if ((ctx.maintainedMergedPrs ?? 0) >= 200 && (ctx.securityContributions ?? 0) >= 2) return "sentinel_prime";
   if ((ctx.externalMergedPrs ?? 0) >= 100) return "valkyrie";
   if ((ctx.maintainedMergedPrs ?? 0) >= 100) return "sentinel";
   if ((ctx.reviewedPrs ?? 0) >= 100) return "arbiter";
@@ -24929,6 +24939,7 @@ function resolveSpecies(ctx) {
   if ((ctx.releasesCount ?? 0) >= 25) return "captain";
   if (ctx.languagesCount >= 10) return "hydra";
   if (ctx.closedIssues >= 150) return "cyber_golem";
+  if (ctx.committedOnFestival && ctx.totalCommits >= 500) return "mimic_king";
   if (ctx.committedOnFestival) return "mimic";
   if (ctx.isWeekendBuilder) return "nomad";
   if (ctx.isStarredOrForked) return "unicorn";
@@ -24945,19 +24956,23 @@ function resolveActiveAchievements(ctx) {
   else if (ctx.totalCommits >= 2500) earned.push("MECHA");
   if ((ctx.securityContributions ?? 0) >= 5) earned.push("AEGIS");
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1e3) earned.push("CHRONOS");
+  if ((ctx.streak ?? 0) >= 60 && ctx.languagesCount >= 8 && ctx.isNightCoder) earned.push("VOIDMOTH");
+  if (ctx.totalCommits >= 3500 && (ctx.streak ?? 0) >= 60) earned.push("SOLARIS");
   if ((ctx.mergedPrs ?? 0) >= 250) earned.push("THUNDER");
   if ((ctx.streak ?? 0) >= 100) earned.push("LEVIATHAN");
   if (ctx.totalStarsReceived >= 500) earned.push("CELESTIAL");
   if (ctx.languagesCount >= 15) earned.push("POLYKING");
   else if (ctx.languagesCount >= 10) earned.push("HYDRA");
   if (ctx.activeReposCount >= 30) earned.push("KITSUNE");
+  if ((ctx.maintainedMergedPrs ?? 0) >= 200 && (ctx.securityContributions ?? 0) >= 2) earned.push("PRIME");
+  else if ((ctx.maintainedMergedPrs ?? 0) >= 100) earned.push("SENTINEL");
   if ((ctx.externalMergedPrs ?? 0) >= 100) earned.push("VALKYRIE");
-  if ((ctx.maintainedMergedPrs ?? 0) >= 100) earned.push("SENTINEL");
   if ((ctx.reviewedPrs ?? 0) >= 100) earned.push("ARBITER");
   if ((ctx.ossComments ?? 0) >= 50) earned.push("ORACLE");
   if ((ctx.releasesCount ?? 0) >= 25) earned.push("CAPTAIN");
   if (ctx.closedIssues >= 150) earned.push("GOLEM");
-  if (ctx.committedOnFestival) earned.push("MIMIC");
+  if (ctx.committedOnFestival && ctx.totalCommits >= 500) earned.push("MIMICKING");
+  else if (ctx.committedOnFestival) earned.push("MIMIC");
   if (ctx.isWeekendBuilder) earned.push("NOMAD");
   if (ctx.isStarredOrForked) earned.push("UNICORN");
   if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) earned.push("VOID");
@@ -25517,7 +25532,8 @@ var RARITY = {
   common: { label: "COMMON", color: "#8D96A0", glow: "#D0D7DE" },
   rare: { label: "RARE", color: "#3D8BFF", glow: "#A9CBFF" },
   epic: { label: "EPIC", color: "#A855F7", glow: "#D9B8FF" },
-  legendary: { label: "LEGENDARY", color: "#F5B400", glow: "#FFE38A" }
+  legendary: { label: "LEGENDARY", color: "#F5B400", glow: "#FFE38A" },
+  mythical: { label: "MYTHICAL", color: "#FF3D8E", glow: "#FFA3C7" }
 };
 
 // src/sprites/custom-32.ts
@@ -28636,6 +28652,232 @@ var WAVE10_SPRITES_32 = {
   }
 };
 
+// src/sprites/wave11-exact.ts
+var WAVE11_SPRITES_32 = {
+  axolotl: {
+    palette: { a: "#62223f", b: "#632641", c: "#fa7791", d: "#d6768d", e: "#fdb5c1", f: "#6c2643", g: "#d04f6e", h: "#f9a0b0", i: "#fec0c8", j: "#fdcfd6", k: "#fec2ca", l: "#fbc1c8", m: "#fdc1c9", n: "#fec1c9", o: "#fdc3cb", p: "#fbc2c9", q: "#e89aa9", r: "#fdc1cb" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      ".....a................b.........",
+      ".....cc.............dcc.........",
+      ".....bef............gea.........",
+      ".....cef...fbfab...bhcc.........",
+      "..b..bgibjjkklmnihaihcb..f......",
+      ".feba.cjojjiklmmmmihgf.bcc......",
+      "..cehajniimmmmmmikkiaacegf......",
+      "..cgehkmmmmmmmkmkmnpqqegcb......",
+      "...ccfibfmmmkknebikkkcgcf.......",
+      "....akpffkkmkkkbbdnmhfq.........",
+      ".bcccphrkoimonnihhhooecccb......",
+      "..gggehelgrllggkhhhogcecd.......",
+      "...abaolmoiikmkmknkqaac...fbjif.",
+      "......qommmmmmmkkehfhqf..jpodif.",
+      ".......qheiiknneqhfhilrdirqddj..",
+      ".........ahqqqqqqeommmoionooia..",
+      "........fhhehhplkknomokhhhdqj...",
+      ".......djhqiommmdnpflhkgddhe....",
+      ".......doqbfqhhhqjnfqdkfff......",
+      ".......dkm...afabnlf..qhp.......",
+      ".......bod...bb.joo...fff.......",
+      ".................a..............",
+      "................................"
+    ]
+  },
+  chroma: {
+    palette: { a: "#48345f", b: "#cac9a0", c: "#8367c7", d: "#e5f384", e: "#68a8d1", f: "#e3ab7f", g: "#343757", h: "#d363ab", i: "#30295a", j: "#718ac4", k: "#50e4d4", l: "#dc84a0", m: "#2d2359", n: "#68ccc7", o: "#6ee89d", p: "#a6e87f", q: "#8ce679", r: "#a643a4" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      ".........abc....................",
+      ".......bdcec.........df.........",
+      "......gdheec..i.i...............",
+      "......dhjekc.lhlfim.............",
+      "...bclhbagnccccchhlf...b........",
+      "..ddejdakkmecccchhhff.....add...",
+      ".amokpekggcemjncclhhlh..adooqfa.",
+      "..mookkeoprnkepnbdflflb.gqg.gff.",
+      "..donkknaannkjkkjoffpla.gqaqbfl.",
+      "..mimnooooioeekkeoffqfl..jqjbfh.",
+      "..bekkoopbpeckjkoopqpqqh....afh.",
+      "...arcjkkneceokenqojdqqqi..iffg.",
+      ".....lharccccekqcjcpqqeqdffffh..",
+      "........cahhrrjomcrqqmijqqflh...",
+      ".......gja.baaqoaaabqebbiaab....",
+      ".....gmnj....mqjci..jqb.........",
+      ".....jgicg.gqqjbb.gpjqqg........",
+      "...........mmojj.....mgm........",
+      "..............i.................",
+      "................................"
+    ]
+  },
+  sentinel_prime: {
+    palette: { a: "#282935", b: "#ebedb3", c: "#ca9943", d: "#955236", e: "#947453", f: "#25202c", g: "#262532", h: "#dfc674", i: "#488094", j: "#2e3d4c", k: "#899282", l: "#4ba1b9", m: "#474043", n: "#551f27", o: "#b4fbfa", p: "#76f6f9", q: "#892834", r: "#63d6e4" },
+    rows: [
+      "................................",
+      "................................",
+      "..........a......b..............",
+      "..........c......d..............",
+      "..........efbddcfgg.............",
+      "..........fhaiadbjh.............",
+      ".........f.ebkkclmd.............",
+      ".........efndcdmodd.............",
+      ".....lp...dhnmhcecm..l..........",
+      "....loo..femqjolbre..rr.........",
+      "....ppo.ncaaicjipgda.pol........",
+      "....rpipdcbdjniikqahm.or........",
+      "....l.iqnqnfcggnqgaddr.p........",
+      ".....fnqqqhgdaiggacnnq..........",
+      ".....agehnohcccajcckkcf.........",
+      ".......mjgcajmbcccjaa...........",
+      "..ppppojkigfnmrdneejaf..........",
+      ".pilllipia.nqmjfqmbaahj.........",
+      ".pplrloiln..gjjiiafnqne.........",
+      ".pllpoiii..ncagaagejnnh.........",
+      ".jlporiii.nqqecjlqcbaaq.........",
+      "..iporpoiknnagcqqgaamgaggf......",
+      "..iporioiangijgqnaie.aahdha.....",
+      "..iprolpg.afijfqnjfb...dojl.....",
+      "..iiollp..dcda.fmghc..edacro....",
+      "..plpllp.nmdnb.gqldm...m.pkrl...",
+      "..oirloj.nllqb.gnql.......lpoo..",
+      "...iill..nnna...nnhc.......lpol.",
+      "....pr..ggfea...jdfq............",
+      "........nndga..gnfnec...........",
+      "........ecef....................",
+      "................................"
+    ]
+  },
+  void_butterfly: {
+    palette: { a: "#1f133d", b: "#261744", c: "#777cbd", d: "#2e2059", e: "#331e5b", f: "#33205b", g: "#4a3986", h: "#241443", i: "#34245d", j: "#3a2668", k: "#3e3f8a", l: "#7f55b0", m: "#643991", n: "#40347c", o: "#8ec4e7", p: "#395098", q: "#7d268b", r: "#50287a" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "..aba.................c....aba..",
+      ".defegh..................igiefd.",
+      ".dejfkiga...d......b...jgikildf.",
+      ".ffemcnjea..l......j..aijnclief.",
+      "..iljooodig...d..b...iijooonle..",
+      "..annommlpdh........bipmmlondh..",
+      "...dicnkppkih..ba..aikppnncjd...",
+      "...eojcoopkgn..hh..ggkpoocjod...",
+      "...deikpkkgmmipjjcimmgkppnijd...",
+      "..occjkpcoglqmljjlrqlgocpnfid...",
+      "....ienkkggmqqrjjjqqmggggjgj.o..",
+      "....bfjggklllqhjibqqllpggiji....",
+      "......hhbbabrrhgghrrbhbhhh......",
+      ".......fkoplmqrbbrqmlpokfo......",
+      "...cc.blkpogmrbiihmmgpkklb.cc...",
+      ".....aogcpppgmagnamgkppcnca.....",
+      ".....anfkcpopk.jj.kpokckjjb.....",
+      ".....cjdegkkph.bh.apkkgjfgc.....",
+      "......beimrgj......dglmedh......",
+      ".......hmedeb......hbdfmb.......",
+      ".......hfheh........hfabh.......",
+      ".......g................l.......",
+      "....o.....................oo....",
+      "................................"
+    ]
+  },
+  solar_phoenix: {
+    palette: { a: "#a42f1b", b: "#f37012", c: "#f6d47b", d: "#fac03c", e: "#c8391e", f: "#fdbc19", g: "#c94323", h: "#cd5b22", i: "#fa9e16", j: "#fde365", k: "#fdb21a", l: "#faac17", m: "#eb6f0e", n: "#f79116", o: "#6c1f22", p: "#f57c19", q: "#811e21", r: "#ed611c" },
+    rows: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "...a...........bc...d.......a...",
+      "..ac............e...cf......ca..",
+      "..adg..ccc..hihie.h.c..c..hcfa..",
+      "...hja..f...dedkcea......ajka...",
+      ".aahkja....alflmnfo.....ajkkaaa.",
+      ".ajgkpja...efffkmq....aallkbhja.",
+      ".cafphkno.jfffdfkbqcocfhkgkjnac.",
+      "...akplhq.pfffmmfb..adgkenkka...",
+      "..hrmhkrnqofkfhofn..jmmkfeperr..",
+      "..qllrgnnobjnfqlfiq.dbklgbldfq..",
+      "...cmbelgngoofffmqocmplkrmmmc...",
+      "...cmpphbgganffnebfibifgilllc...",
+      "....qrrrbbqfffjiiigpplrbbbbq....",
+      "......aneefjfjjjirrgeerimq...d..",
+      "......qaredpjjjiimggneiiq...c...",
+      "....f..coqqkjfiiinqphooq...fd...",
+      "...........rinimiibe........c...",
+      ".......c...obiiriimeqq...gg..c..",
+      ".......c....goggnihegbnnfn..bb..",
+      "............qq..ohogreblgggmdb..",
+      "..........qjbo..oh.geipgkjjjm...",
+      "..........qdoo.oipqompkfpppnc...",
+      "...........o...opq..eggrjfrr....",
+      "................o.......rrr.....",
+      "................................"
+    ]
+  },
+  mimic_king: {
+    palette: { a: "#6c3423", b: "#fdeea4", c: "#db9738", d: "#f6cc54", e: "#8d4c26", f: "#f9de7e", g: "#f0b841", h: "#a76530", i: "#bbad9b", j: "#c18e54", k: "#803e1f", l: "#942927", m: "#bd6f2f", n: "#b45732", o: "#5b211a", p: "#581b1e", q: "#4e191a", r: "#58181a" },
+    rows: [
+      "................................",
+      ".............ab.................",
+      ".............cd.e.f.............",
+      "...........e..geh.a.............",
+      ".........gibhjgdefa.............",
+      "..........gkhgdldcl.............",
+      "..........lmncdlddo.ppo.........",
+      "..........ihhmmffcehhlcd........",
+      ".........pommmhamgkmjhecb.......",
+      "......mmhgakdhhmebeeehkcgi......",
+      ".....cpqmbbechmeegdhddhgmf......",
+      "....jhaeamdcdekhhmgbkaefdmq.....",
+      "....hpkkkocclcgeekddcgcaar......",
+      "....moekkphgdgfggjccaiiib.......",
+      "....maaeammfmaaiafqjbppqe.......",
+      "....mqajmeojibpqqpppn...........",
+      "....eccmejripbrcppplnao.........",
+      "....ahapjppppppppppllqajip......",
+      ".....aepappqpbpllnnlnniejdn.....",
+      ".....llhcooiqbhbarmjmnfgpll.....",
+      ".....rparmfhekambcnmnmedcmq.....",
+      "...b.rpjcarlmlrekacllakccgq.....",
+      "......paacklllmghhdomhhhhge.....",
+      "....coomoakookkghhaaehkkgeom....",
+      "...hdroaoekogkkhmhhkkhkgegrhhb..",
+      "..hhhrmmoaerdkkkhhhhafdcdcpmbg..",
+      ".icdjmeprmoofkckkfcggqiihfqpi...",
+      "..imggiiiqahdgkcdjqiiiiiiqqi....",
+      ".f.hcegghiikghqiiiiii.gdb.bf....",
+      ".....ihhi.jecfq.......hhi.......",
+      "........b.aipp..................",
+      "................................"
+    ]
+  }
+};
+
 // src/sprites/core.ts
 var MOODS = [
   { id: "happy", label: "HAPPY", rule: "Commits in the last 24h" },
@@ -28779,7 +29021,7 @@ var SPECIES = {
     id: "hummingbird",
     name: "HUMMER",
     lang: "Dart",
-    rarity: "common",
+    rarity: "rare",
     features: ["wings"],
     pal: { ...base, o: "#004D5A", d: "#008BA3", b: "#00BCD4", l: "#B2EBF2", a: "#4DD0E1", A: "#004D5A" }
   },
@@ -28795,7 +29037,7 @@ var SPECIES = {
     id: "camel",
     name: "CAMEL",
     lang: "Perl",
-    rarity: "common",
+    rarity: "rare",
     features: ["round", "tail"],
     pal: { ...base, o: "#4A250A", d: "#A0522D", b: "#D2691E", l: "#F5CBA7", a: "#E59866", A: "#4A250A" }
   },
@@ -28803,7 +29045,7 @@ var SPECIES = {
     id: "capybara",
     name: "CAPY",
     lang: "Lua",
-    rarity: "common",
+    rarity: "rare",
     features: ["round"],
     pal: { ...base, o: "#3E3122", d: "#6E5A43", b: "#8B7355", l: "#D9C6AE", a: "#A68A64", A: "#3E3122" }
   },
@@ -28811,7 +29053,7 @@ var SPECIES = {
     id: "alpaca",
     name: "ALPACA",
     lang: "Julia",
-    rarity: "common",
+    rarity: "rare",
     features: ["floppy", "mane"],
     pal: { ...base, o: "#5A4A66", d: "#D6D0B8", b: "#F5F5DC", l: "#FFFFFF", a: "#9558B2", A: "#389826" }
   },
@@ -28827,7 +29069,7 @@ var SPECIES = {
     id: "salamander",
     name: "SALAMANDER",
     lang: "Zig",
-    rarity: "common",
+    rarity: "rare",
     features: ["tail", "stripes"],
     pal: { ...base, o: "#5C3A00", d: "#CC8400", b: "#F7A41D", l: "#FFE6A8", a: "#FFF3D1", A: "#5C3A00" }
   },
@@ -28835,7 +29077,7 @@ var SPECIES = {
     id: "hedgehog",
     name: "HEDGEHOG",
     lang: "Haskell",
-    rarity: "common",
+    rarity: "rare",
     features: ["stripes", "round"],
     pal: { ...base, o: "#2A2340", d: "#453A66", b: "#5E5086", l: "#D1C8E6", a: "#8F4E8B", A: "#2A2340" }
   },
@@ -28843,7 +29085,7 @@ var SPECIES = {
     id: "octopus",
     name: "OCTOPUS",
     lang: "Clojure",
-    rarity: "common",
+    rarity: "rare",
     features: ["round", "claws"],
     pal: { ...base, o: "#1D3566", d: "#3D62B0", b: "#5881D8", l: "#BDD0F5", a: "#91DC47", A: "#1D3566" }
   },
@@ -28851,7 +29093,7 @@ var SPECIES = {
     id: "ant",
     name: "ANT",
     lang: "Assembly",
-    rarity: "common",
+    rarity: "rare",
     features: ["antenna", "claws"],
     pal: { ...base, o: "#1A1A1A", d: "#333333", b: "#4D4D4D", l: "#B0B0B0", a: "#757575", A: "#1A1A1A" }
   },
@@ -28859,7 +29101,7 @@ var SPECIES = {
     id: "dino",
     name: "DINO",
     lang: "COBOL",
-    rarity: "common",
+    rarity: "rare",
     features: ["horns", "tail"],
     pal: { ...base, o: "#1E2F42", d: "#364F6B", b: "#4B6C8C", l: "#B8CCE0", a: "#7FA3C4", A: "#1E2F42" }
   },
@@ -28867,7 +29109,7 @@ var SPECIES = {
     id: "lion",
     name: "LION",
     lang: "Nim",
-    rarity: "common",
+    rarity: "rare",
     features: ["cat", "mane"],
     pal: { ...base, o: "#5C4600", d: "#D4B400", b: "#FFE953", l: "#FFF9C4", a: "#F59E0B", A: "#5C4600" }
   },
@@ -28900,7 +29142,7 @@ var SPECIES = {
     id: "mojo",
     name: "MOJODRAKE",
     lang: "Mojo",
-    rarity: "common",
+    rarity: "rare",
     features: ["wings", "horns"],
     pal: { ...base, o: "#5C2200", d: "#CC5500", b: "#FF7A00", l: "#FFE08A", a: "#FFD166", A: "#5C2200" }
   },
@@ -28908,7 +29150,7 @@ var SPECIES = {
     id: "gleam",
     name: "LUCY",
     lang: "Gleam",
-    rarity: "common",
+    rarity: "rare",
     features: ["halo"],
     pal: { ...base, o: "#6B245C", d: "#D67BC4", b: "#FFAFF3", l: "#FFE6FA", a: "#FFFFFF", A: "#6B245C" }
   },
@@ -28924,7 +29166,7 @@ var SPECIES = {
     id: "nix",
     name: "NIXFOX",
     lang: "Nix",
-    rarity: "common",
+    rarity: "rare",
     features: ["cat", "tail"],
     pal: { ...base, o: "#213B56", d: "#5282B0", b: "#7EBAE4", l: "#E3F2FD", a: "#FFFFFF", A: "#213B56" }
   },
@@ -28932,7 +29174,7 @@ var SPECIES = {
     id: "gdscript",
     name: "GODOBOT",
     lang: "GDScript",
-    rarity: "common",
+    rarity: "rare",
     features: ["antenna"],
     pal: { ...base, o: "#1A2D42", d: "#2F5C86", b: "#478CBF", l: "#B0E0FF", a: "#6EE7FF", A: "#1A2D42" }
   },
@@ -28941,7 +29183,7 @@ var SPECIES = {
     id: "solidity",
     name: "SOLRHINO",
     lang: "Solidity",
-    rarity: "common",
+    rarity: "rare",
     features: ["horns"],
     pal: { ...base, o: "#2C2342", d: "#5B4C82", b: "#8C7BB8", l: "#E3D7FF", a: "#627EEA", A: "#2C2342" }
   },
@@ -28949,7 +29191,7 @@ var SPECIES = {
     id: "graphql",
     name: "GRAPHFLY",
     lang: "GraphQL",
-    rarity: "common",
+    rarity: "rare",
     features: ["wings"],
     pal: { ...base, o: "#6B0047", d: "#B5007A", b: "#E10098", l: "#FFC2EA", a: "#FF6BD6", A: "#6B0047" }
   },
@@ -28957,7 +29199,7 @@ var SPECIES = {
     id: "terraform",
     name: "TERRABEAVER",
     lang: "HCL",
-    rarity: "common",
+    rarity: "rare",
     features: ["round"],
     pal: { ...base, o: "#3D2414", d: "#6E4226", b: "#A66A43", l: "#E6B89C", a: "#7B42BC", A: "#3D2414" }
   },
@@ -28989,7 +29231,7 @@ var SPECIES = {
     id: "ocaml",
     name: "OCAMLPANDA",
     lang: "OCaml",
-    rarity: "common",
+    rarity: "rare",
     features: ["cat", "tail"],
     pal: { ...base, o: "#3E1C0A", d: "#9E3E0B", b: "#EC6813", l: "#FFF3E0", a: "#FFFFFF", A: "#3E1C0A" }
   },
@@ -28997,7 +29239,7 @@ var SPECIES = {
     id: "erlang",
     name: "ERLSEAL",
     lang: "Erlang",
-    rarity: "common",
+    rarity: "rare",
     features: ["round", "tail"],
     pal: { ...base, o: "#4A0016", d: "#800426", b: "#A90533", l: "#FF99B3", a: "#D62857", A: "#4A0016" }
   },
@@ -29038,7 +29280,7 @@ var SPECIES = {
     id: "scala",
     name: "WYRMLET",
     lang: "Scala / F#",
-    rarity: "common",
+    rarity: "rare",
     features: ["wings", "tail"],
     pal: { ...base, o: "#1E1B4B", d: "#312E81", b: "#3B82F6", l: "#BAE6FD", a: "#60A5FA", A: "#1D4ED8" }
   },
@@ -29054,7 +29296,7 @@ var SPECIES = {
     id: "prism",
     name: "PRISM",
     lang: "Prisma / Protobuf",
-    rarity: "common",
+    rarity: "rare",
     features: ["horn"],
     pal: { ...base, o: "#2E1065", d: "#9333EA", b: "#22D3EE", l: "#F5D0FE", a: "#F472B6", A: "#6D28D9" }
   },
@@ -29062,7 +29304,7 @@ var SPECIES = {
     id: "crystal",
     name: "FROSTFOX",
     lang: "Crystal / Odin",
-    rarity: "common",
+    rarity: "rare",
     features: ["cat", "tail"],
     pal: { ...base, o: "#1E293B", d: "#38BDF8", b: "#99F6E4", l: "#F0FDFA", a: "#E0F2FE", A: "#818CF8" }
   },
@@ -29079,7 +29321,7 @@ var SPECIES = {
     id: "dragon",
     name: "DRAGON",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["wings", "horns"],
     pal: { ...base, o: "#1E3A1A", d: "#2F8A3E", b: "#44B455", l: "#F3E27A", a: "#E8543E", A: "#9B2A1F" }
   },
@@ -29119,7 +29361,7 @@ var SPECIES = {
     id: "thunderbird",
     name: "THUNDERBIRD",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["wings", "crown"],
     pal: { ...base, o: "#08264A", d: "#0D47A1", b: "#1565C0", l: "#90CAF9", a: "#FFD700", A: "#00E5FF" }
   },
@@ -29127,7 +29369,7 @@ var SPECIES = {
     id: "kitsune",
     name: "KITSUNE",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["cat", "tail", "crown"],
     pal: { ...base, o: "#5C2400", d: "#E65100", b: "#FF6F00", l: "#FFF3E0", a: "#FFFFFF", A: "#FF3D00" }
   },
@@ -29135,7 +29377,7 @@ var SPECIES = {
     id: "leviathan",
     name: "LEVIATHAN",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["horns", "tail", "wings"],
     pal: { ...base, o: "#00241D", d: "#003B31", b: "#004D40", l: "#80CBC4", a: "#26A69A", A: "#64FFDA" }
   },
@@ -29143,7 +29385,7 @@ var SPECIES = {
     id: "celestial",
     name: "CELESTIAL",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["halo", "horn", "wings"],
     pal: { ...base, o: "#2C1466", d: "#5E35B1", b: "#7C4DFF", l: "#F3E5F5", a: "#FFD740", A: "#64FFDA" }
   },
@@ -29151,7 +29393,7 @@ var SPECIES = {
     id: "chronos",
     name: "CHRONOS",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["wings", "horn", "tail"],
     pal: { ...base, o: "#3B2508", d: "#92600F", b: "#C9963B", l: "#FDE68A", a: "#22D3EE", A: "#0284C7" }
   },
@@ -29175,7 +29417,7 @@ var SPECIES = {
     id: "polyglot_king",
     name: "POLYKING",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["wings", "horn", "tail"],
     pal: { ...base, o: "#3B0764", d: "#991B1B", b: "#DC2626", l: "#FDE68A", a: "#FACC15", A: "#38BDF8" }
   },
@@ -29191,7 +29433,7 @@ var SPECIES = {
     id: "aegis",
     name: "AEGIS",
     lang: "Mythical",
-    rarity: "legendary",
+    rarity: "mythical",
     features: ["wings", "horn"],
     pal: { ...base, o: "#020617", d: "#0F172A", b: "#1E293B", l: "#6EE7B7", a: "#10B981", A: "#059669" }
   },
@@ -29226,6 +29468,55 @@ var SPECIES = {
     rarity: "epic",
     features: ["round", "tail"],
     pal: { ...base, o: "#27272A", d: "#52525B", b: "#A1A1AA", l: "#E4E4E7", a: "#DC2626", A: "#A16207" }
+  },
+  // --- Wave 11: 5-tier expansion ---
+  axolotl: {
+    id: "axolotl",
+    name: "AXOLOTL",
+    lang: "Groovy / Racket / Scheme",
+    rarity: "common",
+    features: ["round", "tail"],
+    pal: { ...base, o: "#500724", d: "#F472B6", b: "#FBCFE8", l: "#FFF1F2", a: "#EC4899", A: "#BE185D" }
+  },
+  chroma: {
+    id: "chroma",
+    name: "CHROMA",
+    lang: "ReScript / PureScript / Elm",
+    rarity: "rare",
+    features: ["tail", "horn"],
+    pal: { ...base, o: "#1E1B4B", d: "#06B6D4", b: "#A855F7", l: "#FDE047", a: "#F43F5E", A: "#22C55E" }
+  },
+  sentinel_prime: {
+    id: "sentinel_prime",
+    name: "PRIME",
+    lang: "Legendary",
+    rarity: "legendary",
+    features: ["wings", "horn"],
+    pal: { ...base, o: "#1E293B", d: "#991B1B", b: "#FACC15", l: "#FEF3C7", a: "#22D3EE", A: "#38BDF8" }
+  },
+  void_butterfly: {
+    id: "void_butterfly",
+    name: "VOIDMOTH",
+    lang: "Mythical",
+    rarity: "mythical",
+    features: ["wings", "antenna"],
+    pal: { ...base, o: "#1E1B4B", d: "#4C1D95", b: "#7C3AED", l: "#C4B5FD", a: "#22D3EE", A: "#EC4899" }
+  },
+  solar_phoenix: {
+    id: "solar_phoenix",
+    name: "SOLARIS",
+    lang: "Mythical",
+    rarity: "mythical",
+    features: ["wings", "tail", "horn"],
+    pal: { ...base, o: "#451A03", d: "#EA580C", b: "#F59E0B", l: "#FEF08A", a: "#FACC15", A: "#DC2626" }
+  },
+  mimic_king: {
+    id: "mimic_king",
+    name: "MIMICKING",
+    lang: "Easter egg",
+    rarity: "epic",
+    features: ["round", "crown"],
+    pal: { ...base, o: "#3B1D0A", d: "#92400E", b: "#F59E0B", l: "#FEF08A", a: "#DC2626", A: "#78350F" }
   }
 };
 var SPECIES_LIST = Object.values(SPECIES);
@@ -29491,7 +29782,7 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
     else stamp(g, ["e..e", "e..e"], 14, 18);
     return { grid: g, topY: 11 };
   }
-  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species] ?? WAVE10_SPRITES_32[species];
+  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species] ?? WAVE10_SPRITES_32[species] ?? WAVE11_SPRITES_32[species];
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y];
@@ -29850,7 +30141,9 @@ var FLYERS = /* @__PURE__ */ new Set([
   "chronos",
   "valkyrie",
   "oracle",
-  "aegis"
+  "aegis",
+  "void_butterfly",
+  "solar_phoenix"
 ]);
 var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus"]);
 function renderPetArt(species, stage, mood, accessory, theme, x, y, s, animate) {

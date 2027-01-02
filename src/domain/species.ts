@@ -71,6 +71,13 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   'Protocol Buffer': 'prism',
   Crystal: 'crystal',
   Odin: 'crystal',
+  // Wave 11 — versatile & polyglot mascots
+  Groovy: 'axolotl',
+  Racket: 'axolotl',
+  Scheme: 'axolotl',
+  ReScript: 'chroma',
+  PureScript: 'chroma',
+  Elm: 'chroma',
 }
 
 export type SpeciesUnlockContext = {
@@ -96,10 +103,12 @@ export type SpeciesUnlockContext = {
 }
 
 export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
-  // 1. Mythical unlocks (highest priority — prestigious rolling 12-month milestones)
+  // 1. Mythical unlocks (highest priority — rolling 12-month prestigious milestones)
   if (ctx.totalCommits >= 5000) return 'dragon'
   if ((ctx.securityContributions ?? 0) >= 5) return 'aegis'
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1000) return 'chronos'
+  if ((ctx.streak ?? 0) >= 60 && ctx.languagesCount >= 8 && ctx.isNightCoder) return 'void_butterfly'
+  if (ctx.totalCommits >= 3500 && (ctx.streak ?? 0) >= 60) return 'solar_phoenix'
   if ((ctx.mergedPrs ?? 0) >= 250) return 'thunderbird'
   // Active consecutive streak — resets to language pet if streak breaks
   if ((ctx.streak ?? 0) >= 100) return 'leviathan'
@@ -107,8 +116,9 @@ export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   if (ctx.languagesCount >= 15) return 'polyglot_king'
   if (ctx.activeReposCount >= 30) return 'kitsune'
 
-  // 2. Legendary / Easter Egg unlocks
+  // 2. Legendary / Epic / Easter Egg unlocks
   if (ctx.totalCommits >= 2500) return 'mecha_rex'
+  if ((ctx.maintainedMergedPrs ?? 0) >= 200 && (ctx.securityContributions ?? 0) >= 2) return 'sentinel_prime'
   if ((ctx.externalMergedPrs ?? 0) >= 100) return 'valkyrie'
   if ((ctx.maintainedMergedPrs ?? 0) >= 100) return 'sentinel'
   if ((ctx.reviewedPrs ?? 0) >= 100) return 'arbiter'
@@ -116,6 +126,7 @@ export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   if ((ctx.releasesCount ?? 0) >= 25) return 'captain'
   if (ctx.languagesCount >= 10) return 'hydra'
   if (ctx.closedIssues >= 150) return 'cyber_golem'
+  if (ctx.committedOnFestival && ctx.totalCommits >= 500) return 'mimic_king'
   if (ctx.committedOnFestival) return 'mimic'
   if (ctx.isWeekendBuilder) return 'nomad'
   if (ctx.isStarredOrForked) return 'unicorn'

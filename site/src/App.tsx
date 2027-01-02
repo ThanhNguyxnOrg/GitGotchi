@@ -141,7 +141,7 @@ function getInitialDarkUi(): boolean {
 
 const MATCHER_LANGUAGES = Object.keys(LANGUAGE_TO_SPECIES)
 
-const RARITY_FILTERS: Array<'all' | Rarity> = ['all', 'common', 'rare', 'epic', 'legendary']
+const RARITY_FILTERS: Array<'all' | Rarity> = ['all', 'common', 'rare', 'epic', 'legendary', 'mythical']
 
 type SetupTab = 'workflow' | 'markdown' | 'picture'
 type DocsTab = 'unlocks' | 'evolution' | 'moods' | 'seasonal' | 'inputs'
@@ -165,8 +165,9 @@ function parseRoute(hash: string): PageRoute {
 }
 
 function tierBadgeClass(tier: string): string {
-  if (tier === 'Mythical') return 'badge-legendary'
-  if (tier === 'Legendary' || tier === 'Easter Egg') return 'badge-epic'
+  if (tier === 'Mythical') return 'badge-mythical'
+  if (tier === 'Legendary') return 'badge-legendary'
+  if (tier === 'Easter Egg') return 'badge-epic'
   return ''
 }
 

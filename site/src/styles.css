@@ -1203,6 +1203,12 @@ section[id] {
   color: #f5b400;
 }
 
+.badge-mythical {
+  border-color: rgba(255, 61, 142, 0.5);
+  background: rgba(255, 61, 142, 0.14);
+  color: #ff3d8e;
+}
+
 .badge-rare {
   border-color: rgba(61, 139, 255, 0.45);
   background: rgba(61, 139, 255, 0.14);
@@ -1215,6 +1221,10 @@ section[id] {
 
 [data-theme='light'] .badge-legendary {
   color: #a16207;
+}
+
+[data-theme='light'] .badge-mythical {
+  color: #be185d;
 }
 
 [data-theme='light'] .badge-rare {
