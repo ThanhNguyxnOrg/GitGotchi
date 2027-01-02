@@ -7,16 +7,19 @@
 > **A zero-config GitHub Action that renders a living `32×32` pixel-art virtual pet SVG for your GitHub Profile README.**
 
 <div align="center">
-  <img src="gallery/theme_minimal-dark.svg" alt="GitGotchi Card Preview" width="360" />
-  <br />
-  <img src="gallery/compact_cyberpunk.svg" alt="GitGotchi Compact Preview" width="220" />
+  <img src="docs/social-preview.png" alt="GitGotchi" width="640" />
+  <br /><br />
+  <a href="https://thanhnguyxn.cv/GitGotchi/"><strong>Live Studio &amp; Docs</strong></a> ·
+  <a href="GALLERY.md"><strong>54-Species Gallery</strong></a> ·
+  <a href="docs/GUIDE.md"><strong>Reference Guide</strong></a>
 </div>
 
 ---
 
 ## ✨ What's New in v3.0.0
 
-- **Unified `32×32` pixel-art engine**: every pet, mood face, accessory, and weather effect shares one crisp `32×32` grid with `shape-rendering="crispEdges"`.
+- **54 distinct full-color `32×32` pixel pets**: language mascots (including `Blood`, `Mojo`, `Gleam`, `Zig`, `Nix`, `Vue`, `Svelte`, `SQL`, `Solidity`, `GraphQL`, `Terraform`, `PowerShell`, `Jupyter`, `Astro`, `OCaml`, `Erlang`, `GDScript`) plus 10 Mythical/Legendary/Easter Egg unlocks.
+- **100% auto-detected**: no manual `pet:` override — GitGotchi reads your repos (skipping forks/archived), byte-weighted languages, commits, PRs, issues, stars, and streak automatically.
 - **Lightweight Camo-safe SVGs**: horizontal run-length `<path>` encoding, built-in `5×7` bitmap font (zero external fonts, zero `<script>`), and stepped CSS/SMIL animations (`static: 'true'` supported).
 - **Two layouts**: `card` (`360×140`) for hero profile sections and `compact` (`220×40`) to sit cleanly next to `shields.io` badges.
 - **6 public themes**: `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, and `lcd-retro` (4-shade monochrome GameBoy palette that automatically inverts when your pet turns into a Ghost).
@@ -102,7 +105,7 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
 
 ## 🦁 Pet Roster, Themes & Moods
 
-👉 **[View the full 32×32 Gallery here](GALLERY.md)** — **38 species** (language pets + Easter Egg `unicorn` for starring/forking + Legendary & Mythical unlocks), **6 themes**, **6 moods**, and **4 seasonal pixel accessories**.
+👉 **[View the full 54-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxn.cv/GitGotchi/)**
 
 ---
 
@@ -114,6 +117,7 @@ npm run typecheck   # tsc --noEmit
 npm test            # vitest run
 npm run build       # esbuild -> dist/index.js
 npm run gallery     # regenerate gallery/*.svg previews
+npm run docs:sync   # auto-sync GALLERY.md & docs/GUIDE.md
 ```
 
 ---
