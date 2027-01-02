@@ -22,6 +22,7 @@ import {
   SEASONAL_CATALOG,
   UNLOCK_RULES,
 } from '@gitgotchi/domain/metadata'
+import { LANGUAGE_TO_SPECIES } from '@gitgotchi/domain/species'
 import {
   ACCESSORIES,
   MOODS,
@@ -50,6 +51,27 @@ const WEATHERS: { id: Weather; label: string }[] = [
   { id: 'fireflies', label: 'Fireflies' },
   { id: 'stars', label: 'Stars' },
 ]
+
+const MARQUEE_SPECIES: SpeciesId[] = [
+  'blood',
+  'pysnek',
+  'rustling',
+  'coffee',
+  'whale',
+  'vue',
+  'gleam',
+  'sql',
+  'nix',
+  'gdscript',
+  'solidity',
+  'graphql',
+  'terraform',
+  'jupyter',
+  'astro',
+  'ocaml',
+]
+
+const MATCHER_LANGUAGES = Object.keys(LANGUAGE_TO_SPECIES)
 
 const RARITY_FILTERS: Array<'all' | Rarity> = ['all', 'common', 'rare', 'epic', 'legendary']
 
@@ -113,6 +135,8 @@ export function App() {
 
   const [rarityFilter, setRarityFilter] = useState<'all' | Rarity>('all')
   const [query, setQuery] = useState('')
+  const [heroTheme, setHeroTheme] = useState<ThemeId>('cyberpunk')
+  const [matcherLang, setMatcherLang] = useState<string>('Python')
   const [docsTab, setDocsTab] = useState<DocsTab>('unlocks')
   const [setupTab, setSetupTab] = useState<SetupTab>('workflow')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
@@ -120,7 +144,7 @@ export function App() {
   const heroMainSvg = useMemo(
     () =>
       renderBadge({
-        theme: 'cyberpunk',
+        theme: heroTheme,
         layout: 'card',
         species: 'unicorn',
         stage: 'adult',
@@ -130,12 +154,33 @@ export function App() {
         xpMax: 400,
         streak: 21,
         best: 48,
-        weather: 'stars',
+        weather: heroTheme === 'cyberpunk' || heroTheme === 'synthwave' ? 'stars' : 'none',
         minis: ['STARRED'],
         animate: true,
         clipId: 'hero-main-clip',
       }),
-    [],
+    [heroTheme],
+  )
+
+  const matcherSpecies = LANGUAGE_TO_SPECIES[matcherLang] ?? 'cat'
+  const matcherSvg = useMemo(
+    () =>
+      renderBadge({
+        theme: darkUi ? 'minimal-dark' : 'minimal-light',
+        layout: 'card',
+        species: matcherSpecies,
+        stage: 'adult',
+        mood: 'happy',
+        level: 22,
+        xp: 290,
+        xpMax: 400,
+        streak: 14,
+        best: 28,
+        minis: ['100+', '7D'],
+        animate: true,
+        clipId: 'matcher-clip',
+      }),
+    [matcherSpecies, darkUi],
   )
 
   const heroLeftSvg = useMemo(
@@ -435,9 +480,54 @@ jobs:
                     <div dangerouslySetInnerHTML={{ __html: heroCompactA }} />
                     <div dangerouslySetInnerHTML={{ __html: heroCompactB }} />
                   </div>
+                  <div className="hero-theme-bar" role="group" aria-label="Preview hero theme">
+                    {(['cyberpunk', 'minimal-dark', 'lcd-retro', 'synthwave', 'nature'] as ThemeId[]).map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        className="hero-theme-btn mono"
+                        data-active={heroTheme === t}
+                        onClick={() => setHeroTheme(t)}
+                      >
+                        {t === 'minimal-dark' ? 'dark' : t === 'lcd-retro' ? 'lcd' : t}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>
+
+            {/* Infinite Species Marquee */}
+            <div className="marquee-band" aria-label="Featured species showcase">
+              <div className="marquee-track">
+                {[...MARQUEE_SPECIES, ...MARQUEE_SPECIES].map((spId, idx) => {
+                  const svg = renderBadge({
+                    theme: darkUi ? 'minimal-dark' : 'minimal-light',
+                    layout: 'compact',
+                    species: spId,
+                    stage: 'adult',
+                    mood: 'happy',
+                    level: 16,
+                    xp: 260,
+                    xpMax: 400,
+                    streak: 12,
+                    animate: false,
+                    clipId: `mq-${spId}-${idx}`,
+                  })
+                  return (
+                    <button
+                      key={`${spId}-${idx}`}
+                      type="button"
+                      className="marquee-item"
+                      onClick={() => jumpToPlayground(spId)}
+                      title={`Preview ${SPECIES[spId].name}`}
+                    >
+                      <div dangerouslySetInnerHTML={{ __html: svg }} />
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
 
             <section id="overview" className="section">
           <div className="container">
@@ -498,6 +588,60 @@ jobs:
                 <span className="step-num mono">03 · EMBED IN README</span>
                 <h3>Show it off everywhere</h3>
                 <p>Use <code className="mono">card</code> (360×140) or <code className="mono">compact</code> (220×40), with light/dark <code className="mono">&lt;picture&gt;</code> support.</p>
+              </div>
+            </div>
+
+            {/* Interactive Language Matcher */}
+            <div style={{ marginTop: 40 }} className="matcher-card">
+              <div>
+                <span className="section-kicker mono">Auto-Detect Preview</span>
+                <h2 style={{ fontSize: 'clamp(22px, 2.8vw, 30px)', marginBottom: 10 }}>
+                  Which pet matches your stack?
+                </h2>
+                <p style={{ margin: '0 0 18px', fontSize: 14, color: 'var(--ink-muted)' }}>
+                  GitGotchi never lets users manually pick a pet in the Action — it reads your top
+                  language by bytes (skipping forks and archived repos). Pick a language below to preview.
+                </p>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <select
+                    className="select-input"
+                    style={{ maxWidth: 220 }}
+                    value={matcherLang}
+                    onChange={(e) => setMatcherLang(e.target.value)}
+                    aria-label="Choose a programming language"
+                  >
+                    {MATCHER_LANGUAGES.map((lang) => (
+                      <option key={lang} value={lang}>
+                        {lang}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => jumpToPlayground(matcherSpecies)}
+                  >
+                    <span>Customize in Studio</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              </div>
+              <div className="matcher-preview" dangerouslySetInnerHTML={{ __html: matcherSvg }} />
+            </div>
+
+            {/* Closing CTA */}
+            <div className="cta-band">
+              <img src="./logo.png" alt="GitGotchi mascot" className="cta-mascot" />
+              <h2>Put a living pet on your README.</h2>
+              <p>Zero hosting, MIT licensed, and 100% auto-detected from your real GitHub activity.</p>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginTop: 6 }}>
+                <button type="button" className="btn btn-primary btn-lg" onClick={() => navigate('docs')}>
+                  <span>Read Setup Guide</span>
+                  <ArrowRight size={16} />
+                </button>
+                <button type="button" className="btn btn-lg" onClick={() => navigate('roster')}>
+                  <span>See all {SPECIES_LIST.length} species</span>
+                </button>
               </div>
             </div>
           </div>
