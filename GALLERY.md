@@ -19,6 +19,14 @@ All previews below are generated directly from `src/svg/renderer.ts` via `npm ru
 | :---: | :---: | :---: |
 | ![nature](gallery/theme_nature.svg) | ![synthwave](gallery/theme_synthwave.svg) | ![lcd-retro](gallery/theme_lcd-retro.svg) |
 
+| `aquarium` | `sakura` | `nebula` |
+| :---: | :---: | :---: |
+| ![aquarium](gallery/theme_aquarium.svg) | ![sakura](gallery/theme_sakura.svg) | ![nebula](gallery/theme_nebula.svg) |
+
+| `cozy-workshop` | `enchanted-forest` | `arcade` |
+| :---: | :---: | :---: |
+| ![cozy-workshop](gallery/theme_cozy-workshop.svg) | ![enchanted-forest](gallery/theme_enchanted-forest.svg) | ![arcade](gallery/theme_arcade.svg) |
+
 ---
 
 ## 📏 Compact Layout (`compact` 220×40)
@@ -30,6 +38,14 @@ All previews below are generated directly from `src/svg/renderer.ts` via `npm ru
 | `nature` | `synthwave` | `lcd-retro` |
 | :---: | :---: | :---: |
 | ![compact nature](gallery/compact_nature.svg) | ![compact synthwave](gallery/compact_synthwave.svg) | ![compact lcd-retro](gallery/compact_lcd-retro.svg) |
+
+| `aquarium` | `sakura` | `nebula` |
+| :---: | :---: | :---: |
+| ![compact aquarium](gallery/compact_aquarium.svg) | ![compact sakura](gallery/compact_sakura.svg) | ![compact nebula](gallery/compact_nebula.svg) |
+
+| `cozy-workshop` | `enchanted-forest` | `arcade` |
+| :---: | :---: | :---: |
+| ![compact cozy-workshop](gallery/compact_cozy-workshop.svg) | ![compact enchanted-forest](gallery/compact_enchanted-forest.svg) | ![compact arcade](gallery/compact_arcade.svg) |
 
 ---
 

@@ -25526,6 +25526,108 @@ var THEMES = {
       accentText: "#0F380F",
       ground: "#8BAC0F"
     }
+  },
+  aquarium: {
+    id: "aquarium",
+    label: "Aquarium",
+    note: "Deep ocean blue with coral reef, rising bubbles, and sandy seafloor.",
+    tokens: {
+      surface: "#0B253A",
+      habitat: "#082F49",
+      border: "#0EA5E9",
+      textPrimary: "#E0F2FE",
+      textMuted: "#7DD3FC",
+      xpFill: "#22D3EE",
+      xpBg: "#164E63",
+      accent: "#06B6D4",
+      accentText: "#042F2E",
+      ground: "#E7C99B"
+    }
+  },
+  sakura: {
+    id: "sakura",
+    label: "Sakura",
+    note: "Pastel blossom garden with hanging sakura branches and drifting petals.",
+    tokens: {
+      surface: "#FFF5F7",
+      habitat: "#FCE7F3",
+      border: "#F472B6",
+      textPrimary: "#500724",
+      textMuted: "#9D174D",
+      xpFill: "#EC4899",
+      xpBg: "#FBCFE8",
+      accent: "#DB2777",
+      accentText: "#FFFFFF",
+      ground: "#86EFAC"
+    }
+  },
+  nebula: {
+    id: "nebula",
+    label: "Nebula",
+    note: "Deep space cosmic clouds with a glowing ringed planet and starfield.",
+    tokens: {
+      surface: "#120926",
+      habitat: "#1B0D3B",
+      border: "#A855F7",
+      textPrimary: "#F3E8FF",
+      textMuted: "#C084FC",
+      xpFill: "#38BDF8",
+      xpBg: "#2E1065",
+      accent: "#E879F9",
+      accentText: "#1E1B4B",
+      ground: "#3B0764"
+    }
+  },
+  "cozy-workshop": {
+    id: "cozy-workshop",
+    label: "Cozy Workshop",
+    note: "Warm evening desk with amber lamp glow, monitor screen, and wood grain.",
+    tokens: {
+      surface: "#1E1B18",
+      habitat: "#27231E",
+      border: "#D97706",
+      textPrimary: "#FEF3C7",
+      textMuted: "#FCD34D",
+      xpFill: "#F59E0B",
+      xpBg: "#3F342A",
+      accent: "#EA580C",
+      accentText: "#FFFBEB",
+      ground: "#78350F"
+    }
+  },
+  "enchanted-forest": {
+    id: "enchanted-forest",
+    label: "Enchanted Forest",
+    note: "Emerald twilight woods with glowing mushrooms and dark pine silhouettes.",
+    tokens: {
+      surface: "#081C15",
+      habitat: "#06261A",
+      border: "#10B981",
+      textPrimary: "#ECFDF5",
+      textMuted: "#6EE7B7",
+      xpFill: "#34D399",
+      xpBg: "#064E3B",
+      accent: "#22D3EE",
+      accentText: "#022C22",
+      ground: "#14532D"
+    }
+  },
+  arcade: {
+    id: "arcade",
+    label: "Arcade",
+    note: "Retro neon game room with arcade cabinet silhouette and glowing grid.",
+    tokens: {
+      surface: "#0C0A1E",
+      habitat: "#140F33",
+      border: "#F43F5E",
+      textPrimary: "#FEF08A",
+      textMuted: "#67E8F9",
+      xpFill: "#22C55E",
+      xpBg: "#1E1B4B",
+      accent: "#F43F5E",
+      accentText: "#FFFFFF",
+      ground: "#22D3EE"
+    }
   }
 };
 function normalizeThemeId(raw) {
@@ -30993,6 +31095,31 @@ function renderScenery(theme, x, y, w, h, floorY, s) {
     const tufts = s >= 3 ? [4, 22, 46, 88, 104].map((gx) => `<rect x="${x + gx}" y="${floorY - 3}" width="3" height="3" fill="${t.ground}"/>`).join("") : "";
     const flowers = s >= 3 ? `<path d="M${x + 9} ${floorY + 3}h3v3h-3z M${x + 100} ${floorY + 4}h3v3h-3z" fill="${t.accent}"/><path d="M${x + 30} ${floorY + 5}h3v3h-3z M${x + 80} ${floorY + 2}h3v3h-3z" fill="#FFFFFF"/>` : "";
     return `<g>${clouds}<rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}"/>${tufts}${flowers}</g>`;
+  }
+  if (id === "aquarium") {
+    const coral = s >= 3 ? `<rect x="${x + 8}" y="${floorY - 14}" width="6" height="14" fill="#FB7185"/><rect x="${x + 14}" y="${floorY - 10}" width="4" height="10" fill="#F43F5E"/><rect x="${x + 96}" y="${floorY - 16}" width="6" height="16" fill="#FB923C"/><rect x="${x + 102}" y="${floorY - 11}" width="5" height="11" fill="#F97316"/><rect x="${x + 24}" y="${y + 22}" width="4" height="4" fill="#BAE6FD" opacity="0.7"/><rect x="${x + 88}" y="${y + 14}" width="5" height="5" fill="#BAE6FD" opacity="0.7"/><rect x="${x + 76}" y="${y + 34}" width="3" height="3" fill="#7DD3FC" opacity="0.8"/>` : "";
+    return `<g>${coral}<rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="#FDE68A"/></g>`;
+  }
+  if (id === "sakura") {
+    const branch = s >= 3 ? `<rect x="${x + 62}" y="${y + 6}" width="54" height="4" fill="#78350F"/><rect x="${x + 76}" y="${y + 10}" width="18" height="3" fill="#78350F"/><rect x="${x + 64}" y="${y + 2}" width="14" height="10" fill="#F9A8D4"/><rect x="${x + 82}" y="${y + 4}" width="18" height="12" fill="#F472B6"/><rect x="${x + 100}" y="${y + 1}" width="14" height="10" fill="#FBCFE8"/><rect x="${x + 16}" y="${y + 20}" width="4" height="4" fill="#F472B6"/><rect x="${x + 42}" y="${y + 34}" width="3" height="3" fill="#F9A8D4"/><rect x="${x + 90}" y="${y + 42}" width="4" height="3" fill="#FBCFE8"/>` : "";
+    return `<g>${branch}<rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="#4ADE80"/></g>`;
+  }
+  if (id === "nebula") {
+    const planet = s >= 3 ? `<rect x="${x + 2}" y="${y + 10}" width="44" height="24" fill="#6D28D9" opacity="0.22"/><rect x="${x + 72}" y="${y + 30}" width="40" height="24" fill="#EC4899" opacity="0.18"/><rect x="${x + 82}" y="${y + 10}" width="18" height="18" fill="#A855F7"/><rect x="${x + 85}" y="${y + 8}" width="12" height="22" fill="#C084FC"/><rect x="${x + 75}" y="${y + 18}" width="32" height="3" fill="#38BDF8" opacity="0.85"/><rect x="${x + 14}" y="${y + 12}" width="2" height="2" fill="#FFFFFF"/><rect x="${x + 48}" y="${y + 8}" width="2" height="2" fill="#FDE047"/><rect x="${x + 28}" y="${y + 36}" width="2" height="2" fill="#BAE6FD"/>` : "";
+    return `<g>${planet}<rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="#C084FC"/></g>`;
+  }
+  if (id === "cozy-workshop") {
+    const studio = s >= 3 ? `<rect x="${x + 80}" y="${y + 10}" width="28" height="30" fill="#0F172A"/><rect x="${x + 82}" y="${y + 12}" width="24" height="26" fill="#1E293B"/><rect x="${x + 88}" y="${y + 18}" width="3" height="3" fill="#FDE047"/><rect x="${x + 12}" y="${y + 10}" width="14" height="4" fill="#F59E0B"/><rect x="${x + 10}" y="${y + 14}" width="18" height="10" fill="#FDE68A" opacity="0.16"/><rect x="${x + 18}" y="${y + 14}" width="2" height="22" fill="#78350F"/><rect x="${x + 92}" y="${floorY - 12}" width="8" height="12" fill="#EA580C"/><rect x="${x + 90}" y="${floorY - 18}" width="12" height="6" fill="#22C55E"/>` : "";
+    return `<g>${studio}<rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="#D97706"/></g>`;
+  }
+  if (id === "enchanted-forest") {
+    const woods = s >= 3 ? `<rect x="${x + 6}" y="${y + 12}" width="12" height="${floorY - y - 12}" fill="#052E16"/><rect x="${x + 96}" y="${y + 8}" width="14" height="${floorY - y - 8}" fill="#052E16"/><rect x="${x + 14}" y="${floorY - 12}" width="4" height="12" fill="#DCFCE7"/><rect x="${x + 10}" y="${floorY - 18}" width="12" height="6" fill="#22D3EE"/><rect x="${x + 13}" y="${floorY - 16}" width="2" height="2" fill="#FFFFFF"/><rect x="${x + 88}" y="${floorY - 10}" width="4" height="10" fill="#F3E8FF"/><rect x="${x + 85}" y="${floorY - 15}" width="10" height="5" fill="#A855F7"/><rect x="${x + 56}" y="${y + 22}" width="3" height="3" fill="#6EE7B7"/>` : "";
+    return `<g>${woods}<rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="${t.ground}"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="#10B981"/></g>`;
+  }
+  if (id === "arcade") {
+    const cab = s >= 3 ? `<rect x="${x + 86}" y="${floorY - 40}" width="24" height="40" fill="#1E1B4B"/><rect x="${x + 88}" y="${floorY - 38}" width="20" height="6" fill="#F43F5E"/><rect x="${x + 89}" y="${floorY - 30}" width="18" height="14" fill="#0EA5E9"/><rect x="${x + 91}" y="${floorY - 28}" width="14" height="10" fill="#082F49"/><rect x="${x + 94}" y="${floorY - 24}" width="4" height="4" fill="#FACC15"/><rect x="${x + 88}" y="${floorY - 14}" width="20" height="3" fill="#22D3EE"/><rect x="${x + 12}" y="${y + 12}" width="18" height="6" fill="#22C55E" opacity="0.25"/><rect x="${x + 14}" y="${y + 14}" width="14" height="2" fill="#4ADE80"/>` : "";
+    const grid = s >= 3 ? `<rect x="${x}" y="${floorY + 5}" width="${w}" height="1" fill="#F43F5E" opacity="0.5"/>` + [0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="${x + 6 + i * 17}" y="${floorY}" width="1" height="${floorH}" fill="#F43F5E" opacity="0.45"/>`).join("") : "";
+    return `<g>${cab}<rect x="${x}" y="${floorY}" width="${w}" height="${floorH}" fill="#0C0A1E"/><rect x="${x}" y="${floorY}" width="${w}" height="${s >= 3 ? 2 : 1}" fill="${t.ground}"/>${grid}</g>`;
   }
   if (theme.lcd) {
     let d = "";

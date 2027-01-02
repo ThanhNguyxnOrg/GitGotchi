@@ -6,6 +6,12 @@ export type ThemeId =
   | 'synthwave'
   | 'lcd-retro'
   | 'lcd-retro-inverted'
+  | 'aquarium'
+  | 'sakura'
+  | 'nebula'
+  | 'cozy-workshop'
+  | 'enchanted-forest'
+  | 'arcade'
 
 export type ThemeTokens = {
   surface: string
@@ -151,6 +157,108 @@ export const THEMES: Record<ThemeId, Theme> = {
       ground: '#8BAC0F',
     },
   },
+  aquarium: {
+    id: 'aquarium',
+    label: 'Aquarium',
+    note: 'Deep ocean blue with coral reef, rising bubbles, and sandy seafloor.',
+    tokens: {
+      surface: '#0B253A',
+      habitat: '#082F49',
+      border: '#0EA5E9',
+      textPrimary: '#E0F2FE',
+      textMuted: '#7DD3FC',
+      xpFill: '#22D3EE',
+      xpBg: '#164E63',
+      accent: '#06B6D4',
+      accentText: '#042F2E',
+      ground: '#E7C99B',
+    },
+  },
+  sakura: {
+    id: 'sakura',
+    label: 'Sakura',
+    note: 'Pastel blossom garden with hanging sakura branches and drifting petals.',
+    tokens: {
+      surface: '#FFF5F7',
+      habitat: '#FCE7F3',
+      border: '#F472B6',
+      textPrimary: '#500724',
+      textMuted: '#9D174D',
+      xpFill: '#EC4899',
+      xpBg: '#FBCFE8',
+      accent: '#DB2777',
+      accentText: '#FFFFFF',
+      ground: '#86EFAC',
+    },
+  },
+  nebula: {
+    id: 'nebula',
+    label: 'Nebula',
+    note: 'Deep space cosmic clouds with a glowing ringed planet and starfield.',
+    tokens: {
+      surface: '#120926',
+      habitat: '#1B0D3B',
+      border: '#A855F7',
+      textPrimary: '#F3E8FF',
+      textMuted: '#C084FC',
+      xpFill: '#38BDF8',
+      xpBg: '#2E1065',
+      accent: '#E879F9',
+      accentText: '#1E1B4B',
+      ground: '#3B0764',
+    },
+  },
+  'cozy-workshop': {
+    id: 'cozy-workshop',
+    label: 'Cozy Workshop',
+    note: 'Warm evening desk with amber lamp glow, monitor screen, and wood grain.',
+    tokens: {
+      surface: '#1E1B18',
+      habitat: '#27231E',
+      border: '#D97706',
+      textPrimary: '#FEF3C7',
+      textMuted: '#FCD34D',
+      xpFill: '#F59E0B',
+      xpBg: '#3F342A',
+      accent: '#EA580C',
+      accentText: '#FFFBEB',
+      ground: '#78350F',
+    },
+  },
+  'enchanted-forest': {
+    id: 'enchanted-forest',
+    label: 'Enchanted Forest',
+    note: 'Emerald twilight woods with glowing mushrooms and dark pine silhouettes.',
+    tokens: {
+      surface: '#081C15',
+      habitat: '#06261A',
+      border: '#10B981',
+      textPrimary: '#ECFDF5',
+      textMuted: '#6EE7B7',
+      xpFill: '#34D399',
+      xpBg: '#064E3B',
+      accent: '#22D3EE',
+      accentText: '#022C22',
+      ground: '#14532D',
+    },
+  },
+  arcade: {
+    id: 'arcade',
+    label: 'Arcade',
+    note: 'Retro neon game room with arcade cabinet silhouette and glowing grid.',
+    tokens: {
+      surface: '#0C0A1E',
+      habitat: '#140F33',
+      border: '#F43F5E',
+      textPrimary: '#FEF08A',
+      textMuted: '#67E8F9',
+      xpFill: '#22C55E',
+      xpBg: '#1E1B4B',
+      accent: '#F43F5E',
+      accentText: '#FFFFFF',
+      ground: '#22D3EE',
+    },
+  },
 }
 
 export const PUBLIC_THEMES: ThemeId[] = [
@@ -160,6 +268,12 @@ export const PUBLIC_THEMES: ThemeId[] = [
   'nature',
   'synthwave',
   'lcd-retro',
+  'aquarium',
+  'sakura',
+  'nebula',
+  'cozy-workshop',
+  'enchanted-forest',
+  'arcade',
 ]
 
 export function normalizeThemeId(raw: string | undefined): ThemeId {

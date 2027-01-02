@@ -13,6 +13,18 @@ import { PUBLIC_THEMES } from '../src/svg/tokens'
 
 const root = process.cwd()
 
+function renderThemeGrid(prefix: string, cols = 3): string {
+  const lines: string[] = []
+  for (let i = 0; i < PUBLIC_THEMES.length; i += cols) {
+    const chunk = PUBLIC_THEMES.slice(i, i + cols)
+    lines.push(`| ${chunk.map((t) => `\`${t}\``).join(' | ')} |`)
+    lines.push(`| ${chunk.map(() => ':---:').join(' | ')} |`)
+    lines.push(`| ${chunk.map((t) => `![${prefix ? `${prefix} ` : ''}${t}](gallery/${prefix ? `${prefix}_` : 'theme_'}${t}.svg)`).join(' | ')} |`)
+    lines.push('')
+  }
+  return lines.join('\n')
+}
+
 function writeGalleryMd() {
   const specials = SPECIES_LIST.filter((s) => s.rarity !== 'common')
   const commons = SPECIES_LIST.filter((s) => s.rarity === 'common')
@@ -46,26 +58,12 @@ All previews below are generated directly from \`src/svg/renderer.ts\` via \`npm
 
 ## 🌈 Themes (\`card\` 360×140)
 
-| ${PUBLIC_THEMES.slice(0, 3).map((t) => `\`${t}\``).join(' | ')} |
-| :---: | :---: | :---: |
-| ${PUBLIC_THEMES.slice(0, 3).map((t) => `![${t}](gallery/theme_${t}.svg)`).join(' | ')} |
-
-| ${PUBLIC_THEMES.slice(3, 6).map((t) => `\`${t}\``).join(' | ')} |
-| :---: | :---: | :---: |
-| ${PUBLIC_THEMES.slice(3, 6).map((t) => `![${t}](gallery/theme_${t}.svg)`).join(' | ')} |
-
+${renderThemeGrid('', 3)}
 ---
 
 ## 📏 Compact Layout (\`compact\` 220×40)
 
-| ${PUBLIC_THEMES.slice(0, 3).map((t) => `\`${t}\``).join(' | ')} |
-| :---: | :---: | :---: |
-| ${PUBLIC_THEMES.slice(0, 3).map((t) => `![compact ${t}](gallery/compact_${t}.svg)`).join(' | ')} |
-
-| ${PUBLIC_THEMES.slice(3, 6).map((t) => `\`${t}\``).join(' | ')} |
-| :---: | :---: | :---: |
-| ${PUBLIC_THEMES.slice(3, 6).map((t) => `![compact ${t}](gallery/compact_${t}.svg)`).join(' | ')} |
-
+${renderThemeGrid('compact', 3)}
 ---
 
 ## 🎭 Moods
