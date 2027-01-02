@@ -3,6 +3,7 @@ import { applyCustomMoodOverlay, CUSTOM_SPRITES_32 } from './custom-32'
 import { FULL_COLOR_SPRITES_32 } from './wave1-exact'
 import { WAVE2_SPRITES_32 } from './wave2-exact'
 import { WAVE3A_SPRITES_32 } from './wave3a-exact'
+import { WAVE3B_SPRITES_32 } from './wave3b-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -533,7 +534,11 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
   }
 
   // Prefer high-craft full-color 32x32 reference sprites when available
-  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species]
+  const exact =
+    FULL_COLOR_SPRITES_32[species] ??
+    WAVE2_SPRITES_32[species] ??
+    WAVE3A_SPRITES_32[species] ??
+    WAVE3B_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]
