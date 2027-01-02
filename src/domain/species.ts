@@ -41,6 +41,15 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
   TSQL: 'sql',
   Nix: 'nix',
   GDScript: 'gdscript',
+  // Wave 6 — popular GitHub languages
+  Solidity: 'solidity',
+  GraphQL: 'graphql',
+  HCL: 'terraform',
+  PowerShell: 'powershell',
+  'Jupyter Notebook': 'jupyter',
+  Astro: 'astro',
+  OCaml: 'ocaml',
+  Erlang: 'erlang',
 }
 
 export type SpeciesUnlockContext = {

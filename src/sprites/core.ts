@@ -6,6 +6,7 @@ import { WAVE3A_SPRITES_32 } from './wave3a-exact'
 import { WAVE3B_SPRITES_32 } from './wave3b-exact'
 import { WAVE4_SPRITES_32 } from './wave4-exact'
 import { WAVE5_SPRITES_32 } from './wave5-exact'
+import { WAVE6_SPRITES_32 } from './wave6-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -50,6 +51,15 @@ export type SpeciesId =
   | 'sql'
   | 'nix'
   | 'gdscript'
+  // Wave 6 — popular GitHub languages
+  | 'solidity'
+  | 'graphql'
+  | 'terraform'
+  | 'powershell'
+  | 'jupyter'
+  | 'astro'
+  | 'ocaml'
+  | 'erlang'
   // Special / Easter Egg / Legendary / Mythical
   | 'unicorn'
   | 'dragon'
@@ -389,6 +399,71 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['antenna'],
     pal: { ...base, o: '#1A2D42', d: '#2F5C86', b: '#478CBF', l: '#B0E0FF', a: '#6EE7FF', A: '#1A2D42' },
   },
+  // --- Wave 6: Popular GitHub Languages ---
+  solidity: {
+    id: 'solidity',
+    name: 'SOLRHINO',
+    lang: 'Solidity',
+    rarity: 'common',
+    features: ['horns'],
+    pal: { ...base, o: '#2C2342', d: '#5B4C82', b: '#8C7BB8', l: '#E3D7FF', a: '#627EEA', A: '#2C2342' },
+  },
+  graphql: {
+    id: 'graphql',
+    name: 'GRAPHFLY',
+    lang: 'GraphQL',
+    rarity: 'common',
+    features: ['wings'],
+    pal: { ...base, o: '#6B0047', d: '#B5007A', b: '#E10098', l: '#FFC2EA', a: '#FF6BD6', A: '#6B0047' },
+  },
+  terraform: {
+    id: 'terraform',
+    name: 'TERRABEAVER',
+    lang: 'HCL',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#3D2414', d: '#6E4226', b: '#A66A43', l: '#E6B89C', a: '#7B42BC', A: '#3D2414' },
+  },
+  powershell: {
+    id: 'powershell',
+    name: 'PSHARK',
+    lang: 'PowerShell',
+    rarity: 'common',
+    features: ['tail'],
+    pal: { ...base, o: '#011638', d: '#013A7A', b: '#0E64B5', l: '#A3E4FF', a: '#38BDF8', A: '#011638' },
+  },
+  jupyter: {
+    id: 'jupyter',
+    name: 'JUPYPANDA',
+    lang: 'Jupyter',
+    rarity: 'common',
+    features: ['round'],
+    pal: { ...base, o: '#1F242D', d: '#C8560F', b: '#F37626', l: '#FFFFFF', a: '#F37626', A: '#1F242D' },
+  },
+  astro: {
+    id: 'astro',
+    name: 'ASTROPOD',
+    lang: 'Astro',
+    rarity: 'common',
+    features: ['wings'],
+    pal: { ...base, o: '#2C144D', d: '#CC3E00', b: '#FF5D01', l: '#FFE08A', a: '#7C3AED', A: '#2C144D' },
+  },
+  ocaml: {
+    id: 'ocaml',
+    name: 'OCAMLPANDA',
+    lang: 'OCaml',
+    rarity: 'common',
+    features: ['cat', 'tail'],
+    pal: { ...base, o: '#3E1C0A', d: '#9E3E0B', b: '#EC6813', l: '#FFF3E0', a: '#FFFFFF', A: '#3E1C0A' },
+  },
+  erlang: {
+    id: 'erlang',
+    name: 'ERLSEAL',
+    lang: 'Erlang',
+    rarity: 'common',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#4A0016', d: '#800426', b: '#A90533', l: '#FF99B3', a: '#D62857', A: '#4A0016' },
+  },
   // --- Special / Easter Egg / Legendary / Mythical ---
   unicorn: {
     id: 'unicorn',
@@ -616,7 +691,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE3A_SPRITES_32[species] ??
     WAVE3B_SPRITES_32[species] ??
     WAVE4_SPRITES_32[species] ??
-    WAVE5_SPRITES_32[species]
+    WAVE5_SPRITES_32[species] ??
+    WAVE6_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]
