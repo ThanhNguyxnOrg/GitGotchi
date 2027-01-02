@@ -443,8 +443,8 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: ThanhNguyxnOrg/GitGotchi@main
+      - uses: actions/checkout@v7
+      - uses: ThanhNguyxnOrg/GitGotchi@v${__APP_VERSION__.split('.')[0]}
         with:
           github_token: \${{ secrets.GITHUB_TOKEN }}
           username: \${{ github.repository_owner }}

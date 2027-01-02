@@ -51,7 +51,7 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Generate GitGotchi
         uses: ThanhNguyxnOrg/GitGotchi@v2 # Floating major tag — auto-receives v2.x updates (or use @main for latest)
