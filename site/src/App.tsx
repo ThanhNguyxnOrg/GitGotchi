@@ -453,7 +453,7 @@ jobs:
       - run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add dist/pet.svg
+          git add dist/pet.svg dist/state.json
           git commit -m "Update GitGotchi" || exit 0
           git push`,
     [theme, layout, species, isStatic],

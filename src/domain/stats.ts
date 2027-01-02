@@ -24,9 +24,10 @@ export function calculateStats(
   const totalXp = safeCommits * 10
   const xpMax = 400
   const rawLevel = Math.floor(totalXp / xpMax)
-  const level = options.isDead ? 0 : Math.min(999, rawLevel)
-  const xp = options.isDead ? 0 : totalXp % xpMax
-  const stage = options.isDead ? 'baby' : stageForLevel(level)
+  // Rest/Dormant (ghost) NEVER wipes lifetime level, XP, or evolution stage.
+  const level = Math.min(999, rawLevel)
+  const xp = totalXp % xpMax
+  const stage = stageForLevel(level)
 
   const minis: string[] = []
   if (safeCommits >= 1000) minis.push('1K+')

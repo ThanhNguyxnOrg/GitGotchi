@@ -1068,14 +1068,14 @@ var require_util = __commonJS({
         }
         const port = url.port != null ? url.port : url.protocol === "https:" ? 443 : 80;
         let origin = url.origin != null ? url.origin : `${url.protocol || ""}//${url.hostname || ""}:${port}`;
-        let path2 = url.path != null ? url.path : `${url.pathname || ""}${url.search || ""}`;
+        let path3 = url.path != null ? url.path : `${url.pathname || ""}${url.search || ""}`;
         if (origin[origin.length - 1] === "/") {
           origin = origin.slice(0, origin.length - 1);
         }
-        if (path2 && path2[0] !== "/") {
-          path2 = `/${path2}`;
+        if (path3 && path3[0] !== "/") {
+          path3 = `/${path3}`;
         }
-        return new URL(`${origin}${path2}`);
+        return new URL(`${origin}${path3}`);
       }
       if (!isHttpOrHttpsPrefixed(url.origin || url.protocol)) {
         throw new InvalidArgumentError("Invalid URL protocol: the URL must start with `http:` or `https:`.");
@@ -1526,39 +1526,39 @@ var require_diagnostics = __commonJS({
       });
       diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
         const {
-          request: { method, path: path2, origin }
+          request: { method, path: path3, origin }
         } = evt;
-        debuglog("sending request to %s %s/%s", method, origin, path2);
+        debuglog("sending request to %s %s/%s", method, origin, path3);
       });
       diagnosticsChannel.channel("undici:request:headers").subscribe((evt) => {
         const {
-          request: { method, path: path2, origin },
+          request: { method, path: path3, origin },
           response: { statusCode }
         } = evt;
         debuglog(
           "received response to %s %s/%s - HTTP %d",
           method,
           origin,
-          path2,
+          path3,
           statusCode
         );
       });
       diagnosticsChannel.channel("undici:request:trailers").subscribe((evt) => {
         const {
-          request: { method, path: path2, origin }
+          request: { method, path: path3, origin }
         } = evt;
-        debuglog("trailers received from %s %s/%s", method, origin, path2);
+        debuglog("trailers received from %s %s/%s", method, origin, path3);
       });
       diagnosticsChannel.channel("undici:request:error").subscribe((evt) => {
         const {
-          request: { method, path: path2, origin },
+          request: { method, path: path3, origin },
           error: error2
         } = evt;
         debuglog(
           "request to %s %s/%s errored - %s",
           method,
           origin,
-          path2,
+          path3,
           error2.message
         );
       });
@@ -1607,9 +1607,9 @@ var require_diagnostics = __commonJS({
         });
         diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
           const {
-            request: { method, path: path2, origin }
+            request: { method, path: path3, origin }
           } = evt;
-          debuglog("sending request to %s %s/%s", method, origin, path2);
+          debuglog("sending request to %s %s/%s", method, origin, path3);
         });
       }
       diagnosticsChannel.channel("undici:websocket:open").subscribe((evt) => {
@@ -1672,7 +1672,7 @@ var require_request = __commonJS({
     var kHandler = /* @__PURE__ */ Symbol("handler");
     var Request = class {
       constructor(origin, {
-        path: path2,
+        path: path3,
         method,
         body,
         headers,
@@ -1687,11 +1687,11 @@ var require_request = __commonJS({
         expectContinue,
         servername
       }, handler2) {
-        if (typeof path2 !== "string") {
+        if (typeof path3 !== "string") {
           throw new InvalidArgumentError("path must be a string");
-        } else if (path2[0] !== "/" && !(path2.startsWith("http://") || path2.startsWith("https://")) && method !== "CONNECT") {
+        } else if (path3[0] !== "/" && !(path3.startsWith("http://") || path3.startsWith("https://")) && method !== "CONNECT") {
           throw new InvalidArgumentError("path must be an absolute URL or start with a slash");
-        } else if (invalidPathRegex.test(path2)) {
+        } else if (invalidPathRegex.test(path3)) {
           throw new InvalidArgumentError("invalid request path");
         }
         if (typeof method !== "string") {
@@ -1757,7 +1757,7 @@ var require_request = __commonJS({
         this.completed = false;
         this.aborted = false;
         this.upgrade = upgrade || null;
-        this.path = query ? buildURL(path2, query) : path2;
+        this.path = query ? buildURL(path3, query) : path3;
         this.origin = origin;
         this.idempotent = idempotent == null ? method === "HEAD" || method === "GET" : idempotent;
         this.blocking = blocking == null ? false : blocking;
@@ -6462,7 +6462,7 @@ var require_client_h1 = __commonJS({
       return method !== "GET" && method !== "HEAD" && method !== "OPTIONS" && method !== "TRACE" && method !== "CONNECT";
     }
     function writeH1(client, request2) {
-      const { method, path: path2, host, upgrade, blocking, reset } = request2;
+      const { method, path: path3, host, upgrade, blocking, reset } = request2;
       let { body, headers, contentLength } = request2;
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH" || method === "QUERY" || method === "PROPFIND" || method === "PROPPATCH";
       if (util.isFormDataLike(body)) {
@@ -6543,7 +6543,7 @@ var require_client_h1 = __commonJS({
       if (blocking) {
         socket[kBlocking] = true;
       }
-      let header = `${method} ${path2} HTTP/1.1\r
+      let header = `${method} ${path3} HTTP/1.1\r
 `;
       if (typeof host === "string") {
         header += `host: ${host}\r
@@ -7072,7 +7072,7 @@ var require_client_h2 = __commonJS({
     }
     function writeH2(client, request2) {
       const session = client[kHTTP2Session];
-      const { method, path: path2, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
+      const { method, path: path3, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
       let { body } = request2;
       if (upgrade) {
         util.errorRequest(client, request2, new Error("Upgrade not supported for H2"));
@@ -7169,7 +7169,7 @@ var require_client_h2 = __commonJS({
         });
         return true;
       }
-      headers[HTTP2_HEADER_PATH] = path2;
+      headers[HTTP2_HEADER_PATH] = path3;
       headers[HTTP2_HEADER_SCHEME] = "https";
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH";
       if (body && typeof body.read === "function") {
@@ -7522,10 +7522,10 @@ var require_redirect_handler = __commonJS({
           return this.handler.onHeaders(statusCode, headers, resume, statusText);
         }
         const { origin, pathname, search } = util.parseURL(new URL(this.location, this.opts.origin && new URL(this.opts.path, this.opts.origin)));
-        const path2 = search ? `${pathname}${search}` : pathname;
+        const path3 = search ? `${pathname}${search}` : pathname;
         const crossOrigin = !this.opts.origin || new URL(this.opts.origin).origin !== origin;
         this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, crossOrigin);
-        this.opts.path = path2;
+        this.opts.path = path3;
         if (crossOrigin && this.opts.servername != null) {
           this.opts.servername = null;
         }
@@ -8767,10 +8767,10 @@ var require_proxy_agent = __commonJS({
         };
         const {
           origin,
-          path: path2 = "/",
+          path: path3 = "/",
           headers = {}
         } = opts;
-        opts.path = origin + path2;
+        opts.path = origin + path3;
         if (!("host" in headers) && !("Host" in headers)) {
           const { host } = new URL2(origin);
           headers.host = host;
@@ -10752,20 +10752,20 @@ var require_mock_utils = __commonJS({
       }
       return true;
     }
-    function safeUrl(path2) {
-      if (typeof path2 !== "string") {
-        return path2;
+    function safeUrl(path3) {
+      if (typeof path3 !== "string") {
+        return path3;
       }
-      const pathSegments = path2.split("?");
+      const pathSegments = path3.split("?");
       if (pathSegments.length !== 2) {
-        return path2;
+        return path3;
       }
       const qp = new URLSearchParams(pathSegments.pop());
       qp.sort();
       return [...pathSegments, qp.toString()].join("?");
     }
-    function matchKey(mockDispatch2, { path: path2, method, body, headers }) {
-      const pathMatch = matchValue(mockDispatch2.path, path2);
+    function matchKey(mockDispatch2, { path: path3, method, body, headers }) {
+      const pathMatch = matchValue(mockDispatch2.path, path3);
       const methodMatch = matchValue(mockDispatch2.method, method);
       const bodyMatch = typeof mockDispatch2.body !== "undefined" ? matchValue(mockDispatch2.body, body) : true;
       const headersMatch = matchHeaders(mockDispatch2, headers);
@@ -10787,7 +10787,7 @@ var require_mock_utils = __commonJS({
     function getMockDispatch(mockDispatches, key) {
       const basePath = key.query ? buildURL(key.path, key.query) : key.path;
       const resolvedPath = typeof basePath === "string" ? safeUrl(basePath) : basePath;
-      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path2 }) => matchValue(safeUrl(path2), resolvedPath));
+      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path3 }) => matchValue(safeUrl(path3), resolvedPath));
       if (matchedMockDispatches.length === 0) {
         throw new MockNotMatchedError(`Mock dispatch not matched for path '${resolvedPath}'`);
       }
@@ -10825,9 +10825,9 @@ var require_mock_utils = __commonJS({
       }
     }
     function buildKey(opts) {
-      const { path: path2, method, body, headers, query } = opts;
+      const { path: path3, method, body, headers, query } = opts;
       return {
-        path: path2,
+        path: path3,
         method,
         body,
         headers,
@@ -11290,10 +11290,10 @@ var require_pending_interceptors_formatter = __commonJS({
       }
       format(pendingInterceptors) {
         const withPrettyHeaders = pendingInterceptors.map(
-          ({ method, path: path2, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
+          ({ method, path: path3, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
             Method: method,
             Origin: origin,
-            Path: path2,
+            Path: path3,
             "Status code": statusCode,
             Persistent: persist ? PERSISTENT : NOT_PERSISTENT,
             Invocations: timesInvoked,
@@ -16181,9 +16181,9 @@ var require_util6 = __commonJS({
         }
       }
     }
-    function validateCookiePath(path2) {
-      for (let i = 0; i < path2.length; ++i) {
-        const code = path2.charCodeAt(i);
+    function validateCookiePath(path3) {
+      for (let i = 0; i < path3.length; ++i) {
+        const code = path3.charCodeAt(i);
         if (code < 32 || // exclude CTLs (0-31)
         code > 126 || // exclude DEL and non-ascii
         code === 59) {
@@ -19115,11 +19115,11 @@ var require_undici = __commonJS({
           if (typeof opts.path !== "string") {
             throw new InvalidArgumentError("invalid opts.path");
           }
-          let path2 = opts.path;
+          let path3 = opts.path;
           if (!opts.path.startsWith("/")) {
-            path2 = `/${path2}`;
+            path3 = `/${path3}`;
           }
-          url = new URL(util.parseOrigin(url).origin + path2);
+          url = new URL(util.parseOrigin(url).origin + path3);
         } else {
           if (!opts) {
             opts = typeof url === "object" ? url : {};
@@ -19963,8 +19963,8 @@ var require_lib = __commonJS({
 });
 
 // src/index.ts
-var import_node_fs = __toESM(require("node:fs"));
-var import_node_path = __toESM(require("node:path"));
+var import_node_fs2 = __toESM(require("node:fs"));
+var import_node_path2 = __toESM(require("node:path"));
 
 // node_modules/@actions/core/lib/command.js
 var os = __toESM(require("os"), 1);
@@ -20436,8 +20436,8 @@ var Context = class {
       if ((0, import_fs2.existsSync)(process.env.GITHUB_EVENT_PATH)) {
         this.payload = JSON.parse((0, import_fs2.readFileSync)(process.env.GITHUB_EVENT_PATH, { encoding: "utf8" }));
       } else {
-        const path2 = process.env.GITHUB_EVENT_PATH;
-        process.stdout.write(`GITHUB_EVENT_PATH ${path2} does not exist${import_os3.EOL}`);
+        const path3 = process.env.GITHUB_EVENT_PATH;
+        process.stdout.write(`GITHUB_EVENT_PATH ${path3} does not exist${import_os3.EOL}`);
       }
     }
     this.eventName = process.env.GITHUB_EVENT_NAME;
@@ -24936,6 +24936,103 @@ function resolveSpecies(ctx) {
   return LANGUAGE_TO_SPECIES[ctx.topLanguage] ?? "cat";
 }
 
+// src/domain/state.ts
+var import_node_fs = __toESM(require("node:fs"));
+var import_node_path = __toESM(require("node:path"));
+function resolveActiveAchievements(ctx) {
+  const earned = [];
+  if (ctx.totalCommits >= 5e3) earned.push("DRAGON");
+  else if (ctx.totalCommits >= 2500) earned.push("MECHA");
+  if ((ctx.securityContributions ?? 0) >= 5) earned.push("AEGIS");
+  if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1e3) earned.push("CHRONOS");
+  if ((ctx.mergedPrs ?? 0) >= 250) earned.push("THUNDER");
+  if ((ctx.streak ?? 0) >= 100) earned.push("LEVIATHAN");
+  if (ctx.totalStarsReceived >= 500) earned.push("CELESTIAL");
+  if (ctx.languagesCount >= 15) earned.push("POLYKING");
+  else if (ctx.languagesCount >= 10) earned.push("HYDRA");
+  if (ctx.activeReposCount >= 30) earned.push("KITSUNE");
+  if ((ctx.externalMergedPrs ?? 0) >= 100) earned.push("VALKYRIE");
+  if ((ctx.maintainedMergedPrs ?? 0) >= 100) earned.push("SENTINEL");
+  if ((ctx.reviewedPrs ?? 0) >= 100) earned.push("ARBITER");
+  if ((ctx.ossComments ?? 0) >= 50) earned.push("ORACLE");
+  if ((ctx.releasesCount ?? 0) >= 25) earned.push("CAPTAIN");
+  if (ctx.closedIssues >= 150) earned.push("GOLEM");
+  if (ctx.committedOnFestival) earned.push("MIMIC");
+  if (ctx.isWeekendBuilder) earned.push("NOMAD");
+  if (ctx.isStarredOrForked) earned.push("UNICORN");
+  if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) earned.push("VOID");
+  return earned;
+}
+function resolveLineage(ctx) {
+  if ((ctx.securityContributions ?? 0) >= 5 || (ctx.reviewedPrs ?? 0) >= 100) return "GUARDIAN";
+  if ((ctx.releasesCount ?? 0) >= 25 || (ctx.maintainedMergedPrs ?? 0) >= 100) return "ARCHITECT";
+  if (ctx.languagesCount >= 10 || (ctx.ossComments ?? 0) >= 50) return "SCHOLAR";
+  if ((ctx.externalMergedPrs ?? 0) >= 100 || ctx.isWeekendBuilder) return "EXPLORER";
+  if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) return "PHANTOM";
+  return "BUILDER";
+}
+function loadPetState(statePath) {
+  try {
+    if (!import_node_fs.default.existsSync(statePath)) return null;
+    const raw = JSON.parse(import_node_fs.default.readFileSync(statePath, "utf8"));
+    if (raw.version !== 1 || typeof raw.username !== "string") return null;
+    return {
+      version: 1,
+      username: raw.username,
+      bestStreak: Math.max(0, Number(raw.bestStreak ?? 0)),
+      peakLevel: Math.max(0, Number(raw.peakLevel ?? 0)),
+      lifetimeXp: Math.max(0, Number(raw.lifetimeXp ?? 0)),
+      activeLineage: raw.activeLineage ?? "BUILDER",
+      unlockedSpecies: Array.isArray(raw.unlockedSpecies) ? raw.unlockedSpecies : [],
+      activeAchievements: Array.isArray(raw.activeAchievements) ? raw.activeAchievements : [],
+      memories: Array.isArray(raw.memories) ? raw.memories.slice(-30) : [],
+      lastUpdated: typeof raw.lastUpdated === "string" ? raw.lastUpdated : (/* @__PURE__ */ new Date()).toISOString()
+    };
+  } catch {
+    return null;
+  }
+}
+function updatePetState(prev, input) {
+  const dateStr = input.now.toISOString().slice(0, 10);
+  const bestStreak = Math.max(prev?.bestStreak ?? 0, input.streak);
+  const peakLevel = Math.max(prev?.peakLevel ?? 0, input.level);
+  const lifetimeXp = Math.max(prev?.lifetimeXp ?? 0, input.xp);
+  const unlockedSet = new Set(prev?.unlockedSpecies ?? []);
+  const memories = [...prev?.memories ?? []];
+  if (!unlockedSet.has(input.species)) {
+    unlockedSet.add(input.species);
+    memories.push({ date: dateStr, event: `Unlocked ${input.species} (${input.stage}).` });
+  }
+  const prevAch = new Set(prev?.activeAchievements ?? []);
+  for (const badge of input.activeAchievements) {
+    if (!prevAch.has(badge)) {
+      memories.push({ date: dateStr, event: `Earned ${badge} achievement.` });
+    }
+  }
+  if (prev && input.streak > prev.bestStreak && input.streak >= 7 && input.streak % 7 === 0) {
+    memories.push({ date: dateStr, event: `Reached a new best streak: ${input.streak} days.` });
+  }
+  return {
+    version: 1,
+    username: input.username,
+    bestStreak,
+    peakLevel,
+    lifetimeXp,
+    activeLineage: input.lineage,
+    unlockedSpecies: Array.from(unlockedSet),
+    activeAchievements: input.activeAchievements,
+    memories: memories.slice(-30),
+    lastUpdated: input.now.toISOString()
+  };
+}
+function savePetState(statePath, state) {
+  const dir = import_node_path.default.dirname(statePath);
+  if (dir && !import_node_fs.default.existsSync(dir)) {
+    import_node_fs.default.mkdirSync(dir, { recursive: true });
+  }
+  import_node_fs.default.writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n", "utf8");
+}
+
 // src/domain/stats.ts
 function stageForLevel(level) {
   if (level <= 2) return "egg";
@@ -24948,9 +25045,9 @@ function calculateStats(totalCommits, options = {}) {
   const totalXp = safeCommits * 10;
   const xpMax = 400;
   const rawLevel = Math.floor(totalXp / xpMax);
-  const level = options.isDead ? 0 : Math.min(999, rawLevel);
-  const xp = options.isDead ? 0 : totalXp % xpMax;
-  const stage = options.isDead ? "baby" : stageForLevel(level);
+  const level = Math.min(999, rawLevel);
+  const xp = totalXp % xpMax;
+  const stage = stageForLevel(level);
   const minis = [];
   if (safeCommits >= 1e3) minis.push("1K+");
   else if (safeCommits >= 500) minis.push("500+");
@@ -30120,7 +30217,7 @@ async function run() {
       isDead,
       languagesCount: snapshot.languagesCount
     });
-    const species = resolveSpecies({
+    const unlockCtx = {
       topLanguage: snapshot.topLanguage,
       totalCommits: snapshot.totalCommits,
       mergedPrs: snapshot.mergedPrs,
@@ -30140,11 +30237,34 @@ async function run() {
       isStarredOrForked: snapshot.isStarredOrForked,
       totalStarsReceived: snapshot.totalStarsReceived,
       activeReposCount: snapshot.activeReposCount
+    };
+    const species = resolveSpecies(unlockCtx);
+    const activeAchievements = resolveActiveAchievements(unlockCtx);
+    const activeLineage = resolveLineage(unlockCtx);
+    const dir = import_node_path2.default.dirname(outputPath);
+    const statePath = import_node_path2.default.join(dir, "state.json");
+    const prevState = loadPetState(statePath);
+    const nextState = updatePetState(prevState, {
+      username,
+      species,
+      level: stats.level,
+      xp: stats.level * stats.xpMax + stats.xp,
+      streak,
+      stage: stats.stage,
+      lineage: activeLineage,
+      activeAchievements,
+      now
     });
     const seasonal = seasonalEnabled ? getSeasonalEvent(now, timezone) : null;
     const accessory = seasonal?.accessory ?? "none";
     const weather = seasonal?.weather ?? defaultWeatherForMood(moodResult.mood, now, timezone);
-    const minis = seasonal ? [seasonal.label, ...stats.minis].slice(0, 3) : stats.minis;
+    const baseMinis = [
+      ...seasonal ? [seasonal.label] : [],
+      activeLineage !== "BUILDER" ? activeLineage : null,
+      ...activeAchievements,
+      ...stats.minis
+    ].filter((x) => Boolean(x));
+    const minis = Array.from(new Set(baseMinis)).slice(0, 3);
     const svg = renderBadge({
       theme,
       layout,
@@ -30154,21 +30274,21 @@ async function run() {
       accessory,
       weather,
       festival: seasonal?.id ?? "none",
-      level: stats.level,
+      level: Math.max(stats.level, nextState.peakLevel),
       xp: stats.xp,
       xpMax: stats.xpMax,
       streak,
-      best: streak,
+      best: nextState.bestStreak,
       status: moodResult.status,
       minis,
       animate: !isStatic,
       showLevel
     });
-    const dir = import_node_path.default.dirname(outputPath);
-    if (dir && !import_node_fs.default.existsSync(dir)) {
-      import_node_fs.default.mkdirSync(dir, { recursive: true });
+    if (dir && !import_node_fs2.default.existsSync(dir)) {
+      import_node_fs2.default.mkdirSync(dir, { recursive: true });
     }
-    import_node_fs.default.writeFileSync(outputPath, svg, "utf8");
+    import_node_fs2.default.writeFileSync(outputPath, svg, "utf8");
+    savePetState(statePath, nextState);
     info(
       `Generated ${outputPath} | user=${username} species=${species} mood=${moodResult.mood} stage=${stats.stage} lv=${stats.level} theme=${theme} layout=${layout}`
     );

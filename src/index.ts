@@ -5,6 +5,7 @@ import * as github from '@actions/github'
 import { calculateStreak, evaluateMood } from './domain/mood'
 import { defaultWeatherForMood, getSeasonalEvent } from './domain/seasonal'
 import { resolveSpecies } from './domain/species'
+import { loadPetState, resolveActiveAchievements, resolveLineage, savePetState, updatePetState } from './domain/state'
 import { calculateStats } from './domain/stats'
 import { fetchUserSnapshot, type OctokitLike } from './github/client'
 import { renderBadge, type Layout } from './svg/renderer'
@@ -37,7 +38,7 @@ async function run(): Promise<void> {
       languagesCount: snapshot.languagesCount,
     })
 
-    const species = resolveSpecies({
+    const unlockCtx = {
       topLanguage: snapshot.topLanguage,
       totalCommits: snapshot.totalCommits,
       mergedPrs: snapshot.mergedPrs,
@@ -57,13 +58,40 @@ async function run(): Promise<void> {
       isStarredOrForked: snapshot.isStarredOrForked,
       totalStarsReceived: snapshot.totalStarsReceived,
       activeReposCount: snapshot.activeReposCount,
+    }
+
+    const species = resolveSpecies(unlockCtx)
+    const activeAchievements = resolveActiveAchievements(unlockCtx)
+    const activeLineage = resolveLineage(unlockCtx)
+
+    // Persist lightweight zero-backend state beside the SVG for real best streak & Journal history
+    const dir = path.dirname(outputPath)
+    const statePath = path.join(dir, 'state.json')
+    const prevState = loadPetState(statePath)
+    const nextState = updatePetState(prevState, {
+      username,
+      species,
+      level: stats.level,
+      xp: stats.level * stats.xpMax + stats.xp,
+      streak,
+      stage: stats.stage,
+      lineage: activeLineage,
+      activeAchievements,
+      now,
     })
 
     const seasonal = seasonalEnabled ? getSeasonalEvent(now, timezone) : null
     const accessory = seasonal?.accessory ?? 'none'
     const weather = seasonal?.weather ?? defaultWeatherForMood(moodResult.mood, now, timezone)
 
-    const minis = seasonal ? [seasonal.label, ...stats.minis].slice(0, 3) : stats.minis
+    // Show lineage / multi-achievement badges alongside seasonal & core stats
+    const baseMinis = [
+      ...(seasonal ? [seasonal.label] : []),
+      activeLineage !== 'BUILDER' ? activeLineage : null,
+      ...activeAchievements,
+      ...stats.minis,
+    ].filter((x): x is string => Boolean(x))
+    const minis = Array.from(new Set(baseMinis)).slice(0, 3)
 
     const svg = renderBadge({
       theme,
@@ -74,22 +102,22 @@ async function run(): Promise<void> {
       accessory,
       weather,
       festival: seasonal?.id ?? 'none',
-      level: stats.level,
+      level: Math.max(stats.level, nextState.peakLevel),
       xp: stats.xp,
       xpMax: stats.xpMax,
       streak,
-      best: streak,
+      best: nextState.bestStreak,
       status: moodResult.status,
       minis,
       animate: !isStatic,
       showLevel,
     })
 
-    const dir = path.dirname(outputPath)
     if (dir && !fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true })
     }
     fs.writeFileSync(outputPath, svg, 'utf8')
+    savePetState(statePath, nextState)
 
     core.info(
       `Generated ${outputPath} | user=${username} species=${species} mood=${moodResult.mood} stage=${stats.stage} lv=${stats.level} theme=${theme} layout=${layout}`,

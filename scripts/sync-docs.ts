@@ -119,13 +119,13 @@ Higher-ranked conditions take precedence over lower ones:
 | Priority | Species | Tier | Condition |
 | :---: | :--- | :--- | :--- |
 ${UNLOCK_RULES.map((u) => `| ${u.rank} | **${SPECIES[u.species].name}** (\`${u.species}\`) | ${u.tier} | ${u.rule} |`).join('\n')}
-| ${UNLOCK_RULES.length + 1} | **Language Pet** | Common | Top programming language across up to 12 recent non-fork, non-archived repos (weighted by bytes). Defaults to \`cat\`. |
+| ${UNLOCK_RULES.length + 1} | **Language Pet** | Common | Top programming language across up to 15 recent non-fork, non-archived repos (weighted by bytes). Defaults to \`cat\`. |
 
 ---
 
 ## Evolution & XP
 
-Every commit awards **10 XP**. Levels advance every **400 XP** (capped at 999). Entering \`Ghost\` state (7+ days idle) resets level to 0 until you commit again.
+Every commit awards **10 XP**. Levels advance every **400 XP** (capped at 999). Entering \`Ghost\` / dormant state (7+ days idle) **preserves your lifetime level, XP, and evolution stage**. Your best streak, unlocked species history, and milestone log are saved automatically in \`dist/state.json\`.
 
 | Stage | Levels | XP Range |
 | :--- | :--- | :--- |
@@ -182,6 +182,9 @@ function syncSiteHtmlAndReadme() {
   if (fs.existsSync(readmePath)) {
     let readme = fs.readFileSync(readmePath, 'utf8')
     readme = readme.replace(/View the full \d+-Species Gallery/g, `View the full ${spCount}-Species Gallery`)
+    readme = readme.replace(/\b\d+-Species Gallery\b/g, `${spCount}-Species Gallery`)
+    readme = readme.replace(/\b\d+ distinct full-color/g, `${spCount} distinct full-color`)
+    readme = readme.replace(/plus \d+ Mythical\/Legendary\/Easter Egg/g, `plus ${UNLOCK_RULES.length} Mythical/Legendary/Easter Egg`)
     fs.writeFileSync(readmePath, readme, 'utf8')
   }
 }

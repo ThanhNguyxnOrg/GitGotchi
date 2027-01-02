@@ -10,7 +10,7 @@
   <img src="docs/social-preview.png" alt="GitGotchi" width="640" />
   <br /><br />
   <a href="https://thanhnguyxnorg.github.io/GitGotchi/"><strong>Live Studio &amp; Docs</strong></a> ·
-  <a href="GALLERY.md"><strong>54-Species Gallery</strong></a> ·
+  <a href="GALLERY.md"><strong>72-Species Gallery</strong></a> ·
   <a href="docs/GUIDE.md"><strong>Reference Guide</strong></a>
 </div>
 
@@ -18,7 +18,7 @@
 
 ## ✨ What's New in v3.0.0
 
-- **54 distinct full-color `32×32` pixel pets**: language mascots (including `Blood`, `Mojo`, `Gleam`, `Zig`, `Nix`, `Vue`, `Svelte`, `SQL`, `Solidity`, `GraphQL`, `Terraform`, `PowerShell`, `Jupyter`, `Astro`, `OCaml`, `Erlang`, `GDScript`) plus 10 Mythical/Legendary/Easter Egg unlocks.
+- **72 distinct full-color `32×32` pixel pets**: language mascots (including `Blood`, `Mojo`, `Gleam`, `Zig`, `Nix`, `Vue`, `Svelte`, `SQL`, `Solidity`, `GraphQL`, `Terraform`, `PowerShell`, `Jupyter`, `Astro`, `OCaml`, `Erlang`, `GDScript`) plus 20 Mythical/Legendary/Easter Egg unlocks.
 - **100% auto-detected**: no manual `pet:` override — GitGotchi reads your repos (skipping forks/archived), byte-weighted languages, commits, PRs, issues, stars, and streak automatically.
 - **Lightweight Camo-safe SVGs**: horizontal run-length `<path>` encoding, built-in `5×7` bitmap font (zero external fonts, zero `<script>`), and stepped CSS/SMIL animations (`static: 'true'` supported).
 - **Two layouts**: `card` (`360×140`) for hero profile sections and `compact` (`220×40`) to sit cleanly next to `shields.io` badges.
@@ -66,7 +66,7 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add dist/pet.svg
+          git add dist/pet.svg dist/state.json
           git commit -m "Update GitGotchi" || exit 0
           git push
 ```

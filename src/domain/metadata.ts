@@ -49,7 +49,7 @@ export const MINI_BADGE_RULES: Array<{ label: string; rule: string }> = [
 ]
 
 export const MOOD_PRIORITY_RULES: Array<{ priority: number; mood: Mood; name: string; desc: string }> = [
-  { priority: 1, mood: 'ghost', name: 'GHOST', desc: 'No public activity for 7+ days (or empty history). Automatically inverts LCD Retro.' },
+  { priority: 1, mood: 'ghost', name: 'GHOST', desc: 'Dormant after 7+ days without public activity. Lifetime level and XP are preserved. Automatically inverts LCD Retro.' },
   { priority: 2, mood: 'sleeping', name: 'SLEEPING', desc: 'No events today in your timezone, and last event was 24+ hours ago.' },
   { priority: 3, mood: 'hyper', name: 'HYPER', desc: '10 or more push events within the last 24 hours.' },
   { priority: 4, mood: 'nightowl', name: 'NIGHT OWL', desc: 'Most recent event occurred between 00:00 and 04:59 local time.' },

@@ -35,13 +35,13 @@ Higher-ranked conditions take precedence over lower ones:
 | 18 | **NOMAD** (`nomad`) | Easter Egg | 60%+ of recent pushes (6+ min) occurred on weekends |
 | 19 | **UNICORN** (`unicorn`) | Easter Egg | Star or fork ThanhNguyxnOrg/GitGotchi |
 | 20 | **VOID SPIRIT** (`void_spirit`) | Legendary | Latest commit 00:00–04:59 local time with 7+ day streak |
-| 21 | **Language Pet** | Common | Top programming language across up to 12 recent non-fork, non-archived repos (weighted by bytes). Defaults to `cat`. |
+| 21 | **Language Pet** | Common | Top programming language across up to 15 recent non-fork, non-archived repos (weighted by bytes). Defaults to `cat`. |
 
 ---
 
 ## Evolution & XP
 
-Every commit awards **10 XP**. Levels advance every **400 XP** (capped at 999). Entering `Ghost` state (7+ days idle) resets level to 0 until you commit again.
+Every commit awards **10 XP**. Levels advance every **400 XP** (capped at 999). Entering `Ghost` / dormant state (7+ days idle) **preserves your lifetime level, XP, and evolution stage**. Your best streak, unlocked species history, and milestone log are saved automatically in `dist/state.json`.
 
 | Stage | Levels | XP Range |
 | :--- | :--- | :--- |
@@ -68,7 +68,7 @@ Every commit awards **10 XP**. Levels advance every **400 XP** (capped at 999). 
 
 | Priority | Mood | Rule |
 | :---: | :--- | :--- |
-| 1 | `GHOST` | No public activity for 7+ days (or empty history). Automatically inverts LCD Retro. |
+| 1 | `GHOST` | Dormant after 7+ days without public activity. Lifetime level and XP are preserved. Automatically inverts LCD Retro. |
 | 2 | `SLEEPING` | No events today in your timezone, and last event was 24+ hours ago. |
 | 3 | `HYPER` | 10 or more push events within the last 24 hours. |
 | 4 | `NIGHT OWL` | Most recent event occurred between 00:00 and 04:59 local time. |

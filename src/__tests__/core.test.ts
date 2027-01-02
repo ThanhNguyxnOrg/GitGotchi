@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { calculateStreak, evaluateMood } from '../domain/mood'
 import { calculateEaster, calculateProgrammersDay, getSeasonalEvent } from '../domain/seasonal'
 import { resolveSpecies } from '../domain/species'
+import { resolveActiveAchievements, resolveLineage, updatePetState } from '../domain/state'
 import { calculateStats, stageForLevel } from '../domain/stats'
 import { pickTopLanguage } from '../github/client'
 import { buildGrid, GRID_SIZE, SPECIES_LIST } from '../sprites/core'
@@ -63,12 +64,60 @@ describe('mood & streak', () => {
 })
 
 describe('stats & species', () => {
-  it('maps level to evolution stage and resets when dead', () => {
+  it('maps level to evolution stage and preserves lifetime progress when dormant', () => {
     expect(stageForLevel(0)).toBe('egg')
     expect(stageForLevel(5)).toBe('baby')
     expect(stageForLevel(15)).toBe('teen')
     expect(stageForLevel(30)).toBe('adult')
-    expect(calculateStats(500, { isDead: true }).level).toBe(0)
+    // Resting/ghost state never wipes lifetime level or XP
+    expect(calculateStats(500, { isDead: true }).level).toBe(12)
+  })
+
+  it('tracks real best streak, lineage, multi-badges, and memories in state.json', () => {
+    const ctx = {
+      topLanguage: 'Rust',
+      totalCommits: 5200,
+      securityContributions: 6,
+      reviewedPrs: 120,
+      languagesCount: 11,
+      closedIssues: 10,
+      isNightCoder: false,
+      isStarredOrForked: false,
+      totalStarsReceived: 0,
+      activeReposCount: 5,
+      streak: 14,
+    }
+    const ach = resolveActiveAchievements(ctx)
+    expect(ach).toContain('DRAGON')
+    expect(ach).toContain('AEGIS')
+    expect(ach).toContain('ARBITER')
+    expect(resolveLineage(ctx)).toBe('GUARDIAN')
+
+    const s1 = updatePetState(null, {
+      username: 'dev',
+      species: 'dragon',
+      level: 30,
+      xp: 12000,
+      streak: 21,
+      stage: 'adult',
+      lineage: 'GUARDIAN',
+      activeAchievements: ach,
+      now: new Date('2027-01-01T00:00:00Z'),
+    })
+    const s2 = updatePetState(s1, {
+      username: 'dev',
+      species: 'rustling',
+      level: 30,
+      xp: 12000,
+      streak: 0,
+      stage: 'adult',
+      lineage: 'BUILDER',
+      activeAchievements: [],
+      now: new Date('2027-01-02T00:00:00Z'),
+    })
+    expect(s2.bestStreak).toBe(21)
+    expect(s2.unlockedSpecies).toEqual(['dragon', 'rustling'])
+    expect(s2.memories.length).toBeGreaterThanOrEqual(2)
   })
 
   it('picks top language by bytes and enforces auto-detect unlock priority', () => {
