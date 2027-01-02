@@ -58,36 +58,38 @@
 
 ## 🚀 Quick Start
 
-> **No fork required.** Just drop one workflow file straight into your own profile repo (`username/username`). The Action commits `dist/pet.svg` directly inside **your** repo — then embed it with a simple relative link (`![GitGotchi](dist/pet.svg)`).
+> **No fork required — takes ~60 seconds.** Just add one workflow file to your profile repo (`username/username`). GitGotchi commits `dist/pet.svg` + `dist/state.json` directly into **your** repo — then embed it with a simple relative link.
 >
 > *(Starring or forking `ThanhNguyxnOrg/GitGotchi` is completely optional and only unlocks the `unicorn` Easter Egg.)*
 
-1. Create `.github/workflows/gitgotchi.yml` in your profile repo (`username/username`):
+### Step 1 — Create `.github/workflows/gitgotchi.yml`
+
+In your GitHub profile repo (`username/username`), click **Add file → Create new file**, name it `.github/workflows/gitgotchi.yml`, and paste:
 
 ```yaml
 name: GitGotchi
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Daily at 00:00 UTC
-  workflow_dispatch:
+    - cron: '0 0 * * *' # Runs daily at 00:00 UTC
+  workflow_dispatch:    # Lets you trigger it manually
 
 jobs:
   update-pet:
     permissions:
-      contents: write
+      contents: write   # Needed to commit dist/pet.svg back to your repo
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
       - name: Generate GitGotchi
-        uses: ThanhNguyxnOrg/GitGotchi@v2 # Floating major tag — auto-receives v2.x updates (or use @main for latest)
+        uses: ThanhNguyxnOrg/GitGotchi@v2 # Always gets latest v2.x updates
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          username: ${{ github.repository_owner }}
-          timezone: 'UTC'
-          background_theme: 'minimal-dark'
-          layout: 'card' # 'card' (360x140) or 'compact' (220x40)
+          username: ${{ github.repository_owner }} # Or replace with any GitHub username
+          timezone: 'UTC'                          # e.g. 'Asia/Ho_Chi_Minh', 'America/New_York'
+          background_theme: 'minimal-dark'         # See 12 themes below
+          layout: 'card'                           # 'card' (360x140) or 'compact' (220x40)
 
       - name: Commit & Push
         run: |
@@ -98,13 +100,22 @@ jobs:
           git push
 ```
 
-Then embed the SVG in your `README.md`:
+### Step 2 — Run it once right away
+
+1. Open your profile repo's **Actions** tab.
+2. Click **GitGotchi** in the left sidebar → **Run workflow** → **Run workflow**.
+3. Wait ~15 seconds — `dist/pet.svg` and `dist/state.json` will appear in your repo.
+
+### Step 3 — Embed your pet in `README.md`
 
 ```markdown
 ![GitGotchi](dist/pet.svg)
 ```
 
-For automatic GitHub light/dark mode switching, run the Action twice (writing `dist/pet-light.svg` and `dist/pet-dark.svg`) and pair them with `<picture>`:
+<details>
+<summary><strong>Auto-switch Light / Dark mode on GitHub</strong></summary>
+
+Run the `Generate GitGotchi` step twice with different `background_theme` and `output_path` (`dist/pet-light.svg` and `dist/pet-dark.svg`), commit both, and paste:
 
 ```html
 <picture>
@@ -112,6 +123,18 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
   <img alt="GitGotchi" src="dist/pet-light.svg" />
 </picture>
 ```
+
+</details>
+
+<details>
+<summary><strong>Quick Troubleshooting</strong></summary>
+
+- **`dist/pet.svg` didn't appear?** Check the **Actions** tab — make sure you ran the workflow manually once (Step 2).
+- **`403 Permission denied` on `git push`?** Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.
+- **Using inside an Organization repo?** Replace `username: ${{ github.repository_owner }}` with your personal GitHub username (e.g. `username: 'RealThanhNguyxn'`).
+- **Always commit `dist/state.json` too:** it keeps your real `bestStreak`, unlocked titles, and Collection Book history without any backend.
+
+</details>
 
 ---
 
