@@ -13,20 +13,30 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Generate Pet 👾
-        uses: ./ # Uses the action in the current directory
+      - name: Generate Live Demo — @RealThanhNguyxn
+        uses: ./
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          username: ${{ github.repository_owner }}
-          # Advanced Configuration
-          timezone: "UTC"
-          background_theme: "minimal"
+          username: "RealThanhNguyxn"
+          timezone: "Asia/Ho_Chi_Minh"
+          background_theme: "minimal-dark"
           show_level: "true"
+          output_path: "dist/demo/real/pet.svg"
+
+      - name: Generate Live Demo — @ThanhNguyxn07
+        uses: ./
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          username: "ThanhNguyxn07"
+          timezone: "Asia/Ho_Chi_Minh"
+          background_theme: "minimal-light"
+          show_level: "true"
+          output_path: "dist/demo/07/pet.svg"
 
       - name: Commit and Push 💾
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add dist/pet.svg
-          git commit -m "Update GitGotchi 👾" || exit 0
+          git add dist/demo/real/pet.svg dist/demo/real/state.json dist/demo/07/pet.svg dist/demo/07/state.json
+          git commit -m "chore(demo): update live pets for @RealThanhNguyxn & @ThanhNguyxn07" || exit 0
           git push

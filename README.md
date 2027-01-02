@@ -20,20 +20,26 @@
 ## 🎮 Live Demo
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="gallery/theme_minimal-dark.svg" />
-    <img alt="GitGotchi Card Demo" src="gallery/theme_minimal-light.svg" width="360" />
-  </picture>
-  &nbsp;&nbsp;
-  <img alt="GitGotchi Cyberpunk Demo" src="gallery/theme_cyberpunk.svg" width="360" />
-  <br /><br />
+  <table>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/RealThanhNguyxn"><img alt="RealThanhNguyxn Live GitGotchi" src="dist/demo/real/pet.svg" width="360" /></a>
+        <br /><sub><strong>@RealThanhNguyxn</strong> · live auto-updated daily</sub>
+      </td>
+      <td align="center">
+        <a href="https://github.com/ThanhNguyxn07"><img alt="ThanhNguyxn07 Live GitGotchi" src="dist/demo/07/pet.svg" width="360" /></a>
+        <br /><sub><strong>@ThanhNguyxn07</strong> · live auto-updated daily</sub>
+      </td>
+    </tr>
+  </table>
+  <br />
   <img alt="Compact Cyberpunk" src="gallery/compact_cyberpunk.svg" />
   &nbsp;
   <img alt="Compact LCD Retro" src="gallery/compact_lcd-retro.svg" />
   &nbsp;
   <img alt="Compact Sakura" src="gallery/compact_sakura.svg" />
   <br /><br />
-  <sub><em>Auto-switches between light &amp; dark card themes on GitHub.</em> · <a href="https://thanhnguyxnorg.github.io/GitGotchi/"><strong>Try all 104 species &amp; 12 themes in Live Studio →</strong></a></sub>
+  <sub><a href="https://thanhnguyxnorg.github.io/GitGotchi/"><strong>Try all 104 species &amp; 12 themes in Live Studio →</strong></a></sub>
 </div>
 
 ---
