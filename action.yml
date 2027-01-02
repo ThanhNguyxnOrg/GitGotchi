@@ -1,4 +1,4 @@
-name: "GitGotchi"
+name: "GitGotchi Pixel Pet"
 description: "Generates a living 32x32 pixel-art virtual pet SVG based on your GitHub activity."
 author: "RealThanhNguyxn"
 inputs:
