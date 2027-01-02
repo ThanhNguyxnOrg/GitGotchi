@@ -1,5 +1,6 @@
 import { LCD, type Rarity, type Theme } from '../svg/tokens'
 import { applyCustomMoodOverlay, CUSTOM_SPRITES_32 } from './custom-32'
+import { FULL_COLOR_SPRITES_32 } from './wave1-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -529,6 +530,29 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     return { grid: g, topY: 11 }
   }
 
+  // Prefer high-craft full-color 32x32 reference sprites when available
+  const exact = FULL_COLOR_SPRITES_32[species]
+  if (exact && exact.rows.length === GRID_SIZE) {
+    for (let y = 0; y < GRID_SIZE; y++) {
+      const row = exact.rows[y]
+      for (let x = 0; x < GRID_SIZE; x++) {
+        const ch = row[x]
+        if (ch && ch !== '.') {
+          const hex = exact.palette[ch]
+          if (hex) g[y][x] = hex
+        }
+      }
+    }
+    const exactTopY = exact.rows.findIndex((row) => /[^.]/.test(row))
+    const topY = exactTopY >= 0 ? exactTopY : 2
+    if (accessory !== 'none') {
+      const a = ACCESSORIES[accessory]
+      stamp(g, a.rows, a.dx, Math.max(0, topY + a.dy))
+    }
+    applyCustomMoodOverlay(g, mood)
+    return { grid: g, topY }
+  }
+
   // Prefer distinct Wave 1+ custom 32x32 silhouette when available
   const custom = CUSTOM_SPRITES_32[species]
   if (custom && custom.length === GRID_SIZE) {
@@ -750,6 +774,21 @@ export function resolveColor(
   theme: Theme,
   mood: Mood,
 ): string {
+  // Direct hex color from full-color 32x32 sprites (zero collision with role tokens)
+  if (role.startsWith('#')) {
+    if (theme.lcd) {
+      const n = parseInt(role.slice(1), 16)
+      const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
+      let shade: keyof typeof LCD = lum < 0.25 ? 'darkest' : lum < 0.52 ? 'dark' : lum < 0.78 ? 'light' : 'lightest'
+      if (theme.lcd === 'inverted') shade = INVERT[shade]
+      return LCD[shade]
+    }
+    if (mood === 'ghost') {
+      return toGhost(role, isDark(theme.tokens.surface))
+    }
+    return role
+  }
+
   if (theme.lcd) {
     let shade = LCD_ROLE[role] ?? 'darkest'
     if (theme.lcd === 'inverted') shade = INVERT[shade]
