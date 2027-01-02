@@ -1192,7 +1192,7 @@ jobs:
             <div className="section-header">
               <div>
                 <span className="section-kicker mono">Visual System</span>
-                <h2>6 themes &amp; 6 expressive moods</h2>
+                <h2>{PUBLIC_THEMES.length} themes &amp; {MOODS.length} expressive moods</h2>
                 <p>Click any theme or mood card to apply it straight into the Playground.</p>
               </div>
             </div>
