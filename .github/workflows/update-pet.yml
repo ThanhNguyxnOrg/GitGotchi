@@ -11,7 +11,16 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
+      - name: Mint ThanhNguyxnAgent token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
       - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Generate Live Demo — @RealThanhNguyxn
         uses: ./
@@ -35,8 +44,8 @@ jobs:
 
       - name: Commit and Push 💾
         run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git config --global user.name 'thanhnguyxnagent[bot]'
+          git config --global user.email '296222857+thanhnguyxnagent[bot]@users.noreply.github.com'
           git add dist/demo/real/pet.svg dist/demo/real/state.json dist/demo/07/pet.svg dist/demo/07/state.json
           git commit -m "chore(demo): update live pets for @RealThanhNguyxn & @ThanhNguyxn07" || exit 0
           git push

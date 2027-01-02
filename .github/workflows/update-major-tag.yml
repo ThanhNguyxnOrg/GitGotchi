@@ -11,9 +11,17 @@ jobs:
   update-major-tag:
     runs-on: ubuntu-latest
     steps:
+      - name: Mint ThanhNguyxnAgent token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Update major version tag
         env:
@@ -22,8 +30,8 @@ jobs:
           if [[ "$TAG" =~ ^v([0-9]+)\. ]]; then
             MAJOR="v${BASH_REMATCH[1]}"
             echo "Updating floating tag $MAJOR -> $TAG"
-            git config user.name 'github-actions[bot]'
-            git config user.email 'github-actions[bot]@users.noreply.github.com'
+            git config user.name 'thanhnguyxnagent[bot]'
+            git config user.email '296222857+thanhnguyxnagent[bot]@users.noreply.github.com'
             git tag -fa "$MAJOR" -m "Update $MAJOR to $TAG" "$TAG"
             git push origin "refs/tags/$MAJOR" --force
           else
