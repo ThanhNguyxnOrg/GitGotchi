@@ -25566,27 +25566,126 @@ var CUSTOM_SPRITES_32 = {
 };
 function applyCustomMoodOverlay(grid, mood) {
   const N = grid.length;
-  const put = (x, y, ch) => {
-    if (x >= 0 && y >= 0 && x < N && y < N) grid[y][x] = ch;
+  const put = (x, y, color) => {
+    if (x >= 0 && y >= 0 && x < N && y < N) grid[y][x] = color;
   };
-  const stamp2 = (rows, x0, y0) => {
+  const stampHex = (rows, x0, y0, map) => {
     rows.forEach((row, y) => {
       for (let x = 0; x < row.length; x++) {
-        if (row[x] !== ".") put(x0 + x, y0 + y, row[x]);
+        const ch = row[x];
+        const color = map[ch];
+        if (color) put(x0 + x, y0 + y, color);
       }
     });
   };
-  if (mood === "sleeping") {
-    stamp2(["FFF", ".F.", "FFF"], 22, 4);
-    stamp2(["FFFF", "..F.", ".F..", "FFFF"], 26, 0);
+  if (mood === "happy") {
+    stampHex(
+      [".pp.pp.", "pPppPpp", "ppppppp", ".ppppp.", "..ppp..", "...p..."],
+      24,
+      2,
+      { p: "#F43F5E", P: "#FDA4AF" }
+    );
+    stampHex(
+      ["..y..", "..y..", "yyYyy", "..y..", "..y.."],
+      2,
+      4,
+      { y: "#FACC15", Y: "#FEF9C3" }
+    );
+  } else if (mood === "sleeping") {
+    stampHex(
+      ["ZZZZZ", "...Z.", "..Z..", ".Z...", "ZZZZZ"],
+      25,
+      1,
+      { Z: "#60A5FA" }
+    );
+    stampHex(
+      ["zzzz", "..z.", ".z..", "zzzz"],
+      21,
+      7,
+      { z: "#93C5FD" }
+    );
+    stampHex(
+      [".mm.", "m...", "m...", "m...", ".mm."],
+      2,
+      2,
+      { m: "#FDE047" }
+    );
   } else if (mood === "hyper") {
-    stamp2([".f.", "fff", ".f."], 1, 3);
-    stamp2([".f.", "fff", ".f."], 27, 4);
-    stamp2(["f"], 29, 10);
+    stampHex(
+      ["...yy", "..yy.", ".yyyy", "...yy", "..yy.", ".y..."],
+      26,
+      1,
+      { y: "#FACC15" }
+    );
+    stampHex(
+      [".o.", "oYo", ".o."],
+      1,
+      3,
+      { o: "#FB923C", Y: "#FEF08A" }
+    );
+    stampHex(
+      [".r.", "rYr", ".r."],
+      2,
+      11,
+      { r: "#EF4444", Y: "#FEF08A" }
+    );
+    stampHex(
+      [".o.", "oYo", ".o."],
+      28,
+      12,
+      { o: "#FB923C", Y: "#FEF08A" }
+    );
+  } else if (mood === "chill") {
+    stampHex(
+      ["..bbb", "..b.b", "..b..", ".bb..", "bbb..", ".b..."],
+      25,
+      2,
+      { b: "#38BDF8" }
+    );
+    stampHex(
+      [".tt.", "t..t"],
+      2,
+      6,
+      { t: "#2DD4BF" }
+    );
+    stampHex(
+      [".t.", "t.t"],
+      4,
+      11,
+      { t: "#5EEAD4" }
+    );
   } else if (mood === "ghost") {
-    stamp2([".gggggg.", "g......g", ".gggggg."], 12, 1);
+    stampHex(
+      ["..gggg..", ".gWWWWg.", ".g....g.", "..gggg.."],
+      12,
+      0,
+      { g: "#38BDF8", W: "#E0F2FE" }
+    );
+    stampHex(
+      [".w.", "www", ".w.", "w.."],
+      2,
+      10,
+      { w: "#CBD5E1" }
+    );
+    stampHex(
+      [".w.", "www", ".w.", "..w"],
+      27,
+      12,
+      { w: "#CBD5E1" }
+    );
   } else if (mood === "nightowl") {
-    stamp2([".F.F", "F.F.", "oooo", "owwo", "owwo", "oooo"], 26, 18);
+    stampHex(
+      ["..yyy.", ".yYY..", "yY....", "yY....", ".yYY..", "..yyy."],
+      1,
+      1,
+      { y: "#F59E0B", Y: "#FEF08A" }
+    );
+    stampHex(
+      [".s.s.", "s.s..", "ooooo", "owwwo", "owwwo", "ooooo"],
+      25,
+      19,
+      { s: "#E2E8F0", o: "#334155", w: "#F8FAFC" }
+    );
   }
 }
 

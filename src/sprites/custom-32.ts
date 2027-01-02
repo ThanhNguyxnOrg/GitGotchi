@@ -306,27 +306,132 @@ export const CUSTOM_SPRITES_32: Partial<Record<SpeciesId, string[]>> = {
  */
 export function applyCustomMoodOverlay(grid: string[][], mood: Mood): void {
   const N = grid.length
-  const put = (x: number, y: number, ch: string) => {
-    if (x >= 0 && y >= 0 && x < N && y < N) grid[y][x] = ch
+  const put = (x: number, y: number, color: string) => {
+    if (x >= 0 && y >= 0 && x < N && y < N) grid[y][x] = color
   }
-  const stamp = (rows: string[], x0: number, y0: number) => {
+  const stampHex = (rows: string[], x0: number, y0: number, map: Record<string, string>) => {
     rows.forEach((row, y) => {
       for (let x = 0; x < row.length; x++) {
-        if (row[x] !== '.') put(x0 + x, y0 + y, row[x])
+        const ch = row[x]
+        const color = map[ch]
+        if (color) put(x0 + x, y0 + y, color)
       }
     })
   }
 
-  if (mood === 'sleeping') {
-    stamp(['FFF', '.F.', 'FFF'], 22, 4)
-    stamp(['FFFF', '..F.', '.F..', 'FFFF'], 26, 0)
+  if (mood === 'happy') {
+    // Floating pink heart (top-right) + warm yellow sparkle (top-left)
+    stampHex(
+      ['.pp.pp.', 'pPppPpp', 'ppppppp', '.ppppp.', '..ppp..', '...p...'],
+      24,
+      2,
+      { p: '#F43F5E', P: '#FDA4AF' },
+    )
+    stampHex(
+      ['..y..', '..y..', 'yyYyy', '..y..', '..y..'],
+      2,
+      4,
+      { y: '#FACC15', Y: '#FEF9C3' },
+    )
+  } else if (mood === 'sleeping') {
+    // Bold drifting Zz + sleepy pale crescent
+    stampHex(
+      ['ZZZZZ', '...Z.', '..Z..', '.Z...', 'ZZZZZ'],
+      25,
+      1,
+      { Z: '#60A5FA' },
+    )
+    stampHex(
+      ['zzzz', '..z.', '.z..', 'zzzz'],
+      21,
+      7,
+      { z: '#93C5FD' },
+    )
+    stampHex(
+      ['.mm.', 'm...', 'm...', 'm...', '.mm.'],
+      2,
+      2,
+      { m: '#FDE047' },
+    )
   } else if (mood === 'hyper') {
-    stamp(['.f.', 'fff', '.f.'], 1, 3)
-    stamp(['.f.', 'fff', '.f.'], 27, 4)
-    stamp(['f'], 29, 10)
+    // Electric lightning bolt (top-right) + fiery speed sparks (both sides)
+    stampHex(
+      ['...yy', '..yy.', '.yyyy', '...yy', '..yy.', '.y...'],
+      26,
+      1,
+      { y: '#FACC15' },
+    )
+    stampHex(
+      ['.o.', 'oYo', '.o.'],
+      1,
+      3,
+      { o: '#FB923C', Y: '#FEF08A' },
+    )
+    stampHex(
+      ['.r.', 'rYr', '.r.'],
+      2,
+      11,
+      { r: '#EF4444', Y: '#FEF08A' },
+    )
+    stampHex(
+      ['.o.', 'oYo', '.o.'],
+      28,
+      12,
+      { o: '#FB923C', Y: '#FEF08A' },
+    )
+  } else if (mood === 'chill') {
+    // Relaxed musical note ♪ (top-right) + calm teal wave sparkle (top-left)
+    stampHex(
+      ['..bbb', '..b.b', '..b..', '.bb..', 'bbb..', '.b...'],
+      25,
+      2,
+      { b: '#38BDF8' },
+    )
+    stampHex(
+      ['.tt.', 't..t'],
+      2,
+      6,
+      { t: '#2DD4BF' },
+    )
+    stampHex(
+      ['.t.', 't.t'],
+      4,
+      11,
+      { t: '#5EEAD4' },
+    )
   } else if (mood === 'ghost') {
-    stamp(['.gggggg.', 'g......g', '.gggggg.'], 12, 1)
+    // Glowing cyan/white angel halo + twin rising soul wisps
+    stampHex(
+      ['..gggg..', '.gWWWWg.', '.g....g.', '..gggg..'],
+      12,
+      0,
+      { g: '#38BDF8', W: '#E0F2FE' },
+    )
+    stampHex(
+      ['.w.', 'www', '.w.', 'w..'],
+      2,
+      10,
+      { w: '#CBD5E1' },
+    )
+    stampHex(
+      ['.w.', 'www', '.w.', '..w'],
+      27,
+      12,
+      { w: '#CBD5E1' },
+    )
   } else if (mood === 'nightowl') {
-    stamp(['.F.F', 'F.F.', 'oooo', 'owwo', 'owwo', 'oooo'], 26, 18)
+    // Bright golden crescent moon (top-left) + steaming espresso mug (bottom-right)
+    stampHex(
+      ['..yyy.', '.yYY..', 'yY....', 'yY....', '.yYY..', '..yyy.'],
+      1,
+      1,
+      { y: '#F59E0B', Y: '#FEF08A' },
+    )
+    stampHex(
+      ['.s.s.', 's.s..', 'ooooo', 'owwwo', 'owwwo', 'ooooo'],
+      25,
+      19,
+      { s: '#E2E8F0', o: '#334155', w: '#F8FAFC' },
+    )
   }
 }
