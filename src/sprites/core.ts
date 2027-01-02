@@ -4,6 +4,7 @@ import { FULL_COLOR_SPRITES_32 } from './wave1-exact'
 import { WAVE2_SPRITES_32 } from './wave2-exact'
 import { WAVE3A_SPRITES_32 } from './wave3a-exact'
 import { WAVE3B_SPRITES_32 } from './wave3b-exact'
+import { WAVE4_SPRITES_32 } from './wave4-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -538,7 +539,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     FULL_COLOR_SPRITES_32[species] ??
     WAVE2_SPRITES_32[species] ??
     WAVE3A_SPRITES_32[species] ??
-    WAVE3B_SPRITES_32[species]
+    WAVE3B_SPRITES_32[species] ??
+    WAVE4_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]
