@@ -79,6 +79,11 @@ export type SpeciesUnlockContext = {
   mergedPrs?: number
   externalMergedPrs?: number
   maintainedMergedPrs?: number
+  securityContributions?: number
+  reviewedPrs?: number
+  ossComments?: number
+  releasesCount?: number
+  isWeekendBuilder?: boolean
   streak?: number
   accountAgeYears?: number
   committedOnFestival?: boolean
@@ -93,6 +98,7 @@ export type SpeciesUnlockContext = {
 export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   // 1. Mythical unlocks (highest priority — prestigious rolling 12-month milestones)
   if (ctx.totalCommits >= 5000) return 'dragon'
+  if ((ctx.securityContributions ?? 0) >= 5) return 'aegis'
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1000) return 'chronos'
   if ((ctx.mergedPrs ?? 0) >= 250) return 'thunderbird'
   // Active consecutive streak — resets to language pet if streak breaks
@@ -105,9 +111,13 @@ export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   if (ctx.totalCommits >= 2500) return 'mecha_rex'
   if ((ctx.externalMergedPrs ?? 0) >= 100) return 'valkyrie'
   if ((ctx.maintainedMergedPrs ?? 0) >= 100) return 'sentinel'
+  if ((ctx.reviewedPrs ?? 0) >= 100) return 'arbiter'
+  if ((ctx.ossComments ?? 0) >= 50) return 'oracle'
+  if ((ctx.releasesCount ?? 0) >= 25) return 'captain'
   if (ctx.languagesCount >= 10) return 'hydra'
   if (ctx.closedIssues >= 150) return 'cyber_golem'
   if (ctx.committedOnFestival) return 'mimic'
+  if (ctx.isWeekendBuilder) return 'nomad'
   if (ctx.isStarredOrForked) return 'unicorn'
   // Must be actively committing at night on a 7+ day streak (not a one-off late push)
   if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) return 'void_spirit'

@@ -24914,6 +24914,7 @@ var LANGUAGE_TO_SPECIES = {
 };
 function resolveSpecies(ctx) {
   if (ctx.totalCommits >= 5e3) return "dragon";
+  if ((ctx.securityContributions ?? 0) >= 5) return "aegis";
   if ((ctx.accountAgeYears ?? 0) >= 5 && ctx.totalCommits >= 1e3) return "chronos";
   if ((ctx.mergedPrs ?? 0) >= 250) return "thunderbird";
   if ((ctx.streak ?? 0) >= 100) return "leviathan";
@@ -24923,9 +24924,13 @@ function resolveSpecies(ctx) {
   if (ctx.totalCommits >= 2500) return "mecha_rex";
   if ((ctx.externalMergedPrs ?? 0) >= 100) return "valkyrie";
   if ((ctx.maintainedMergedPrs ?? 0) >= 100) return "sentinel";
+  if ((ctx.reviewedPrs ?? 0) >= 100) return "arbiter";
+  if ((ctx.ossComments ?? 0) >= 50) return "oracle";
+  if ((ctx.releasesCount ?? 0) >= 25) return "captain";
   if (ctx.languagesCount >= 10) return "hydra";
   if (ctx.closedIssues >= 150) return "cyber_golem";
   if (ctx.committedOnFestival) return "mimic";
+  if (ctx.isWeekendBuilder) return "nomad";
   if (ctx.isStarredOrForked) return "unicorn";
   if (ctx.isNightCoder && (ctx.streak ?? 0) >= 7) return "void_spirit";
   return LANGUAGE_TO_SPECIES[ctx.topLanguage] ?? "cat";
@@ -25064,6 +25069,60 @@ async function fetchUserSnapshot(octokit, username, timezone = "UTC") {
     maintainedMergedPrs = res.data.total_count ?? 0;
   } catch {
   }
+  let securityContributions = 0;
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `author:${username} (label:security OR "CVE-" OR "GHSA-") updated:>=${sinceDate}`,
+      per_page: 1
+    });
+    securityContributions = res.data.total_count ?? 0;
+  } catch {
+  }
+  let reviewedPrs = 0;
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `reviewed-by:${username} -author:${username} type:pr updated:>=${sinceDate}`,
+      per_page: 1
+    });
+    reviewedPrs = res.data.total_count ?? 0;
+  } catch {
+  }
+  let ossComments = 0;
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `commenter:${username} -user:${username} updated:>=${sinceDate}`,
+      per_page: 1
+    });
+    ossComments = res.data.total_count ?? 0;
+  } catch {
+  }
+  let releasesCount = 0;
+  try {
+    const releasePool = activeOwnRepos.slice(0, 12);
+    const counts = await Promise.all(
+      releasePool.map(async (repo) => {
+        try {
+          const res = await octokit.rest.repos.listReleases?.({ owner: username, repo: repo.name, per_page: 30 });
+          if (!res) return 0;
+          return res.data.filter((rel) => {
+            if (rel.draft || !rel.published_at) return false;
+            const t = Date.parse(rel.published_at);
+            return Number.isFinite(t) && t >= sinceMs;
+          }).length;
+        } catch {
+          return 0;
+        }
+      })
+    );
+    releasesCount = counts.reduce((a, b) => a + b, 0);
+  } catch {
+  }
+  const pushDates = events.filter((ev) => ev.type === "PushEvent" && ev.created_at).map((ev) => new Date(ev.created_at));
+  const weekendPushes = pushDates.filter((d) => {
+    const day = d.getUTCDay();
+    return day === 0 || day === 6;
+  }).length;
+  const isWeekendBuilder = pushDates.length >= 6 && weekendPushes / pushDates.length >= 0.6;
   let accountAgeYears = 0;
   try {
     const profile = await octokit.rest.users?.getByUsername({ username });
@@ -25112,6 +25171,11 @@ async function fetchUserSnapshot(octokit, username, timezone = "UTC") {
     mergedPrs,
     externalMergedPrs,
     maintainedMergedPrs,
+    securityContributions,
+    reviewedPrs,
+    ossComments,
+    releasesCount,
+    isWeekendBuilder,
     closedIssues,
     totalStarsReceived,
     activeReposCount,
@@ -28286,6 +28350,195 @@ var WAVE9_SPRITES_32 = {
   }
 };
 
+// src/sprites/wave10-exact.ts
+var WAVE10_SPRITES_32 = {
+  arbiter: {
+    palette: { a: "#aa764b", b: "#f5deb7", c: "#3b425c", d: "#c28b47", e: "#492a2a", f: "#452225", g: "#d6a46a", h: "#864d2c", i: "#bf783a", j: "#995d35", k: "#f5dfbb", l: "#f3d49d", m: "#f4e2bb", n: "#e3b663", o: "#272637", p: "#2a3454", q: "#42536c", r: "#364c72" },
+    rows: [
+      "................................",
+      "................................",
+      "...........a.............bc.....",
+      "...........de...efefe...fgf.....",
+      "...........hiefigiiiiijgga......",
+      "...........jiiigidiiigiihj......",
+      "...........fhkiiiiiikkijhf......",
+      "...........algajiimgggbjij......",
+      "..........fblfamibdgffkkjie.....",
+      "..........fbeffbbkgffdfkbij.....",
+      "..........fbnffbmkefeelbbjj.....",
+      "..........iklaaonp.qhllbkjjf....",
+      "..........dblkaldgmallbklijf....",
+      "..........fjkbkjfdkmbkkkijj.....",
+      "...........jgkkmgkkkkbbijoo.....",
+      "..........rrpdgbbkggjjfprppp....",
+      ".....egfo.irrpoggggoprrrrdiio...",
+      ".....iialrpccqhbbbhcrrcnooppo...",
+      "..h.hfehhrhopehhhhhenoopprrrp...",
+      "..nnhhdhhndorighhjgipercprprpo..",
+      "...i..ahicprrelmkkmegjdporrrrp..",
+      "..nm..dpinnqrogbmlbeniepoenrpp..",
+      "..lbn.apiqeqqombbkmfnigeiifnpp..",
+      ".jblnmohnbndaobmbkmeippiiiihdp..",
+      ".mndi..ajndjqaggbbbkdrrhhihoap..",
+      "...m.....mcqqaglbbkgdrrpooojdp..",
+      "..........crqpagggggfnrrrppahe..",
+      "..........dcdoogaaaagnrrcdojhie.",
+      "............offiif..eooo.fhhhfe.",
+      "............kdfdfe..nhnne.......",
+      "..............e.....ked.e.......",
+      "................................"
+    ]
+  },
+  oracle: {
+    palette: { a: "#cebbe9", b: "#d4cae9", c: "#4a396a", d: "#412f5d", e: "#ad92dc", f: "#b4a2e0", g: "#b7a1e4", h: "#3c2958", i: "#b9a3e5", j: "#5e4d8a", k: "#9077c9", l: "#9af8f8", m: "#766fb8", n: "#baa8e5", o: "#8688cc", p: "#d0e1f7", q: "#93a2d7", r: "#a3c0e9" },
+    rows: [
+      "................................",
+      ".........a..........bc..........",
+      "........db..d.....d.ae..........",
+      "........ef.d......d.cgh.........",
+      "........eicb......ddbjd.........",
+      ".......dkjggb....dbcgkg.........",
+      ".......hkkijadhhhbggekg..l......",
+      ".......dekemacgigakijkg..l......",
+      "........fkigkimlngkgkkh.........",
+      "........hkgggglokgggkk..........",
+      "....ll...diggimlgfggfh..........",
+      ".........mcmmeggfcmdkc..........",
+      "........fncoljggflllgih..f......",
+      "........hkippoginllmgo...b......",
+      "...ff.d..feinfnknnngih..a.bf....",
+      "...bf.baahconnnnnnkc.daa..bb....",
+      "...pp.....kmcmoqqjoec....fpp....",
+      "...fppf...cnaqrrrjacd...nppf....",
+      ".........kacqqlllrccedf.ff......",
+      ".......dmenaplpllmonjed.........",
+      "....acnegbfomllllmankekkcb......",
+      "....kagbhjcqpollrmqojjaeae......",
+      "....kihmjmkenrllmjaomjmhaeh.....",
+      "....dh...efborarafcfkh...kh.....",
+      ".....a..eacknfqffngcngm..c......",
+      ".......debjdiemmdgkjjeed........",
+      ".....lpdkd.dhkmkdkjdcbkd........",
+      ".........eb.pf.okd...ec.........",
+      "................kk..bh..........",
+      "...............dik..............",
+      "..............dfe...............",
+      "................................"
+    ]
+  },
+  nomad: {
+    palette: { a: "#b18e66", b: "#9c8064", c: "#473327", d: "#c2a788", e: "#a26e47", f: "#432d25", g: "#897563", h: "#794e36", i: "#3a2b25", j: "#7f6957", k: "#604f47", l: "#594134", m: "#4a3b33", n: "#6d5542", o: "#e2d2bc", p: "#d1c4b6", q: "#5a4c43", r: "#853c2e" },
+    rows: [
+      "................................",
+      "..............ab................",
+      "..........cadaaec...............",
+      ".........adaaaaaae..............",
+      "......fgfhhhhhaaaeic............",
+      "......ichbabhhabhgjkf...........",
+      "......cdddddeaelhbfli...........",
+      ".....acckkkceajmlhin............",
+      "......cjoogjgooggjecddcmmm......",
+      ".......olpqqoqoogggcdlldaap.....",
+      "......oqiiqqq.iqoogganddabc.....",
+      ".....pqqiqqgqiiqqooobhaalhc.....",
+      ".....jqqqicooqqqqqbbqlabaa......",
+      "......gqofioooqqqqgkffcblb......",
+      ".m.h...cbjmcogggkkrrhhhhcn......",
+      ".heh...mrjoobgkfrrhhfleeel......",
+      "..fl...irrrrererfeikcheehm......",
+      "...e...irrerererejkgkleeccp.....",
+      "...fqigfeferecrkkkicgcfheegq....",
+      "..iiiggchabbfcrkqqqggqcfcmi.....",
+      "...khkkifdddeeegfikgkqchhe......",
+      "...mh.iffddderrbjhikkhchee......",
+      "...pep..idddrrebgnfnnfhccm......",
+      "....ep..cdddfdbbgggkffchc..fi...",
+      "....ep..ggddddddgggnkq..mqddqq..",
+      "....f...gggddddcggggkkmndqqdkc..",
+      "....fc..igggbbbfgggkikkndqkdmm..",
+      "....fc...ckki..pkkkk.mmgbkmbf...",
+      ".....h..plhh....cjcn.pmggmmm....",
+      ".....h.meeec...paeen............",
+      ".....q.kmmq....pqqqm............",
+      "................................"
+    ]
+  },
+  captain: {
+    palette: { a: "#f0e5d2", b: "#1e1f2d", c: "#1e1924", d: "#222234", e: "#252c41", f: "#deb775", g: "#2c3751", h: "#b8a27f", i: "#2b3751", j: "#3a3744", k: "#714b32", l: "#9a693e", m: "#7b5d4a", n: "#524446", o: "#352023", p: "#f1d4a0", q: "#f1d8b1", r: "#39282b" },
+    rows: [
+      "................................",
+      ".............abccca.............",
+      "............daaccaa.b...........",
+      "...........baaefgcaaad..........",
+      "..........baaafffcaaaah.........",
+      "..........bhdggfdgibhhhh........",
+      "...........jkhhhlfkkddmhd.......",
+      "...........gnngiggeecoed........",
+      "...........dbbddbbbnmnd.........",
+      "...........nppmmmpppmmdb........",
+      "...........kqdhllqdqqmn.........",
+      "..........nqpqbdpqqqppmb........",
+      "..........nmqrfpqcqqqpkd........",
+      "...........hppqqpqpqfqn.........",
+      "............hpppqppphde.........",
+      "........oracecpqpphdiecfc.......",
+      ".....amnkrgedgqpqpndigjkkk......",
+      "...olqndllkrglcqpnigeeibrc......",
+      "....ollorrklrbibniibiiiige......",
+      "....olkbodeklrbgbdegiiegiid.....",
+      "....lnrorjleolbfiifiigeklhbrr...",
+      "...ol..ollcgglbggigiigdbgdbkr...",
+      ".kkolkmrkkolkmkmdgfgfrfhbmr.....",
+      "...rl..klkkgglbiigggfhlmdb......",
+      "....lrkrrnromkbfgifgelred.......",
+      "....oko.rn.olebggggigeeonnorj...",
+      "....lrlllllkrlfhhhhhnnnbnhhahlo.",
+      "...or..rrrq..rolfffmmmn.rfq.alr.",
+      "........ra.dmnnd...dnnb.okhllko.",
+      "........ro.bmmd....dnmmdrllkkka.",
+      ".....................a....ro....",
+      "................................"
+    ]
+  },
+  aegis: {
+    palette: { a: "#111627", b: "#435064", c: "#131d2c", d: "#2b3649", e: "#2d384c", f: "#303c4e", g: "#191f30", h: "#1d2638", i: "#141a2a", j: "#131929", k: "#21283a", l: "#212d3d", m: "#304955", n: "#6cdcb5", o: "#58928b", p: "#5a6c79", q: "#283a49", r: "#2e6564" },
+    rows: [
+      "................................",
+      "............abbbca..............",
+      "..........cdbddeeefg............",
+      ".........bebdedddehfe...........",
+      "........bfbdedddeeeiee..........",
+      ".......bbjkkbbedebeeih..........",
+      "......gbjlklhlbbeeedk...........",
+      "......bibkfbmkbbeehek...........",
+      "......bicnmmmopckeedkj..........",
+      "......bjohfdogqolgeehk..........",
+      "......jgnrjpjrrnpkbeeka.........",
+      ".....bjoopomlplonljeehk.........",
+      ".....biaogppaipookaekkc.........",
+      "......jikfpmkeeekibhik..no......",
+      "....n..fikhkddkacbkikj..nn......",
+      "....n.nljehkhclhijhffkk.oo......",
+      "......dbjpqqljpibbefnrrq........",
+      ".....colponrnrbldokcbbhi........",
+      "...n.mqcprrrmnooirmbmmmll.......",
+      ".....npcnrnnrnpjfonhmkmgd.......",
+      "....afjcpnnorobbolcogohkrd......",
+      "....lohkepnropakiegmmmmmmr......",
+      "....nfqrilbpbbcrgoojmmnmmfr.....",
+      "....milrimplppjckafqjognfrm.....",
+      "....mklg..kopiekehomlejjmfrg....",
+      "....fk....jejhkjefafeehkh.ji....",
+      "....j......jjc..ckkdehkkhe......",
+      "...........pi....lac.cijlkf.....",
+      "........kgobbj..abpa............",
+      ".......i.oa....obbahc...........",
+      ".................g..............",
+      "................................"
+    ]
+  }
+};
+
 // src/sprites/core.ts
 var MOODS = [
   { id: "happy", label: "HAPPY", rule: "Commits in the last 24h" },
@@ -28836,6 +29089,46 @@ var SPECIES = {
     rarity: "legendary",
     features: ["wings", "horn"],
     pal: { ...base, o: "#0F172A", d: "#334155", b: "#64748B", l: "#CBD5E1", a: "#FACC15", A: "#22D3EE" }
+  },
+  aegis: {
+    id: "aegis",
+    name: "AEGIS",
+    lang: "Mythical",
+    rarity: "legendary",
+    features: ["wings", "horn"],
+    pal: { ...base, o: "#020617", d: "#0F172A", b: "#1E293B", l: "#6EE7B7", a: "#10B981", A: "#059669" }
+  },
+  arbiter: {
+    id: "arbiter",
+    name: "ARBITER",
+    lang: "Legendary",
+    rarity: "legendary",
+    features: ["wings"],
+    pal: { ...base, o: "#1E1B4B", d: "#1E3A8A", b: "#92400E", l: "#FEF3C7", a: "#FACC15", A: "#D97706" }
+  },
+  oracle: {
+    id: "oracle",
+    name: "ORACLE",
+    lang: "Legendary",
+    rarity: "legendary",
+    features: ["cat", "halo"],
+    pal: { ...base, o: "#2E1065", d: "#6D28D9", b: "#A855F7", l: "#F3E8FF", a: "#22D3EE", A: "#38BDF8" }
+  },
+  captain: {
+    id: "captain",
+    name: "CAPTAIN",
+    lang: "Legendary",
+    rarity: "legendary",
+    features: ["round", "tail"],
+    pal: { ...base, o: "#0F172A", d: "#1E3A8A", b: "#78350F", l: "#FEF3C7", a: "#FACC15", A: "#38BDF8" }
+  },
+  nomad: {
+    id: "nomad",
+    name: "NOMAD",
+    lang: "Easter egg",
+    rarity: "epic",
+    features: ["round", "tail"],
+    pal: { ...base, o: "#27272A", d: "#52525B", b: "#A1A1AA", l: "#E4E4E7", a: "#DC2626", A: "#A16207" }
   }
 };
 var SPECIES_LIST = Object.values(SPECIES);
@@ -29101,7 +29394,7 @@ function buildGrid({ species, stage, mood, accessory = "none" }) {
     else stamp(g, ["e..e", "e..e"], 14, 18);
     return { grid: g, topY: 11 };
   }
-  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species];
+  const exact = FULL_COLOR_SPRITES_32[species] ?? WAVE2_SPRITES_32[species] ?? WAVE3A_SPRITES_32[species] ?? WAVE3B_SPRITES_32[species] ?? WAVE4_SPRITES_32[species] ?? WAVE5_SPRITES_32[species] ?? WAVE6_SPRITES_32[species] ?? WAVE7_SPRITES_32[species] ?? WAVE8_SPRITES_32[species] ?? WAVE9_SPRITES_32[species] ?? WAVE10_SPRITES_32[species];
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y];
@@ -29458,7 +29751,9 @@ var FLYERS = /* @__PURE__ */ new Set([
   "jay",
   "scala",
   "chronos",
-  "valkyrie"
+  "valkyrie",
+  "oracle",
+  "aegis"
 ]);
 var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus"]);
 function renderPetArt(species, stage, mood, accessory, theme, x, y, s, animate) {
@@ -29831,6 +30126,11 @@ async function run() {
       mergedPrs: snapshot.mergedPrs,
       externalMergedPrs: snapshot.externalMergedPrs,
       maintainedMergedPrs: snapshot.maintainedMergedPrs,
+      securityContributions: snapshot.securityContributions,
+      reviewedPrs: snapshot.reviewedPrs,
+      ossComments: snapshot.ossComments,
+      releasesCount: snapshot.releasesCount,
+      isWeekendBuilder: snapshot.isWeekendBuilder,
       streak,
       accountAgeYears: snapshot.accountAgeYears,
       committedOnFestival: snapshot.committedOnFestival,

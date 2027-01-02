@@ -10,6 +10,7 @@ import { WAVE6_SPRITES_32 } from './wave6-exact'
 import { WAVE7_SPRITES_32 } from './wave7-exact'
 import { WAVE8_SPRITES_32 } from './wave8-exact'
 import { WAVE9_SPRITES_32 } from './wave9-exact'
+import { WAVE10_SPRITES_32 } from './wave10-exact'
 
 export type Mood = 'happy' | 'hyper' | 'sleeping' | 'nightowl' | 'chill' | 'ghost'
 export type Stage = 'egg' | 'baby' | 'teen' | 'adult'
@@ -87,6 +88,11 @@ export type SpeciesId =
   | 'mimic'
   | 'polyglot_king'
   | 'sentinel'
+  | 'aegis'
+  | 'arbiter'
+  | 'oracle'
+  | 'captain'
+  | 'nomad'
 
 export type Feature =
   | 'cat'
@@ -666,6 +672,46 @@ export const SPECIES: Record<SpeciesId, Species> = {
     features: ['wings', 'horn'],
     pal: { ...base, o: '#0F172A', d: '#334155', b: '#64748B', l: '#CBD5E1', a: '#FACC15', A: '#22D3EE' },
   },
+  aegis: {
+    id: 'aegis',
+    name: 'AEGIS',
+    lang: 'Mythical',
+    rarity: 'legendary',
+    features: ['wings', 'horn'],
+    pal: { ...base, o: '#020617', d: '#0F172A', b: '#1E293B', l: '#6EE7B7', a: '#10B981', A: '#059669' },
+  },
+  arbiter: {
+    id: 'arbiter',
+    name: 'ARBITER',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['wings'],
+    pal: { ...base, o: '#1E1B4B', d: '#1E3A8A', b: '#92400E', l: '#FEF3C7', a: '#FACC15', A: '#D97706' },
+  },
+  oracle: {
+    id: 'oracle',
+    name: 'ORACLE',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['cat', 'halo'],
+    pal: { ...base, o: '#2E1065', d: '#6D28D9', b: '#A855F7', l: '#F3E8FF', a: '#22D3EE', A: '#38BDF8' },
+  },
+  captain: {
+    id: 'captain',
+    name: 'CAPTAIN',
+    lang: 'Legendary',
+    rarity: 'legendary',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#0F172A', d: '#1E3A8A', b: '#78350F', l: '#FEF3C7', a: '#FACC15', A: '#38BDF8' },
+  },
+  nomad: {
+    id: 'nomad',
+    name: 'NOMAD',
+    lang: 'Easter egg',
+    rarity: 'epic',
+    features: ['round', 'tail'],
+    pal: { ...base, o: '#27272A', d: '#52525B', b: '#A1A1AA', l: '#E4E4E7', a: '#DC2626', A: '#A16207' },
+  },
 }
 
 export const SPECIES_LIST = Object.values(SPECIES)
@@ -973,7 +1019,8 @@ export function buildGrid({ species, stage, mood, accessory = 'none' }: PetSpec)
     WAVE6_SPRITES_32[species] ??
     WAVE7_SPRITES_32[species] ??
     WAVE8_SPRITES_32[species] ??
-    WAVE9_SPRITES_32[species]
+    WAVE9_SPRITES_32[species] ??
+    WAVE10_SPRITES_32[species]
   if (exact && exact.rows.length === GRID_SIZE) {
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = exact.rows[y]

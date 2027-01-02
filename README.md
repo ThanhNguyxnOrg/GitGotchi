@@ -31,7 +31,11 @@
 
 ## 🚀 Quick Start
 
-Create `.github/workflows/gitgotchi.yml` in your profile repo (`username/username`):
+> **No fork required.** Just drop one workflow file straight into your own profile repo (`username/username`). The Action commits `dist/pet.svg` directly inside **your** repo — then embed it with a simple relative link (`![GitGotchi](dist/pet.svg)`).
+>
+> *(Starring or forking `ThanhNguyxnOrg/GitGotchi` is completely optional and only unlocks the `unicorn` Easter Egg.)*
+
+1. Create `.github/workflows/gitgotchi.yml` in your profile repo (`username/username`):
 
 ```yaml
 name: GitGotchi
@@ -105,7 +109,7 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
 
 ## 🦁 Pet Roster, Themes & Moods
 
-👉 **[View the full 67-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxnorg.github.io/GitGotchi/)**
+👉 **[View the full 72-Species Gallery](GALLERY.md)** · **[Complete Rules & Unlock Guide](docs/GUIDE.md)** · **[Interactive Web Studio](https://thanhnguyxnorg.github.io/GitGotchi/)**
 
 ---
 

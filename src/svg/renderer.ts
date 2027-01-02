@@ -90,6 +90,8 @@ const FLYERS = new Set<SpeciesId>([
   'scala',
   'chronos',
   'valkyrie',
+  'oracle',
+  'aegis',
 ])
 
 const SWIMMERS = new Set<SpeciesId>(['whale', 'powershell', 'leviathan', 'octopus'])

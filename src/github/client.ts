@@ -35,6 +35,11 @@ export type OctokitLike = {
         repo: string
         per_page: number
       }) => Promise<{ data: Array<{ owner?: { login: string } }> }>
+      listReleases?: (args: {
+        owner: string
+        repo: string
+        per_page: number
+      }) => Promise<{ data: Array<{ published_at?: string | null; draft?: boolean }> }>
     }
     search: {
       commits: (args: { q: string; per_page: number }) => Promise<{ data: { total_count: number } }>
@@ -55,6 +60,11 @@ export type GitHubUserSnapshot = {
   mergedPrs: number
   externalMergedPrs: number
   maintainedMergedPrs: number
+  securityContributions: number
+  reviewedPrs: number
+  ossComments: number
+  releasesCount: number
+  isWeekendBuilder: boolean
   closedIssues: number
   totalStarsReceived: number
   activeReposCount: number
@@ -185,6 +195,72 @@ export async function fetchUserSnapshot(
     // optional
   }
 
+  let securityContributions = 0
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `author:${username} (label:security OR "CVE-" OR "GHSA-") updated:>=${sinceDate}`,
+      per_page: 1,
+    })
+    securityContributions = res.data.total_count ?? 0
+  } catch {
+    // optional
+  }
+
+  let reviewedPrs = 0
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `reviewed-by:${username} -author:${username} type:pr updated:>=${sinceDate}`,
+      per_page: 1,
+    })
+    reviewedPrs = res.data.total_count ?? 0
+  } catch {
+    // optional
+  }
+
+  let ossComments = 0
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `commenter:${username} -user:${username} updated:>=${sinceDate}`,
+      per_page: 1,
+    })
+    ossComments = res.data.total_count ?? 0
+  } catch {
+    // optional
+  }
+
+  let releasesCount = 0
+  try {
+    const releasePool = activeOwnRepos.slice(0, 12)
+    const counts = await Promise.all(
+      releasePool.map(async (repo) => {
+        try {
+          const res = await octokit.rest.repos.listReleases?.({ owner: username, repo: repo.name, per_page: 30 })
+          if (!res) return 0
+          return res.data.filter((rel) => {
+            if (rel.draft || !rel.published_at) return false
+            const t = Date.parse(rel.published_at)
+            return Number.isFinite(t) && t >= sinceMs
+          }).length
+        } catch {
+          return 0
+        }
+      }),
+    )
+    releasesCount = counts.reduce((a, b) => a + b, 0)
+  } catch {
+    // optional
+  }
+
+  // Weekend builder check: >= 60% of recent push events (min 6) occurred on Sat/Sun
+  const pushDates = events
+    .filter((ev) => ev.type === 'PushEvent' && ev.created_at)
+    .map((ev) => new Date(ev.created_at!))
+  const weekendPushes = pushDates.filter((d) => {
+    const day = d.getUTCDay()
+    return day === 0 || day === 6
+  }).length
+  const isWeekendBuilder = pushDates.length >= 6 && weekendPushes / pushDates.length >= 0.6
+
   let accountAgeYears = 0
   try {
     const profile = await octokit.rest.users?.getByUsername({ username })
@@ -239,6 +315,11 @@ export async function fetchUserSnapshot(
     mergedPrs,
     externalMergedPrs,
     maintainedMergedPrs,
+    securityContributions,
+    reviewedPrs,
+    ossComments,
+    releasesCount,
+    isWeekendBuilder,
     closedIssues,
     totalStarsReceived,
     activeReposCount,
