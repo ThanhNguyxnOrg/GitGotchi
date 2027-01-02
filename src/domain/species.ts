@@ -55,6 +55,8 @@ export const LANGUAGE_TO_SPECIES: Record<string, SpeciesId> = {
 export type SpeciesUnlockContext = {
   topLanguage: string
   totalCommits: number
+  mergedPrs?: number
+  streak?: number
   languagesCount: number
   closedIssues: number
   isNightCoder: boolean
@@ -66,10 +68,12 @@ export type SpeciesUnlockContext = {
 export function resolveSpecies(ctx: SpeciesUnlockContext): SpeciesId {
   // 1. Mythical unlocks (highest priority)
   if (ctx.totalCommits >= 2000) return 'dragon'
+  if ((ctx.mergedPrs ?? 0) >= 100) return 'thunderbird'
+  if ((ctx.streak ?? 0) >= 30) return 'leviathan'
   if (ctx.totalStarsReceived >= 50) return 'celestial'
   if (ctx.activeReposCount >= 10) return 'kitsune'
 
-  // 3. Legendary / Easter Egg unlocks
+  // 2. Legendary / Easter Egg unlocks
   if (ctx.totalCommits >= 1000) return 'mecha_rex'
   if (ctx.languagesCount >= 5) return 'hydra'
   if (ctx.closedIssues >= 50) return 'cyber_golem'

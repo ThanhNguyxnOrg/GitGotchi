@@ -40,6 +40,8 @@ async function run(): Promise<void> {
     const species = resolveSpecies({
       topLanguage: snapshot.topLanguage,
       totalCommits: snapshot.totalCommits,
+      mergedPrs: snapshot.mergedPrs,
+      streak,
       languagesCount: snapshot.languagesCount,
       closedIssues: snapshot.closedIssues,
       isNightCoder: moodResult.mood === 'nightowl',

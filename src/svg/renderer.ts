@@ -71,6 +71,23 @@ function renderText(s: string, x: number, y: number, fill: string, scale = 1): s
   return `<path d="${textPath(s, x, y, scale)}" fill="${fill}"/>`
 }
 
+const FLYERS = new Set<SpeciesId>([
+  'bird',
+  'hummingbird',
+  'phoenix',
+  'svelte',
+  'dragon',
+  'thunderbird',
+  'blood',
+  'graphql',
+  'astro',
+  'void_spirit',
+  'celestial',
+  'gleam',
+])
+
+const SWIMMERS = new Set<SpeciesId>(['whale', 'powershell', 'leviathan', 'octopus'])
+
 function renderPetArt(
   species: SpeciesId,
   stage: Stage,
@@ -84,12 +101,37 @@ function renderPetArt(
 ): string {
   const { grid } = buildGrid({ species, stage, mood, accessory })
   const paths = gridToPaths(grid, (r) => resolveColor(r, species, accessory, theme, mood), x, y, s)
-  const bob = mood === 'ghost' ? `0 0;0 ${-s};0 ${-2 * s};0 ${-s}` : `0 0;0 ${-s}`
-  const dur = mood === 'sleeping' ? '2.4s' : mood === 'hyper' ? '0.5s' : mood === 'ghost' ? '2s' : '1.2s'
+
+  let values = `0 0;0 ${-s}`
+  let dur = '1.2s'
+  if (stage === 'egg') {
+    // Wobble
+    values = `0 0;${s} 0;0 0;${-s} 0`
+    dur = '1.6s'
+  } else if (mood === 'ghost') {
+    // Slow spectral float
+    values = `0 0;0 ${-s};0 ${-2 * s};0 ${-s}`
+    dur = '2s'
+  } else if (mood === 'hyper') {
+    // Rapid jitter
+    values = `0 0;${-s} ${-s};${s} ${-s};0 0`
+    dur = '0.45s'
+  } else if (mood === 'sleeping') {
+    // Gentle breathing bob
+    values = `0 0;0 ${-s}`
+    dur = '2.4s'
+  } else if (FLYERS.has(species)) {
+    // Hover float (airborne locomotion)
+    values = `0 0;0 ${-s};0 ${-2 * s};0 ${-s}`
+    dur = '1.4s'
+  } else if (SWIMMERS.has(species)) {
+    // Tide drift (aquatic locomotion)
+    values = `0 0;${s} ${-s};0 ${-s};${-s} 0`
+    dur = '2.4s'
+  }
+
   const anim = animate
-    ? stage === 'egg'
-      ? `<animateTransform attributeName="transform" type="translate" values="0 0;${s} 0;0 0;${-s} 0" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/>`
-      : `<animateTransform attributeName="transform" type="translate" values="${bob}" dur="${dur}" calcMode="discrete" repeatCount="indefinite"/>`
+    ? `<animateTransform attributeName="transform" type="translate" values="${values}" dur="${dur}" calcMode="discrete" repeatCount="indefinite"/>`
     : ''
   return `<g>${anim}${paths.map((p) => `<path d="${p.d}" fill="${p.fill}"/>`).join('')}</g>`
 }

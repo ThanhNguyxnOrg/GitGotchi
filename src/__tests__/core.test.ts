@@ -101,6 +101,32 @@ describe('stats & species', () => {
       resolveSpecies({
         topLanguage: 'Rust',
         totalCommits: 50,
+        mergedPrs: 120,
+        languagesCount: 1,
+        closedIssues: 0,
+        isNightCoder: false,
+        isStarredOrForked: false,
+        totalStarsReceived: 0,
+        activeReposCount: 1,
+      }),
+    ).toBe('thunderbird')
+    expect(
+      resolveSpecies({
+        topLanguage: 'Rust',
+        totalCommits: 50,
+        streak: 35,
+        languagesCount: 1,
+        closedIssues: 0,
+        isNightCoder: false,
+        isStarredOrForked: false,
+        totalStarsReceived: 0,
+        activeReposCount: 1,
+      }),
+    ).toBe('leviathan')
+    expect(
+      resolveSpecies({
+        topLanguage: 'Rust',
+        totalCommits: 50,
         languagesCount: 1,
         closedIssues: 0,
         isNightCoder: false,

@@ -10,13 +10,15 @@ export type UnlockRule = {
 /** Ordered waterfall matching `resolveSpecies()` in `src/domain/species.ts`. */
 export const UNLOCK_RULES: UnlockRule[] = [
   { rank: 1, species: 'dragon', tier: 'Mythical', rule: '2,000+ total commits' },
-  { rank: 2, species: 'celestial', tier: 'Mythical', rule: '50+ stars received on own repos' },
-  { rank: 3, species: 'kitsune', tier: 'Mythical', rule: '10+ active non-fork repositories' },
-  { rank: 4, species: 'mecha_rex', tier: 'Legendary', rule: '1,000+ total commits' },
-  { rank: 5, species: 'hydra', tier: 'Legendary', rule: '5+ programming languages detected' },
-  { rank: 6, species: 'cyber_golem', tier: 'Legendary', rule: '50+ closed issues' },
-  { rank: 7, species: 'unicorn', tier: 'Easter Egg', rule: 'Star or fork ThanhNguyxnOrg/GitGotchi' },
-  { rank: 8, species: 'void_spirit', tier: 'Legendary', rule: 'Latest commit between 00:00 and 04:59 local time' },
+  { rank: 2, species: 'thunderbird', tier: 'Mythical', rule: '100+ merged pull requests' },
+  { rank: 3, species: 'leviathan', tier: 'Mythical', rule: '30+ day consecutive streak' },
+  { rank: 4, species: 'celestial', tier: 'Mythical', rule: '50+ stars received on own repos' },
+  { rank: 5, species: 'kitsune', tier: 'Mythical', rule: '10+ active non-fork repositories' },
+  { rank: 6, species: 'mecha_rex', tier: 'Legendary', rule: '1,000+ total commits' },
+  { rank: 7, species: 'hydra', tier: 'Legendary', rule: '5+ programming languages detected' },
+  { rank: 8, species: 'cyber_golem', tier: 'Legendary', rule: '50+ closed issues' },
+  { rank: 9, species: 'unicorn', tier: 'Easter Egg', rule: 'Star or fork ThanhNguyxnOrg/GitGotchi' },
+  { rank: 10, species: 'void_spirit', tier: 'Legendary', rule: 'Latest commit between 00:00 and 04:59 local time' },
 ]
 
 export const EVOLUTION_STAGES: Array<{ id: Stage; label: string; lv: string; xpRange: string; sampleLevel: number }> = [

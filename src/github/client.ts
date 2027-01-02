@@ -47,6 +47,7 @@ export type GitHubUserSnapshot = {
   languagesCount: number
   languageBytes: Record<string, number>
   totalCommits: number
+  mergedPrs: number
   closedIssues: number
   totalStarsReceived: number
   activeReposCount: number
@@ -124,6 +125,17 @@ export async function fetchUserSnapshot(octokit: OctokitLike, username: string):
     // optional
   }
 
+  let mergedPrs = 0
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `author:${username} type:pr is:merged`,
+      per_page: 1,
+    })
+    mergedPrs = res.data.total_count ?? 0
+  } catch {
+    // optional
+  }
+
   // 4. Easter Egg check: did user star or fork ThanhNguyxnOrg/GitGotchi?
   let isStarredOrForked = false
   const lowerUser = username.toLowerCase()
@@ -153,6 +165,7 @@ export async function fetchUserSnapshot(octokit: OctokitLike, username: string):
     languagesCount,
     languageBytes,
     totalCommits,
+    mergedPrs,
     closedIssues,
     totalStarsReceived,
     activeReposCount,

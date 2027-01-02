@@ -24183,6 +24183,8 @@ var LANGUAGE_TO_SPECIES = {
 };
 function resolveSpecies(ctx) {
   if (ctx.totalCommits >= 2e3) return "dragon";
+  if ((ctx.mergedPrs ?? 0) >= 100) return "thunderbird";
+  if ((ctx.streak ?? 0) >= 30) return "leviathan";
   if (ctx.totalStarsReceived >= 50) return "celestial";
   if (ctx.activeReposCount >= 10) return "kitsune";
   if (ctx.totalCommits >= 1e3) return "mecha_rex";
@@ -24287,6 +24289,15 @@ async function fetchUserSnapshot(octokit, username) {
     closedIssues = res.data.total_count ?? 0;
   } catch {
   }
+  let mergedPrs = 0;
+  try {
+    const res = await octokit.rest.search.issuesAndPullRequests({
+      q: `author:${username} type:pr is:merged`,
+      per_page: 1
+    });
+    mergedPrs = res.data.total_count ?? 0;
+  } catch {
+  }
   let isStarredOrForked = false;
   const lowerUser = username.toLowerCase();
   try {
@@ -24314,6 +24325,7 @@ async function fetchUserSnapshot(octokit, username) {
     languagesCount,
     languageBytes,
     totalCommits,
+    mergedPrs,
     closedIssues,
     totalStarsReceived,
     activeReposCount,
@@ -27795,12 +27807,46 @@ function notched(x, y, w, h, s) {
 function renderText(s, x, y, fill, scale = 1) {
   return `<path d="${textPath(s, x, y, scale)}" fill="${fill}"/>`;
 }
+var FLYERS = /* @__PURE__ */ new Set([
+  "bird",
+  "hummingbird",
+  "phoenix",
+  "svelte",
+  "dragon",
+  "thunderbird",
+  "blood",
+  "graphql",
+  "astro",
+  "void_spirit",
+  "celestial",
+  "gleam"
+]);
+var SWIMMERS = /* @__PURE__ */ new Set(["whale", "powershell", "leviathan", "octopus"]);
 function renderPetArt(species, stage, mood, accessory, theme, x, y, s, animate) {
   const { grid } = buildGrid({ species, stage, mood, accessory });
   const paths = gridToPaths(grid, (r) => resolveColor(r, species, accessory, theme, mood), x, y, s);
-  const bob = mood === "ghost" ? `0 0;0 ${-s};0 ${-2 * s};0 ${-s}` : `0 0;0 ${-s}`;
-  const dur = mood === "sleeping" ? "2.4s" : mood === "hyper" ? "0.5s" : mood === "ghost" ? "2s" : "1.2s";
-  const anim = animate ? stage === "egg" ? `<animateTransform attributeName="transform" type="translate" values="0 0;${s} 0;0 0;${-s} 0" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/>` : `<animateTransform attributeName="transform" type="translate" values="${bob}" dur="${dur}" calcMode="discrete" repeatCount="indefinite"/>` : "";
+  let values = `0 0;0 ${-s}`;
+  let dur = "1.2s";
+  if (stage === "egg") {
+    values = `0 0;${s} 0;0 0;${-s} 0`;
+    dur = "1.6s";
+  } else if (mood === "ghost") {
+    values = `0 0;0 ${-s};0 ${-2 * s};0 ${-s}`;
+    dur = "2s";
+  } else if (mood === "hyper") {
+    values = `0 0;${-s} ${-s};${s} ${-s};0 0`;
+    dur = "0.45s";
+  } else if (mood === "sleeping") {
+    values = `0 0;0 ${-s}`;
+    dur = "2.4s";
+  } else if (FLYERS.has(species)) {
+    values = `0 0;0 ${-s};0 ${-2 * s};0 ${-s}`;
+    dur = "1.4s";
+  } else if (SWIMMERS.has(species)) {
+    values = `0 0;${s} ${-s};0 ${-s};${-s} 0`;
+    dur = "2.4s";
+  }
+  const anim = animate ? `<animateTransform attributeName="transform" type="translate" values="${values}" dur="${dur}" calcMode="discrete" repeatCount="indefinite"/>` : "";
   return `<g>${anim}${paths.map((p) => `<path d="${p.d}" fill="${p.fill}"/>`).join("")}</g>`;
 }
 var PARTICLES = {
@@ -28007,6 +28053,8 @@ async function run() {
     const species = resolveSpecies({
       topLanguage: snapshot.topLanguage,
       totalCommits: snapshot.totalCommits,
+      mergedPrs: snapshot.mergedPrs,
+      streak,
       languagesCount: snapshot.languagesCount,
       closedIssues: snapshot.closedIssues,
       isNightCoder: moodResult.mood === "nightowl",
