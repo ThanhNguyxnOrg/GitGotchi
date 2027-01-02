@@ -549,9 +549,11 @@ jobs:
           <div className="container">
             <div className="section-header">
               <div>
-                <span className="section-kicker mono">Interactive Studio</span>
-                <h2>Configure your pet live</h2>
-                <p>Test any combination, preview the exact SVG payload size, and copy your workflow.</p>
+                <h2>Playground &amp; workflow builder</h2>
+                <p>
+                  Only theme, layout, and static mode are written to <code className="mono">gitgotchi.yml</code>.
+                  Species, mood, stage, accessory, weather, level, and streak are auto-detected from your GitHub activity.
+                </p>
               </div>
             </div>
 
@@ -597,157 +599,176 @@ jobs:
               </div>
 
               <div className="panel controls-panel">
-                <div className="control-group">
-                  <span className="control-label">Preview species (auto-detected)</span>
-                  <select
-                    className="select-input"
-                    value={species}
-                    onChange={(e) => setSpecies(e.target.value as SpeciesId)}
-                  >
-                    {SPECIES_LIST.map((sp) => (
-                      <option key={sp.id} value={sp.id}>
-                        {sp.name} — {sp.lang} ({sp.rarity})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="control-group">
-                  <span className="control-label">Theme</span>
-                  <div className="segmented segmented-3">
-                    {PUBLIC_THEMES.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        className="chip"
-                        data-active={theme === id}
-                        onClick={() => setTheme(id)}
-                      >
-                        {id}
-                      </button>
-                    ))}
+                <div className="controls-section">
+                  <div className="controls-section-head">
+                    <h3>Workflow settings</h3>
+                    <span>Written to gitgotchi.yml</span>
                   </div>
-                </div>
 
-                <div className="control-group">
-                  <span className="control-label">Layout</span>
-                  <div className="segmented">
-                    <button
-                      type="button"
-                      className="chip"
-                      data-active={layout === 'card'}
-                      onClick={() => setLayout('card')}
-                    >
-                      card (360×140)
-                    </button>
-                    <button
-                      type="button"
-                      className="chip"
-                      data-active={layout === 'compact'}
-                      onClick={() => setLayout('compact')}
-                    >
-                      compact (220×40)
-                    </button>
-                  </div>
-                </div>
-
-                <div className="control-group">
-                  <span className="control-label">Mood</span>
-                  <div className="segmented segmented-3">
-                    {MOODS.map((m) => (
-                      <button
-                        key={m.id}
-                        type="button"
-                        className="chip"
-                        data-active={mood === m.id}
-                        onClick={() => setMood(m.id)}
-                      >
-                        {m.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="two-col">
                   <div className="control-group">
-                    <span className="control-label">Stage</span>
-                    <select className="select-input" value={stage} onChange={(e) => setStage(e.target.value as Stage)}>
-                      {STAGES.map((st) => (
-                        <option key={st.id} value={st.id}>
-                          {st.label}
-                        </option>
+                    <span className="control-label">Theme</span>
+                    <div className="segmented segmented-3">
+                      {PUBLIC_THEMES.map((id) => (
+                        <button
+                          key={id}
+                          type="button"
+                          className="chip"
+                          data-active={theme === id}
+                          onClick={() => setTheme(id)}
+                        >
+                          {id}
+                        </button>
                       ))}
-                    </select>
+                    </div>
                   </div>
+
                   <div className="control-group">
-                    <span className="control-label">Accessory</span>
+                    <span className="control-label">Layout</span>
+                    <div className="segmented">
+                      <button
+                        type="button"
+                        className="chip"
+                        data-active={layout === 'card'}
+                        onClick={() => setLayout('card')}
+                      >
+                        card (360×140)
+                      </button>
+                      <button
+                        type="button"
+                        className="chip"
+                        data-active={layout === 'compact'}
+                        onClick={() => setLayout('compact')}
+                      >
+                        compact (220×40)
+                      </button>
+                    </div>
+                  </div>
+
+                  <label className="toggle-row">
+                    <span>Static mode (<code className="mono">static: true</code>)</span>
+                    <input type="checkbox" checked={isStatic} onChange={(e) => setIsStatic(e.target.checked)} />
+                  </label>
+                </div>
+
+                <div className="controls-divider" />
+
+                <div className="controls-section">
+                  <div className="controls-section-head">
+                    <h3>Preview simulator</h3>
+                    <span>Auto-detected at runtime</span>
+                  </div>
+                  <p className="controls-note">
+                    These values are never written to your workflow. Use them here to see how different stats look.
+                  </p>
+
+                  <div className="control-group">
+                    <span className="control-label">Species</span>
                     <select
                       className="select-input"
-                      value={accessory}
-                      onChange={(e) => setAccessory(e.target.value as Accessory)}
+                      value={species}
+                      onChange={(e) => setSpecies(e.target.value as SpeciesId)}
                     >
-                      <option value="none">None</option>
-                      {Object.entries(ACCESSORIES).map(([id, acc]) => (
-                        <option key={id} value={id}>
-                          {acc.label}
+                      {SPECIES_LIST.map((sp) => (
+                        <option key={sp.id} value={sp.id}>
+                          {sp.name} — {sp.lang} ({sp.rarity})
                         </option>
                       ))}
                     </select>
                   </div>
-                </div>
 
-                <div className="control-group">
-                  <span className="control-label">Weather</span>
-                  <div className="segmented">
-                    {WEATHERS.map((w) => (
-                      <button
-                        key={w.id}
-                        type="button"
-                        className="chip"
-                        data-active={weather === w.id}
-                        onClick={() => setWeather(w.id)}
+                  <div className="control-group">
+                    <span className="control-label">Mood</span>
+                    <div className="segmented segmented-3">
+                      {MOODS.map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          className="chip"
+                          data-active={mood === m.id}
+                          onClick={() => setMood(m.id)}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="two-col">
+                    <div className="control-group">
+                      <span className="control-label">Stage</span>
+                      <select className="select-input" value={stage} onChange={(e) => setStage(e.target.value as Stage)}>
+                        {STAGES.map((st) => (
+                          <option key={st.id} value={st.id}>
+                            {st.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="control-group">
+                      <span className="control-label">Accessory</span>
+                      <select
+                        className="select-input"
+                        value={accessory}
+                        onChange={(e) => setAccessory(e.target.value as Accessory)}
                       >
-                        {w.label}
-                      </button>
-                    ))}
+                        <option value="none">None</option>
+                        {Object.entries(ACCESSORIES).map(([id, acc]) => (
+                          <option key={id} value={id}>
+                            {acc.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="control-group">
+                    <span className="control-label">Weather</span>
+                    <div className="segmented">
+                      {WEATHERS.map((w) => (
+                        <button
+                          key={w.id}
+                          type="button"
+                          className="chip"
+                          data-active={weather === w.id}
+                          onClick={() => setWeather(w.id)}
+                        >
+                          {w.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="two-col">
+                    <label className="control-group">
+                      <span className="control-label">
+                        <span>Level</span>
+                        <span className="mono">{level}</span>
+                      </span>
+                      <input
+                        className="range-input"
+                        type="range"
+                        min={0}
+                        max={100}
+                        value={level}
+                        onChange={(e) => setLevel(Number(e.target.value))}
+                      />
+                    </label>
+                    <label className="control-group">
+                      <span className="control-label">
+                        <span>Streak</span>
+                        <span className="mono">{streak}d</span>
+                      </span>
+                      <input
+                        className="range-input"
+                        type="range"
+                        min={0}
+                        max={90}
+                        value={streak}
+                        onChange={(e) => setStreak(Number(e.target.value))}
+                      />
+                    </label>
                   </div>
                 </div>
-
-                <div className="two-col">
-                  <label className="control-group">
-                    <span className="control-label">
-                      <span>Level</span>
-                      <span className="mono">{level}</span>
-                    </span>
-                    <input
-                      className="range-input"
-                      type="range"
-                      min={0}
-                      max={100}
-                      value={level}
-                      onChange={(e) => setLevel(Number(e.target.value))}
-                    />
-                  </label>
-                  <label className="control-group">
-                    <span className="control-label">
-                      <span>Streak</span>
-                      <span className="mono">{streak}d</span>
-                    </span>
-                    <input
-                      className="range-input"
-                      type="range"
-                      min={0}
-                      max={90}
-                      value={streak}
-                      onChange={(e) => setStreak(Number(e.target.value))}
-                    />
-                  </label>
-                </div>
-
-                <label className="toggle-row">
-                  <span>Static mode (<code className="mono">static: true</code>)</span>
-                  <input type="checkbox" checked={isStatic} onChange={(e) => setIsStatic(e.target.checked)} />
-                </label>
               </div>
             </div>
           </div>
@@ -851,7 +872,7 @@ jobs:
                 <h2>How pets unlock, evolve, and rank</h2>
                 <p>
                   Every rule below mirrors <code className="mono">src/domain/</code> directly. Higher-ranked
-                  unlocks override lower ones unless you set the <code className="mono">pet</code> input.
+                  unlocks override lower ones automatically — there is no manual pet override.
                 </p>
               </div>
             </div>
