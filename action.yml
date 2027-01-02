@@ -13,7 +13,7 @@ inputs:
     required: false
     default: "UTC"
   background_theme:
-    description: "Theme: 'minimal-light', 'minimal-dark', 'cyberpunk', 'nature', 'synthwave', 'lcd-retro' (alias: 'minimal')"
+    description: "Theme: 'minimal-light', 'minimal-dark', 'cyberpunk', 'nature', 'synthwave', 'lcd-retro', 'aquarium', 'sakura', 'nebula', 'cozy-workshop', 'enchanted-forest', 'arcade' (alias: 'minimal')"
     required: false
     default: "minimal-light"
   layout:

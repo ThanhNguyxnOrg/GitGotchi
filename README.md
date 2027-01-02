@@ -16,15 +16,14 @@
 
 ---
 
-## ✨ What's New in v3.0.0
+## ✨ What's New in v2.5.0
 
-- **104 distinct full-color `32×32` pixel pets**: language mascots (including `Blood`, `Mojo`, `Gleam`, `Zig`, `Nix`, `Vue`, `Svelte`, `SQL`, `Solidity`, `GraphQL`, `Terraform`, `PowerShell`, `Jupyter`, `Astro`, `OCaml`, `Erlang`, `GDScript`) plus 30 Mythical/Legendary/Easter Egg unlocks.
-- **100% auto-detected**: no manual `pet:` override — GitGotchi reads your repos (skipping forks/archived), byte-weighted languages, commits, PRs, issues, stars, and streak automatically.
-- **Lightweight Camo-safe SVGs**: horizontal run-length `<path>` encoding, built-in `5×7` bitmap font (zero external fonts, zero `<script>`), and stepped CSS/SMIL animations (`static: 'true'` supported).
+- **104 distinct full-color `32×32` pixel pets**: language mascots across 5 rarity tiers (`common`, `rare`, `epic`, `legendary`, `mythical`) including AI/Agent (`agent_fox`, `mcp_mantis`, `rag_jellyfish`, `vector_slime`, `gpu_phoenix`, `orchestrator_owl`) and Testing/IoT/Wasm (`playwright_panther`, `pytest_puffin`, `sensor_bee`, `wasm_wisp`), plus 30 Mythical/Legendary/Epic/Easter Egg unlocks.
+- **100% auto-detected (rolling 12-month window)**: no manual `pet:` override — GitGotchi reads up to 15 non-fork, non-archived repos, byte-weighted languages, commits, PRs, reviews, issues, stars, releases, and streak automatically. All 30 achievements are tracked independently without shadowing.
+- **Developer DNA, Titles & Collection Book**: persists `dist/state.json` (zero backend) with real `bestStreak`, `peakLevel`, `lifetimeXp`, `unlockedTitles[]`, `detectedStack[]`, `unlockedSpecies[]`, and milestone memories. Includes **Shiny** & **Awakened** forms, **Titles & Nameplates**, and a `#/journal` Collection Book.
+- **Lightweight Camo-safe SVGs**: horizontal run-length `<path>` encoding, built-in `5×7` bitmap font (zero external fonts, zero `<script>`), and stepped CSS/SMIL animations (`static: 'true'` supported). Entering `Ghost` / dormant mood **preserves** lifetime XP, level, and stage.
+- **12 public themes & 10 full-card festivals**: `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, `lcd-retro` (auto-inverts when Ghost), `aquarium`, `sakura`, `nebula`, `cozy-workshop`, `enchanted-forest`, and `arcade`, plus dynamic ICU lunisolar dates for Tết & Mid-Autumn (zero hardcoded year tables).
 - **Two layouts**: `card` (`360×140`) for hero profile sections and `compact` (`220×40`) to sit cleanly next to `shields.io` badges.
-- **12 public themes**: `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, `lcd-retro` (4-shade monochrome GameBoy palette that automatically inverts when your pet turns into a Ghost), `aquarium`, `sakura`, `nebula`, `cozy-workshop`, `enchanted-forest`, and `arcade`.
-- **Byte-weighted language detection**: ignores forks & archived repos and weights languages by actual byte count.
-- **Verified seasonal calendar**: pixel-art seasonal hats & weather with automated Vitest coverage (Tet, Mid-Autumn, Easter, Programmer's Day, Christmas, Halloween, New Year, Valentine, Pi Day, May 4th).
 - **Modular TypeScript**: clean `src/{domain,sprites,svg,github}/` architecture bundled via `esbuild` into `dist/index.js` — no `node_modules/` committed to git.
 
 ---
@@ -95,7 +94,7 @@ For automatic GitHub light/dark mode switching, run the Action twice (writing `d
 | `github_token` | GitHub Token (`${{ secrets.GITHUB_TOKEN }}`). | ✅ | — |
 | `username` | GitHub username to track. | ✅ | — |
 | `timezone` | IANA timezone for mood & holiday detection (e.g. `Asia/Ho_Chi_Minh`). | ❌ | `UTC` |
-| `background_theme` | `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, `lcd-retro` (alias: `minimal`). | ❌ | `minimal-light` |
+| `background_theme` | `minimal-light`, `minimal-dark`, `cyberpunk`, `nature`, `synthwave`, `lcd-retro`, `aquarium`, `sakura`, `nebula`, `cozy-workshop`, `enchanted-forest`, `arcade` (alias: `minimal`). | ❌ | `minimal-light` |
 | `layout` | `card` (`360×140`) or `compact` (`220×40`). | ❌ | `card` |
 | `show_level` | Show level, XP bar, and streak stats on `card` layout. | ❌ | `true` |
 | `seasonal` | Enable automatic seasonal pixel accessories & weather. | ❌ | `true` |
@@ -121,7 +120,7 @@ npm run typecheck   # tsc --noEmit
 npm test            # vitest run
 npm run build       # esbuild -> dist/index.js
 npm run gallery     # regenerate gallery/*.svg previews
-npm run docs:sync   # auto-sync GALLERY.md & docs/GUIDE.md
+npm run docs:sync   # auto-sync GALLERY.md, docs/GUIDE.md, site/index.html & README.md
 ```
 
 ---

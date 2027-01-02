@@ -178,11 +178,15 @@ function syncSiteHtmlAndReadme() {
 
   const readmePath = path.join(root, 'README.md')
   if (fs.existsSync(readmePath)) {
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as { version: string }
+    const themeList = PUBLIC_THEMES.map((t) => `\`${t}\``).join(', ')
     let readme = fs.readFileSync(readmePath, 'utf8')
+    readme = readme.replace(/## ✨ What's New in v[0-9.]+/g, `## ✨ What's New in v${pkg.version}`)
     readme = readme.replace(/View the full \d+-Species Gallery/g, `View the full ${spCount}-Species Gallery`)
     readme = readme.replace(/\b\d+-Species Gallery\b/g, `${spCount}-Species Gallery`)
     readme = readme.replace(/\b\d+ distinct full-color/g, `${spCount} distinct full-color`)
     readme = readme.replace(/plus \d+ Mythical\/Legendary\/Easter Egg/g, `plus ${UNLOCK_RULES.length} Mythical/Legendary/Easter Egg`)
+    readme = readme.replace(/\|\s*`background_theme`\s*\|[^|]+\|/g, `| \`background_theme\` | ${themeList} (alias: \`minimal\`). |`)
     fs.writeFileSync(readmePath, readme, 'utf8')
   }
 }
